@@ -4,6 +4,2297 @@
   
     
     <entry>
+      <title>网页域名规则管理工具</title>
+      <link href="/posts/a4b0ad341.html"/>
+      <url>/posts/a4b0ad341.html</url>
+      
+        <content type="html"><![CDATA[<p>观察获授权网页使用的域名，并整理成可核对的本地代理规则变更。</p><span id="more"></span><h2 id="功能">功能</h2><ul><li>从网页请求和链接提取域名，归并同类域名</li><li>将结果保存为规则文件，用于后续人工检查</li><li>对已有规则生成移除计划，确认后由本地工具写回</li></ul><h2 id="实现">实现</h2><p>采用 Tkinter、Playwright 与 ruamel.yaml。浏览器采集、域名提取和 YAML 规则改动由不同阶段处理。</p><h2 id="项目状态">项目状态</h2><p>域名采集需要获授权的本地浏览器环境；演示数据为合成域名，未运行实际扫描或改写规则。</p><h2 id="界面">界面</h2><p><img src="/assets/project-portfolio/proxy-rule-extractor/offline-rule-preview.png" alt="真实 Tkinter 域名规则界面。地址、域名汇总和日志均为离线演示，未访问网页或写入 YAML。"></p><p>真实 Tkinter 域名规则界面。地址、域名汇总和日志均为离线演示，未访问网页或写入 YAML。</p>]]></content>
+      
+      
+      <categories>
+          
+          <category> 项目作品集 </category>
+          
+          <category> 运维与工作区 </category>
+          
+      </categories>
+      
+      
+        <tags>
+            
+            <tag> 独立项目 </tag>
+            
+            <tag> 运维与工作区 </tag>
+            
+        </tags>
+      
+    </entry>
+    
+    
+    
+    <entry>
+      <title>视觉素材与需求平台</title>
+      <link href="/posts/ac2c6850a.html"/>
+      <url>/posts/ac2c6850a.html</url>
+      
+        <content type="html"><![CDATA[<p>把商品图片参考和视觉要求整理成设计人员可执行的需求清单。</p><span id="more"></span><h2 id="功能">功能</h2><ul><li>按商品、图片用途和版式组织主图与市场参考。</li><li>以 A+ 模块组合需求，支持模块排序、桌面预览和移动预览。</li><li>在本机保存草稿并导出需求说明，供设计交接。</li></ul><h2 id="实现">实现</h2><p>Node 本地服务提供浏览器界面和轻量缓存，离线 Python 工具负责索引、标签和资产校验。</p><h2 id="项目状态">项目状态</h2><p>网站展示范围为 DEMO。正式图片数据、外部榜单和模型服务需独立配置。</p><h2 id="界面">界面</h2><p><img src="/assets/project-portfolio/visual-asset-platform/visual-brief-demo.png" alt="视觉需求平台 V0.5 的产品选择步骤。商品、标识、参考数据和图片均为合成示例。"></p><p>视觉需求平台 V0.5 的产品选择步骤。商品、标识、参考数据和图片均为合成示例。</p>]]></content>
+      
+      
+      <categories>
+          
+          <category> 项目作品集 </category>
+          
+          <category> 平台与 AI </category>
+          
+      </categories>
+      
+      
+        <tags>
+            
+            <tag> 平台与 AI </tag>
+            
+            <tag> 独立项目 </tag>
+            
+        </tags>
+      
+    </entry>
+    
+    
+    
+    <entry>
+      <title>Codex 工作区迁移</title>
+      <link href="/posts/a55bdfd02.html"/>
+      <url>/posts/a55bdfd02.html</url>
+      
+        <content type="html"><![CDATA[<p>将本机工作区指南、技能与规则整理成可核对的迁移包。</p><span id="more"></span><h2 id="功能">功能</h2><ul><li>扫描指定 Windows 用户目录并输出待迁移的工作区文件清单</li><li>打包工作区内容，按选项将聊天历史另存为参考包</li><li>在目标机预检文件及冲突，应用恢复时为冲突文件保留备份</li></ul><h2 id="实现">实现</h2><p>用 Python 生成分离的本地 ZIP 和清单，用 PowerShell 执行恢复预检和写入。</p><h2 id="项目状态">项目状态</h2><p>浏览器会话、认证状态和应用缓存没有包含在恢复范围。历史包不是恢复脚本的输入。</p>]]></content>
+      
+      
+      <categories>
+          
+          <category> 项目作品集 </category>
+          
+          <category> 运维与工作区 </category>
+          
+      </categories>
+      
+      
+        <tags>
+            
+            <tag> 独立项目 </tag>
+            
+            <tag> 运维与工作区 </tag>
+            
+        </tags>
+      
+    </entry>
+    
+    
+    
+    <entry>
+      <title>PDF 页面裁切器</title>
+      <link href="/posts/a9b180c98.html"/>
+      <url>/posts/a9b180c98.html</url>
+      
+        <content type="html"><![CDATA[<p>在 Windows 界面中调整 PDF 页面留白，并逐页对照原稿和裁切预览。</p><span id="more"></span><h2 id="功能">功能</h2><ul><li>设置保留留白比例、额外边距、背景阈值和处理页码</li><li>预览原稿与裁切结果并翻页核对，支持统一裁剪边距与页面尺寸</li><li>在独立任务中处理 PDF，可取消预览并另存为新文件</li></ul><h2 id="实现">实现</h2><p>使用 Tkinter 搭建界面，通过 pdfCropMargins 和 PyMuPDF 计算、保存及渲染页面，独立进程执行裁切。</p><h2 id="项目状态">项目状态</h2><p>页面裁切只调整可见边界，不能作为敏感内容的安全删除方式。密码 PDF 的副本与签名处理有单独限制。</p><h2 id="界面">界面</h2><p><img src="/assets/project-portfolio/pdf-crop-gui/pdf-crop-preview.png" alt="真实 PDF 裁切界面，左侧为合成原稿，右侧为工具对同一份样例生成的裁切预览。"></p><p>真实 PDF 裁切界面，左侧为合成原稿，右侧为工具对同一份样例生成的裁切预览。</p>]]></content>
+      
+      
+      <categories>
+          
+          <category> 项目作品集 </category>
+          
+          <category> 文档与表格工具 </category>
+          
+      </categories>
+      
+      
+        <tags>
+            
+            <tag> 独立项目 </tag>
+            
+            <tag> 文档与表格工具 </tag>
+            
+        </tags>
+      
+    </entry>
+    
+    
+    
+    <entry>
+      <title>OpenWrt PassWall 出口守护</title>
+      <link href="/posts/a9538f35b.html"/>
+      <url>/posts/a9538f35b.html</url>
+      
+        <content type="html"><![CDATA[<p>为指定设备的路由出口提供状态检查、规则预览和断线保护。</p><span id="more"></span><h2 id="功能">功能</h2><ul><li>从 OpenWrt 的本地配置读取需保护的设备范围</li><li>按当前网络设置生成 nftables 防护规则，可先预览规则</li><li>核对预期出口及故障处理路径，保留 DNS 和 STUN 的诊断入口</li></ul><h2 id="实现">实现</h2><p>通过 Lua、OpenWrt UCI、PassWall 和 nftables 管理本地规则，Python 辅助工具可在明确指定参数后运行诊断。</p><h2 id="项目状态">项目状态</h2><p>配置和应用规则会改变实际路由设备的行为。文档只介绍结构，未连接或修改生产路由。</p>]]></content>
+      
+      
+      <categories>
+          
+          <category> 项目作品集 </category>
+          
+          <category> 运维与工作区 </category>
+          
+      </categories>
+      
+      
+        <tags>
+            
+            <tag> 独立项目 </tag>
+            
+            <tag> 运维与工作区 </tag>
+            
+        </tags>
+      
+    </entry>
+    
+    
+    
+    <entry>
+      <title>领星物流商费用批量录入扩展</title>
+      <link href="/posts/a37cdf407.html"/>
+      <url>/posts/a37cdf407.html</url>
+      
+        <content type="html"><![CDATA[<p>让多物流商费用录入在一个批次内完成识别、预检和逐条结果核对，并能区分已处理与待处理行。</p><span id="more"></span><h2 id="功能">功能</h2><ul><li>从统一表格识别不同发货类型、物流商、费项、金额与币种。</li><li>对照可提交的业务单据和现有费用，显示预检或冲突结果。</li><li>在确认后按行提交和复核，保留日志及停止后续行的控制。</li></ul><h2 id="实现">实现</h2><p>扩展将模板、页面、接口客户端和批次运行状态分层实现。离线测试覆盖表格处理、流程与页面行为。</p><h2 id="项目状态">项目状态</h2><p>截图由同一套扩展源码结合合成批次生成，关闭了任何生产请求。</p><h2 id="界面">界面</h2><p><img src="/assets/project-portfolio/lingxing-logistics-fee-import/batch-preview.png" alt="实际扩展的批次状态页，单据、费用和结果为合成示例。"></p><p>实际扩展的批次状态页，单据、费用和结果为合成示例。</p>]]></content>
+      
+      
+      <categories>
+          
+          <category> 项目作品集 </category>
+          
+          <category> 仓储与物流 </category>
+          
+      </categories>
+      
+      
+        <tags>
+            
+            <tag> 独立项目 </tag>
+            
+            <tag> 仓储与物流 </tag>
+            
+        </tags>
+      
+    </entry>
+    
+    
+    
+    <entry>
+      <title>领星订单结算明细导出</title>
+      <link href="/posts/a53665023.html"/>
+      <url>/posts/a53665023.html</url>
+      
+        <content type="html"><![CDATA[<p>按订单号直接组织结算明细的批量导出，帮助核对哪些订单有返回、哪些需要补查。</p><span id="more"></span><h2 id="功能">功能</h2><ul><li>读取待核对的订单号，分批调用查询流程并保留处理进度。</li><li>导出接口返回的明细字段，区分有效结果、缺失与失败。</li><li>支持按已有进度继续处理，避免长批次中断后全部重跑。</li></ul><h2 id="实现">实现</h2><p>主脚本组合订单输入、分批查询、文件输出和异常汇总。保留批次及导出行为的离线测试。</p><h2 id="项目状态">项目状态</h2><p>文章不展示真实金额、订单号或结算账户。本轮未连接财务系统。</p>]]></content>
+      
+      
+      <categories>
+          
+          <category> 项目作品集 </category>
+          
+          <category> 领星 ERP 与紫鸟 </category>
+          
+      </categories>
+      
+      
+        <tags>
+            
+            <tag> 独立项目 </tag>
+            
+            <tag> 领星 ERP 与紫鸟 </tag>
+            
+        </tags>
+      
+    </entry>
+    
+    
+    
+    <entry>
+      <title>领星发货主体合规提醒</title>
+      <link href="/posts/a56a73731.html"/>
+      <url>/posts/a56a73731.html</url>
+      
+        <content type="html"><![CDATA[<p>对指定时间范围的发货记录进行主体核对，把需要负责人调查的记录和映射缺失条目分开反馈。</p><span id="more"></span><h2 id="功能">功能</h2><ul><li>按发货时间筛选若干业务类型，整理记录与主体映射关系。</li><li>分别标记主体不一致和关键信息缺失，生成可核对的提示内容。</li><li>默认执行只读检查，按授权配置才提交需处理的任务，并保留复核记录。</li></ul><h2 id="实现">实现</h2><p>Python 入口将取数、规则检查、提醒生成和发送结果核对拆开，并分离只读和实际发送模式。</p><h2 id="项目状态">项目状态</h2><p>文章不展示真实主体、合规结论、店铺映射和接收人。</p>]]></content>
+      
+      
+      <categories>
+          
+          <category> 项目作品集 </category>
+          
+          <category> 仓储与物流 </category>
+          
+      </categories>
+      
+      
+        <tags>
+            
+            <tag> 独立项目 </tag>
+            
+            <tag> 仓储与物流 </tag>
+            
+        </tags>
+      
+    </entry>
+    
+    
+    
+    <entry>
+      <title>AIHub AI 资产与交付平台</title>
+      <link href="/posts/a7ad611f5.html"/>
+      <url>/posts/a7ad611f5.html</url>
+      
+        <content type="html"><![CDATA[<p>让企业团队集中登记、查找、交接和交付内部 AI 成果。</p><span id="more"></span><h2 id="功能">功能</h2><ul><li>创作者、负责人和管理员通过工作台管理项目及访问权限。</li><li>成果台账可按部门、负责人、业务用途及状态筛选，同时展示成果分类、交付与验收进度。</li><li>台账支持批量修改分类和登记验收，项目详情汇集源码、交付状态和应用入口。</li></ul><h2 id="实现">实现</h2><p>工作台由 Vue 前端与 Node 服务组成，Python 工具实现目录同步、源码审核和交付编排。</p><h2 id="项目状态">项目状态</h2><p>成果台账集中呈现已发布、已收录和已归档的项目。应用访问按项目授权。</p><h2 id="界面">界面</h2><p><img src="/assets/project-portfolio/aihub-platform/aihub-catalog-20261204.png" alt="AIHub 新版成果台账，项目、部门和账号均为演示数据。"></p><p>界面使用已核对的部署版本离线渲染，项目、部门和账号均为演示数据。</p>]]></content>
+      
+      
+      <categories>
+          
+          <category> 项目作品集 </category>
+          
+          <category> 平台与 AI </category>
+          
+      </categories>
+      
+      
+        <tags>
+            
+            <tag> 平台与 AI </tag>
+            
+            <tag> 独立项目 </tag>
+            
+        </tags>
+      
+    </entry>
+    
+    
+    
+    <entry>
+      <title>月度考勤核对与复核工具</title>
+      <link href="/posts/a0604ca1d.html"/>
+      <url>/posts/a0604ca1d.html</url>
+      
+        <content type="html"><![CDATA[<p>月度考勤往往来自多张格式不一致的表。我把导入、差异检测、人工复核和导出放到同一套经得起回查的流程里，帮助处理单靠公式难以决定的例外。</p><span id="more"></span><h2 id="功能">功能</h2><ul><li>导入考勤、审批和历史台账，保留列映射与字段规则。</li><li>把缺项或冲突转成可确认的复核任务，允许人工选择处理结果。</li><li>归档包含 8 月核对工具和 9 月预处理入口，输出可交付工作簿。</li></ul><h2 id="实现">实现</h2><p>Python 负责表格解析、规则计算和结果生成，Flask 提供本机页面，历史版本还保留了桌面界面。示例画面使用虚构人员或空状态。</p><h2 id="界面">界面</h2><p><img src="/assets/project-portfolio/attendance-monthly/preview.png" alt="月度考勤核对界面，人员和考勤数据均为合成示例"></p><p>月度考勤核对界面，人员和考勤数据均为合成示例</p>]]></content>
+      
+      
+      <categories>
+          
+          <category> 项目作品集 </category>
+          
+          <category> 钉钉、考勤与门禁 </category>
+          
+      </categories>
+      
+      
+        <tags>
+            
+            <tag> 独立项目 </tag>
+            
+            <tag> 钉钉、考勤与门禁 </tag>
+            
+        </tags>
+      
+    </entry>
+    
+    
+    
+    <entry>
+      <title>中台 JR 主系统</title>
+      <link href="/posts/a4720d18a.html"/>
+      <url>/posts/a4720d18a.html</url>
+      
+        <content type="html"><![CDATA[<p>将 ERP 业务、项目协作和数据任务放进一个统一工作台。</p><span id="more"></span><h2 id="功能">功能</h2><ul><li>ERP 提供产品、采购、仓库、物流、销售计划、统计和核价入口。</li><li>项目管理支持事项、成员、流程状态和项目配置。</li><li>系统监控仪表板汇总 CPU、内存、磁盘和容器运行状态。</li><li>独立服务负责角色授权、定时任务、ETL、AI 代理与消息渠道。</li></ul><h2 id="实现">实现</h2><p>Nuxt 前端调用独立后端服务。ERP 使用 Django，平台服务按身份、数据、任务和代理等能力分层运行。</p><h2 id="项目状态">项目状态</h2><p>拥有系统监控权限的用户登录后进入仪表板。其他角色进入各自有权访问的业务模块。</p><h2 id="界面">界面</h2><p><img src="/assets/project-portfolio/jr-main/home-preview.png" alt="JR 中台登录后的系统监控仪表板，资源和容器指标均为演示数据。"></p><p>原项目在隔离环境中完成登录后进入首页，截图中的账户和系统指标均为演示数据。</p>]]></content>
+      
+      
+      <categories>
+          
+          <category> 项目作品集 </category>
+          
+          <category> 平台与 AI </category>
+          
+      </categories>
+      
+      
+        <tags>
+            
+            <tag> 平台与 AI </tag>
+            
+            <tag> 独立项目 </tag>
+            
+        </tags>
+      
+    </entry>
+    
+    
+    
+    <entry>
+      <title>钉钉打印 Linux 适配</title>
+      <link href="/posts/a86f0724f.html"/>
+      <url>/posts/a86f0724f.html</url>
+      
+        <content type="html"><![CDATA[<p>让 Linux 侧能够检查本地打印环境，桥接 CUPS 提交和经验证的原厂程序。</p><span id="more"></span><h2 id="功能">功能</h2><ul><li>查询 CUPS 打印机列表并把文件提交到指定队列</li><li>检查 Wine 环境与原厂安装包的校验值</li><li>在独立的 Wine 目录中安装或启动原厂程序，使用模拟打印命令做测试</li></ul><h2 id="实现">实现</h2><p>Python 脚本封装 CUPS 客户端命令与 Wine 启动逻辑。环境检查、外部程序启动和打印任务由不同入口管理。</p><h2 id="项目状态">项目状态</h2><p>适配脚本没有自有桌面界面。需另行准备原厂介质、Wine、CUPS 和获授权的测试打印机。</p>]]></content>
+      
+      
+      <categories>
+          
+          <category> 项目作品集 </category>
+          
+          <category> 钉钉、考勤与门禁 </category>
+          
+      </categories>
+      
+      
+        <tags>
+            
+            <tag> 独立项目 </tag>
+            
+            <tag> 钉钉、考勤与门禁 </tag>
+            
+        </tags>
+      
+    </entry>
+    
+    
+    
+    <entry>
+      <title>Starway 产品画册生成工具</title>
+      <link href="/posts/a747c429a.html"/>
+      <url>/posts/a747c429a.html</url>
+      
+        <content type="html"><![CDATA[<p>这个项目把产品画册的照片处理、页面排版和输出检查串成流程。目标是保持品牌样式和编号一致，让一份画册在更换图片时还能稳定复现。</p><span id="more"></span><h2 id="功能">功能</h2><ul><li>按素材清单生成目录、分类页和产品页。</li><li>用本地流程处理白底与边缘，保留产品主体。</li><li>对导出 PDF 进行图像蒙版处理，配合独立检查核对画册效果。</li></ul><h2 id="实现">实现</h2><p>Python 将素材准备、画册排版和 PDF 后处理拆成三个步骤，画册图片和模型由运行环境提供。仓库是生成工具，原照片不作为草稿配图。</p>]]></content>
+      
+      
+      <categories>
+          
+          <category> 项目作品集 </category>
+          
+          <category> 个人站点与内容制作 </category>
+          
+      </categories>
+      
+      
+        <tags>
+            
+            <tag> 独立项目 </tag>
+            
+            <tag> 个人站点与内容制作 </tag>
+            
+        </tags>
+      
+    </entry>
+    
+    
+    
+    <entry>
+      <title>Starway Package 产品官网</title>
+      <link href="/posts/a2e5e75a0.html"/>
+      <url>/posts/a2e5e75a0.html</url>
+      
+        <content type="html"><![CDATA[<p>用一个产品网站呈现包装产品、案例、品牌信息与询盘入口。</p><span id="more"></span><h2 id="功能">功能</h2><ul><li>按品类展示产品，支持从产品页进入询盘。</li><li>提供品牌、案例、文章与产品系列页面。</li><li>管理端可查看询盘并维护站点内容，公共页面与管理端分别运行。</li></ul><h2 id="实现">实现</h2><p>Vinext 构建公共站点和询盘接口，Payload CMS 提供内容管理，Cloudflare Worker 与 D1 负责部署和存储配置。</p><h2 id="项目状态">项目状态</h2><p>作品展示限公共页面和随整理版本保留的上线素材。</p><h2 id="界面">界面</h2><p><img src="/assets/project-portfolio/starway-package/starway-home.png" alt="整理版源码在本地呈现的 Starway 公开产品网站首页。"></p><p>整理版源码在本地呈现的 Starway 公开产品网站首页。</p>]]></content>
+      
+      
+      <categories>
+          
+          <category> 项目作品集 </category>
+          
+          <category> 个人站点与内容制作 </category>
+          
+      </categories>
+      
+      
+        <tags>
+            
+            <tag> 独立项目 </tag>
+            
+            <tag> 个人站点与内容制作 </tag>
+            
+        </tags>
+      
+    </entry>
+    
+    
+    
+    <entry>
+      <title>领星助手</title>
+      <link href="/posts/a216c00e9.html"/>
+      <url>/posts/a216c00e9.html</url>
+      
+        <content type="html"><![CDATA[<p>把店铺识别、浏览器设备连接和任务执行状态整合在一个管理台，方便操作者确认任务发给了哪台设备、哪个店铺，以及执行到了哪一步。</p><span id="more"></span><h2 id="功能">功能</h2><ul><li>扩展识别获授权页面的店铺与站点，并将设备和店铺状态登记到管理台。</li><li>管理台按设备和店铺分配任务，显示等待、运行、完成与异常状态。</li><li>保存任务结果和事件记录，支持查看单条任务详情并处理失败任务。</li></ul><h2 id="实现">实现</h2><p>浏览器扩展负责页面侧交互，FastAPI 后端提供任务和设备接口，SQLite 保存队列状态。管理台使用真实前端，预览数据由离线接口提供。</p><h2 id="项目状态">项目状态</h2><p>界面演示使用合成设备和任务。生产环境的店铺授权、平台规则和任务白名单需要按各业务单独确认。</p><h2 id="界面">界面</h2><p><img src="/assets/project-portfolio/lingxing-assistant/admin-preview.png" alt="离线管理台。设备、店铺和任务记录均为合成数据。"></p><p>离线管理台。设备、店铺和任务记录均为合成数据。</p><p><img src="/assets/project-portfolio/lingxing-assistant/extension-preview.png" alt="浏览器扩展的连接配置与店铺识别入口。"></p><p>浏览器扩展的连接配置与店铺识别入口。</p>]]></content>
+      
+      
+      <categories>
+          
+          <category> 项目作品集 </category>
+          
+          <category> 领星 ERP 与紫鸟 </category>
+          
+      </categories>
+      
+      
+        <tags>
+            
+            <tag> 独立项目 </tag>
+            
+            <tag> 领星 ERP 与紫鸟 </tag>
+            
+        </tags>
+      
+    </entry>
+    
+    
+    
+    <entry>
+      <title>Company OS 企业工作台</title>
+      <link href="/posts/adbf81cbf.html"/>
+      <url>/posts/adbf81cbf.html</url>
+      
+        <content type="html"><![CDATA[<p>把项目、任务、知识、审批和 AI 执行集中到一个内部工作台。</p><span id="more"></span><h2 id="功能">功能</h2><ul><li>工作台提供项目、知识、任务和审批页面。</li><li>运行器管理自动化任务，运维模块记录健康与操作行为。</li><li>保留容器编排、环境模板和历史版本，支持独立环境部署。</li></ul><h2 id="实现">实现</h2><p>Python Web 服务配合容器化服务、任务运行器和服务器配置。</p><h2 id="项目状态">项目状态</h2><p>产品介绍页和需要本地服务的内部管理界面是不同入口。</p><h2 id="界面">界面</h2><p><img src="/assets/project-portfolio/company-os/studio-overview.png" alt="Company OS 隔离预览中的项目介绍首页。"></p><p>Company OS 隔离预览中的项目介绍首页。</p>]]></content>
+      
+      
+      <categories>
+          
+          <category> 项目作品集 </category>
+          
+          <category> 平台与 AI </category>
+          
+      </categories>
+      
+      
+        <tags>
+            
+            <tag> 平台与 AI </tag>
+            
+            <tag> 独立项目 </tag>
+            
+        </tags>
+      
+    </entry>
+    
+    
+    
+    <entry>
+      <title>DWS 本地只读桥</title>
+      <link href="/posts/a5e0dd2f8.html"/>
+      <url>/posts/a5e0dd2f8.html</url>
+      
+        <content type="html"><![CDATA[<p>通过当前 Windows 用户的本地文件邮箱桥接钉钉 DWS CLI 的限定读取。</p><span id="more"></span><h2 id="功能">功能</h2><ul><li>核对当前已登录的 DWS 账号</li><li>提交限定起止时间的聊天读取请求，并在本机收取响应</li><li>通过脚本启动、调用或停止本地桥接服务</li></ul><h2 id="实现">实现</h2><p>PowerShell 客户端和服务端通过当前用户的本地目录交接请求与响应，服务端调用既有 DWS CLI。</p><h2 id="项目状态">项目状态</h2><p>工具依赖本机用户的现有授权。响应目录可能包含真实聊天内容。</p>]]></content>
+      
+      
+      <categories>
+          
+          <category> 项目作品集 </category>
+          
+          <category> 钉钉、考勤与门禁 </category>
+          
+      </categories>
+      
+      
+        <tags>
+            
+            <tag> 独立项目 </tag>
+            
+            <tag> 钉钉、考勤与门禁 </tag>
+            
+        </tags>
+      
+    </entry>
+    
+    
+    
+    <entry>
+      <title>领星 VC-DF 库存同步规则导入扩展</title>
+      <link href="/posts/a658bb6f0.html"/>
+      <url>/posts/a658bb6f0.html</url>
+      
+        <content type="html"><![CDATA[<p>把逐条录入库存同步规则改为从标准表格导入。操作者先检查每行规则的匹配结果，再确认可提交的部分。</p><span id="more"></span><h2 id="功能">功能</h2><ul><li>从电子表格识别必填列、条件列和同步方式，逐行检查缺项和格式。</li><li>检查已存在的规则，并在预检表中区分待处理、重复和异常行。</li><li>提交前要求确认，按行记录写入结果，便于核对失败项。</li></ul><h2 id="实现">实现</h2><p>独立的浏览器扩展将界面、表格读取、规则预检和站点交互拆开，支持用本地样例验证规则整理逻辑。</p><h2 id="项目状态">项目状态</h2><p>截图展示扩展的初始导入和预检入口。真实会话读取、表格解析依赖和线上写入未通过此次截图验证。</p><h2 id="界面">界面</h2><p><img src="/assets/project-portfolio/lingxing-vc-df-inventory-import/import-preview.png" alt="库存同步规则导入和预检界面，未连接实际 ERP 会话。"></p><p>库存同步规则导入和预检界面，未连接实际 ERP 会话。</p>]]></content>
+      
+      
+      <categories>
+          
+          <category> 项目作品集 </category>
+          
+          <category> 领星 ERP 与紫鸟 </category>
+          
+      </categories>
+      
+      
+        <tags>
+            
+            <tag> 独立项目 </tag>
+            
+            <tag> 领星 ERP 与紫鸟 </tag>
+            
+        </tags>
+      
+    </entry>
+    
+    
+    
+    <entry>
+      <title>ChatGPT Business 用量统计</title>
+      <link href="/posts/aaaa7df2c.html"/>
+      <url>/posts/aaaa7df2c.html</url>
+      
+        <content type="html"><![CDATA[<p>汇总工作区用量，帮助管理者校对历史记录、观察模型活动并生成报表。</p><span id="more"></span><h2 id="功能">功能</h2><ul><li>按日期采集并保留归档，计算可用月份的汇总。</li><li>在管理看板筛选日期、模型与使用记录。</li><li>通过脚本生成月度表格，并对源数据、导入和导出进行核对。</li></ul><h2 id="实现">实现</h2><p>Python 采集和 SQLite 归档分开，网页使用本地接口读取报表，Node 脚本生成表格。</p><h2 id="项目状态">项目状态</h2><p>演示应使用虚构的用量和人员，归档未包含管理员凭据及真实报表。</p><h2 id="界面">界面</h2><p><img src="/assets/project-portfolio/openai-business-analytics/usage-dashboard.png" alt="ChatGPT Business 管理看板，使用合成账户和用量。"></p><p>ChatGPT Business 管理看板，使用合成账户和用量。</p>]]></content>
+      
+      
+      <categories>
+          
+          <category> 项目作品集 </category>
+          
+          <category> 平台与 AI </category>
+          
+      </categories>
+      
+      
+        <tags>
+            
+            <tag> 平台与 AI </tag>
+            
+            <tag> 独立项目 </tag>
+            
+        </tags>
+      
+    </entry>
+    
+    
+    
+    <entry>
+      <title>亚马逊缺失发票上传工具</title>
+      <link href="/posts/acfbb9c7b.html"/>
+      <url>/posts/acfbb9c7b.html</url>
+      
+        <content type="html"><![CDATA[<p>把本地发票文件和后台缺失发票订单对应起来，先确认文件与订单匹配，再进入明确授权的上传流程。</p><span id="more"></span><h2 id="功能">功能</h2><ul><li>检查 PDF 文件和订单标识，标记缺失、命名不合规或可能重复的文件。</li><li>在匹配阶段区分可处理和需人工确认的订单，提供预检结果。</li><li>在指定执行范围内上传，按条保存处理结果以支持复查。</li></ul><h2 id="实现">实现</h2><p>Python 将本地文件校验、店铺连接和上传页面适配各自封装，保留文件匹配回归用例。</p><h2 id="项目状态">项目状态</h2><p>本次未访问卖家后台，也未处理真实发票或订单。</p>]]></content>
+      
+      
+      <categories>
+          
+          <category> 项目作品集 </category>
+          
+          <category> 领星 ERP 与紫鸟 </category>
+          
+      </categories>
+      
+      
+        <tags>
+            
+            <tag> 独立项目 </tag>
+            
+            <tag> 领星 ERP 与紫鸟 </tag>
+            
+        </tags>
+      
+    </entry>
+    
+    
+    
+    <entry>
+      <title>年度考勤工作簿汇总工具</title>
+      <link href="/posts/a6d4cfdb5.html"/>
+      <url>/posts/a6d4cfdb5.html</url>
+      
+        <content type="html"><![CDATA[<p>这套工具处理跨月份工作簿的年度汇总。它保留从读取文件到校对列差异、修正缺月以及输出合并结果的处理过程，便于把常见异常拆成可逐步验证的小问题。</p><span id="more"></span><h2 id="功能">功能</h2><ul><li>识别不同月份、不同格式的列标题和合并单元格。</li><li>保留对缺月、特殊月份和字段对齐的单独处理。</li><li>提供桌面入口及 PowerShell 汇总脚本。</li></ul><h2 id="实现">实现</h2><p>Python 与 pandas 负责表格清洗和合并，Tkinter 提供桌面入口，PowerShell 保留早期批量流程。截图仅展示可公开的界面状态。</p><h2 id="界面">界面</h2><p><img src="/assets/project-portfolio/attendance-annual/annual-attendance-form.png" alt="真实 Tkinter 年度考勤入口，包含数据目录、输出目录与年份选项。目录均为示例，未读取考勤文件。"></p><p>真实 Tkinter 年度考勤入口，包含数据目录、输出目录与年份选项。目录均为示例，未读取考勤文件。</p>]]></content>
+      
+      
+      <categories>
+          
+          <category> 项目作品集 </category>
+          
+          <category> 钉钉、考勤与门禁 </category>
+          
+      </categories>
+      
+      
+        <tags>
+            
+            <tag> 独立项目 </tag>
+            
+            <tag> 钉钉、考勤与门禁 </tag>
+            
+        </tags>
+      
+    </entry>
+    
+    
+    
+    <entry>
+      <title>知识库迁移与内容校核工具</title>
+      <link href="/posts/a049bd46e.html"/>
+      <url>/posts/a049bd46e.html</url>
+      
+        <content type="html"><![CDATA[<p>知识库迁移的难点在于保留目录、正文和附件之间的关系。我把导出、校验、复制和回查拆成独立工具，便于先核对源状况，再按小批量迁移。</p><span id="more"></span><h2 id="功能">功能</h2><ul><li>导出知识库目录、页面结构和资源索引。</li><li>通过回查与比对识别丢失的链接、图片或附件。</li><li>按准备好的发布树导入内容，保留治理流程和校核记录。</li></ul><h2 id="实现">实现</h2><p>Python 工具分拆只读检查和实际写入，PowerShell 提供批量启动入口。迁移工具包保留页面验证、治理和媒体检查的测试。</p>]]></content>
+      
+      
+      <categories>
+          
+          <category> 项目作品集 </category>
+          
+          <category> 钉钉、考勤与门禁 </category>
+          
+      </categories>
+      
+      
+        <tags>
+            
+            <tag> 独立项目 </tag>
+            
+            <tag> 钉钉、考勤与门禁 </tag>
+            
+        </tags>
+      
+    </entry>
+    
+    
+    
+    <entry>
+      <title>物流同步系统</title>
+      <link href="/posts/ac6b7295a.html"/>
+      <url>/posts/ac6b7295a.html</url>
+      
+        <content type="html"><![CDATA[<p>把多来源的物流节点按统一字段整理后同步到业务表，帮助团队核对运输进度并减少反复录入。</p><span id="more"></span><h2 id="功能">功能</h2><ul><li>用不同运输来源的适配器读取节点和时间，对状态和关键字段统一归一化。</li><li>把同一次同步的预检、增量更新与异常结果分开，支持先核对再回写。</li><li>服务版有定时入口、状态日志和错误恢复设计，旧实现便于回溯字段变化。</li></ul><h2 id="实现">实现</h2><p>Python 服务将来源采集、规则映射、表格写入与调度分层。测试涵盖日期转换、同步错误和部分物流接口响应。</p><h2 id="项目状态">项目状态</h2><p>所有业务规则都以服务版本中的配置为准。此次文章整理未触发物流拉取、报告发送或表格写入。</p>]]></content>
+      
+      
+      <categories>
+          
+          <category> 项目作品集 </category>
+          
+          <category> 仓储与物流 </category>
+          
+      </categories>
+      
+      
+        <tags>
+            
+            <tag> 独立项目 </tag>
+            
+            <tag> 仓储与物流 </tag>
+            
+        </tags>
+      
+    </entry>
+    
+    
+    
+    <entry>
+      <title>谷仓 OMS 上传及约车工具</title>
+      <link href="/posts/a8312179b.html"/>
+      <url>/posts/a8312179b.html</url>
+      
+        <content type="html"><![CDATA[<p>把本来分散在仓库后台和本地数据表的 ARN 附件上传、约车信息整理到一个桌面端工具中。</p><span id="more"></span><h2 id="功能">功能</h2><ul><li>按参考号发现候选订单，选择待处理记录并核对商品及仓库摘要。</li><li>匹配待上传的文件和预约资料，预检附件、预约日期与数量。</li><li>用不同页签区分附件上传和约车，按条记录处理结果。</li></ul><h2 id="实现">实现</h2><p>桌面界面使用 PySide，订单模型、Excel 匹配、附件匹配和流程执行是各自独立的模块。</p><h2 id="项目状态">项目状态</h2><p>两张截图使用应用真实窗口，显示合成订单和仓库。未登录 OMS 或执行上传与预约。</p><h2 id="界面">界面</h2><p><img src="/assets/project-portfolio/goodcang-oms-tool/arn-preview.png" alt="实际桌面窗口中的 ARN 附件上传页签，订单为合成数据。"></p><p>实际桌面窗口中的 ARN 附件上传页签，订单为合成数据。</p><p><img src="/assets/project-portfolio/goodcang-oms-tool/booking-preview.png" alt="实际桌面窗口中的约车页签，仓库和预约记录均为示例。"></p><p>实际桌面窗口中的约车页签，仓库和预约记录均为示例。</p>]]></content>
+      
+      
+      <categories>
+          
+          <category> 项目作品集 </category>
+          
+          <category> 仓储与物流 </category>
+          
+      </categories>
+      
+      
+        <tags>
+            
+            <tag> 独立项目 </tag>
+            
+            <tag> 仓储与物流 </tag>
+            
+        </tags>
+      
+    </entry>
+    
+    
+    
+    <entry>
+      <title>物流分托工具</title>
+      <link href="/posts/a9067ebe5.html"/>
+      <url>/posts/a9067ebe5.html</url>
+      
+        <content type="html"><![CDATA[<p>根据订单箱数、产品箱规和托盘限制自动计算分托建议，在生成工作簿前先预览总量、每托明细和异常项。</p><span id="more"></span><h2 id="功能">功能</h2><ul><li>按订单与发收仓信息归组，匹配商品箱规并计算箱数、重量和体积。</li><li>同时约束托盘尺寸、堆高和重量，标记体积偏低的尾托与资料不匹配。</li><li>提供受控重排、分托预览和工作簿导出，并保留可复用的参数模板。</li></ul><h2 id="实现">实现</h2><p>分托算法独立于界面和表格读写。PySide 界面展示配置、汇总和逐托结果，历史版本也保留命令行入口。</p><h2 id="项目状态">项目状态</h2><p>截图中的商品、仓库、订单和阈值为合成示例，结果由实际分托算法计算。</p><h2 id="界面">界面</h2><p><img src="/assets/project-portfolio/logistics-palletizer/pallet-preview.png" alt="实际分托预览窗。订单与箱规为合成数据，结果由项目算法计算。"></p><p>实际分托预览窗。订单与箱规为合成数据，结果由项目算法计算。</p>]]></content>
+      
+      
+      <categories>
+          
+          <category> 项目作品集 </category>
+          
+          <category> 仓储与物流 </category>
+          
+      </categories>
+      
+      
+        <tags>
+            
+            <tag> 独立项目 </tag>
+            
+            <tag> 仓储与物流 </tag>
+            
+        </tags>
+      
+    </entry>
+    
+    
+    
+    <entry>
+      <title>Windows 网络诊断采集</title>
+      <link href="/posts/a496e2a74.html"/>
+      <url>/posts/a496e2a74.html</url>
+      
+        <content type="html"><![CDATA[<p>从 Windows 主机集中采集网络资料，并对照不同 DNS 解析结果辅助排查。</p><span id="more"></span><h2 id="功能">功能</h2><ul><li>识别 IPv4 默认网关并记录本机接口、路由和 DNS 配置</li><li>比较系统 DNS 和公共 DNS 的查询结果，保存连通性测试输出</li><li>采集相关系统事件与网络状态，生成可供排查的本地报告</li></ul><h2 id="实现">实现</h2><p>使用批处理入口和 PowerShell 调用 Windows 原生网络命令、DNS 查询和事件日志接口。</p><h2 id="项目状态">项目状态</h2><p>报告包含本机标识、网络配置与事件日志。公开前应单独审查报告。</p>]]></content>
+      
+      
+      <categories>
+          
+          <category> 项目作品集 </category>
+          
+          <category> 运维与工作区 </category>
+          
+      </categories>
+      
+      
+        <tags>
+            
+            <tag> 独立项目 </tag>
+            
+            <tag> 运维与工作区 </tag>
+            
+        </tags>
+      
+    </entry>
+    
+    
+    
+    <entry>
+      <title>海外仓发货计划 UPC 同步</title>
+      <link href="/posts/a3505ca6e.html"/>
+      <url>/posts/a3505ca6e.html</url>
+      
+        <content type="html"><![CDATA[<p>把文档内的商品条码与海外仓发货计划关联，帮助操作者确认哪些明细能同步，哪些需要先解决条码歧义。</p><span id="more"></span><h2 id="功能">功能</h2><ul><li>读取文档中的商品标识和条码，对格式及重复记录先做归一化。</li><li>匹配发货计划行，区分缺失、冲突、已一致和待更新的数据。</li><li>提供预览和正式执行两个入口，记录每一批的处理状态和失败信息。</li></ul><h2 id="实现">实现</h2><p>工具由表格读取、ERP 客户端和同步脚本组成。匹配逻辑与登录配置分开，便于只验证数据整理部分。</p><h2 id="项目状态">项目状态</h2><p>文章使用字段含义说明流程，不展示真实商品条码、表格位置、账号或生产配置。</p>]]></content>
+      
+      
+      <categories>
+          
+          <category> 项目作品集 </category>
+          
+          <category> 领星 ERP 与紫鸟 </category>
+          
+      </categories>
+      
+      
+        <tags>
+            
+            <tag> 独立项目 </tag>
+            
+            <tag> 领星 ERP 与紫鸟 </tag>
+            
+        </tags>
+      
+    </entry>
+    
+    
+    
+    <entry>
+      <title>VC 链接价格监控与运营复盘</title>
+      <link href="/posts/aec40aa20.html"/>
+      <url>/posts/aec40aa20.html</url>
+      
+        <content type="html"><![CDATA[<p>结合商品页信号和 Keepa 历史，集中查看价格、购物车与促销变化。</p><span id="more"></span><h2 id="功能">功能</h2><ul><li>对比 Amazon 页面信号、Keepa 当前及历史价格。</li><li>在只读查询页按日期、商品及负责人筛查价格和库存异常。</li><li>通过本地数据库存历史记录并生成复盘表格。</li></ul><h2 id="实现">实现</h2><p>Python 命令行组织采集，SQLite 存储历史，内置 Web 服务提供筛选和导出。</p><h2 id="项目状态">项目状态</h2><p>公开展示建议用合成商品并禁用电商、代理和通知调用。</p><h2 id="界面">界面</h2><p><img src="/assets/project-portfolio/vc-listing-price-monitor/vc-monitor.png" alt="VC 链接价格监控查询页，表格使用合成商品和价格。"></p><p>VC 链接价格监控查询页，表格使用合成商品和价格。</p>]]></content>
+      
+      
+      <categories>
+          
+          <category> 项目作品集 </category>
+          
+          <category> 价格与促销 </category>
+          
+      </categories>
+      
+      
+        <tags>
+            
+            <tag> 独立项目 </tag>
+            
+            <tag> 价格与促销 </tag>
+            
+        </tags>
+      
+    </entry>
+    
+    
+    
+    <entry>
+      <title>AI 成果汇报网站脚手架</title>
+      <link href="/posts/a262575c3.html"/>
+      <url>/posts/a262575c3.html</url>
+      
+        <content type="html"><![CDATA[<p>为 AI 成果汇报预留的 ChatGPT Sites 项目目录，处于模板初始化阶段。</p><span id="more"></span><h2 id="文件内容">文件内容</h2><ul><li>Vinext 和 React 的启动骨架，以及 Worker 配置。</li><li>空白的数据库结构文件和模板自带的测试。</li><li>默认首页显示初始化提示，成果列表和图表均待开发。</li></ul><h2 id="留档说明">留档说明</h2><p>文首日期沿用归档中的模板文件修改时间。现有文件记录的是初始化阶段。</p>]]></content>
+      
+      
+      <categories>
+          
+          <category> 项目作品集 </category>
+          
+          <category> 平台与 AI </category>
+          
+      </categories>
+      
+      
+        <tags>
+            
+            <tag> 平台与 AI </tag>
+            
+            <tag> 原型 / 脚手架 </tag>
+            
+        </tags>
+      
+    </entry>
+    
+    
+    
+    <entry>
+      <title>ESP32 排班门禁</title>
+      <link href="/posts/a46bbdc5e.html"/>
+      <url>/posts/a46bbdc5e.html</url>
+      
+        <content type="html"><![CDATA[<p>基于 ESP32 编写的排班门禁示例。设备运行时根据授权的排班与设备状态处理触发条件，并提供首次配置入口。</p><span id="more"></span><h2 id="功能">功能</h2><ul><li>提供设备首次配置页，方便在本地录入连接和排班相关设置。</li><li>在联网后刷新排班并保留必要的本地状态，按配置条件协调门禁硬件。</li><li>记录状态与异常，便于定位网络、设备配置和排班读取问题。</li></ul><h2 id="实现">实现</h2><p>Arduino 工程将配置存储、排班请求、控制状态和本地配置页放在同一固件中，提供脱敏的本地配置模板。</p><h2 id="项目状态">项目状态</h2><p>截图是从固件源码真实配置页渲染的空白表单，未连接设备、填写账号或操作任何门禁。</p><h2 id="界面">界面</h2><p><img src="/assets/project-portfolio/esp32-attendance-access-control/config-portal-preview.png" alt="固件内置的首次配置页离线渲染。各配置值均为空。"></p><p>固件内置的首次配置页离线渲染。各配置值均为空。</p>]]></content>
+      
+      
+      <categories>
+          
+          <category> 项目作品集 </category>
+          
+          <category> 钉钉、考勤与门禁 </category>
+          
+      </categories>
+      
+      
+        <tags>
+            
+            <tag> 独立项目 </tag>
+            
+            <tag> 钉钉、考勤与门禁 </tag>
+            
+        </tags>
+      
+    </entry>
+    
+    
+    
+    <entry>
+      <title>SQL Server 每日备份</title>
+      <link href="/posts/aaf6beb5d.html"/>
+      <url>/posts/aaf6beb5d.html</url>
+      
+        <content type="html"><![CDATA[<p>用于 Windows 环境的 SQL Server 定时备份脚本。适合把手工重复的数据库备份步骤整理成可追查的日常任务。</p><span id="more"></span><h2 id="功能">功能</h2><ul><li>用数据库客户端提交计划内的备份命令，并按日期保存备份文件。</li><li>记录执行返回状态，便于在定时任务中发现失败。</li><li>按配置清理超过保留期的历史备份，便于管理磁盘空间。</li></ul><h2 id="实现">实现</h2><p>批处理脚本配合 SQL Server 命令行客户端和 Windows 定时任务。源代码归档和实际数据备份分开管理。</p><h2 id="项目状态">项目状态</h2><p>只介绍一般备份流程。此次未连接数据库，未验证实际恢复。</p>]]></content>
+      
+      
+      <categories>
+          
+          <category> 项目作品集 </category>
+          
+          <category> 运维与工作区 </category>
+          
+      </categories>
+      
+      
+        <tags>
+            
+            <tag> 独立项目 </tag>
+            
+            <tag> 运维与工作区 </tag>
+            
+        </tags>
+      
+    </entry>
+    
+    
+    
+    <entry>
+      <title>领星 ERP 网页接口与海外仓小工具</title>
+      <link href="/posts/ad67d2595.html"/>
+      <url>/posts/ad67d2595.html</url>
+      
+        <content type="html"><![CDATA[<p>为有授权的 ERP 数据查询和海外仓明细维护提供共用客户端。各个小任务可以复用登录状态与响应处理。</p><span id="more"></span><h2 id="功能">功能</h2><ul><li>按日期查询海外仓计划并导出便于对照的结果表。</li><li>对计划明细的目标自定义字段执行受约束的单项更新。</li><li>统一处理授权状态、分页响应和错误反馈，保留便于回查的旧版示例。</li></ul><h2 id="实现">实现</h2><p>授权、网页接口客户端和任务入口分为独立模块。运行时配置在本地加载，历史版本单独维护。</p><h2 id="项目状态">项目状态</h2><p>只介绍模块边界和业务用途。现场网络、会话材料及可直接写入的细节不用于展示。</p>]]></content>
+      
+      
+      <categories>
+          
+          <category> 项目作品集 </category>
+          
+          <category> 领星 ERP 与紫鸟 </category>
+          
+      </categories>
+      
+      
+        <tags>
+            
+            <tag> 领星 ERP 与紫鸟 </tag>
+            
+            <tag> 同类工具合集 </tag>
+            
+        </tags>
+      
+    </entry>
+    
+    
+    
+    <entry>
+      <title>领星平台仓与海外仓费用同步</title>
+      <link href="/posts/ade2fa3f3.html"/>
+      <url>/posts/ade2fa3f3.html</url>
+      
+        <content type="html"><![CDATA[<p>把分散在发货单、费用记录和操作日志里的信息归到可以回看和对照的费用记录，支持财务与物流核对同一笔费用。</p><span id="more"></span><h2 id="功能">功能</h2><ul><li>按发货范围分批采集历史费用、费用状态和相关操作日志。</li><li>把费用行归一化为可比较的记录，与数据库、分摊记录及人工核对表逐项比对。</li><li>保留本地快照、复查和导出入口，方便定位缺失或金额不一致的项目。</li></ul><h2 id="实现">实现</h2><p>Python 负责抓取、校验和导出。SQLite 用于保存本地处理状态，MySQL 写入适配器与对账工具分开维护。</p><h2 id="项目状态">项目状态</h2><p>已保留源代码、定时入口和回归用例。本次未读取任何现场财务值，也未对数据库进行同步。</p>]]></content>
+      
+      
+      <categories>
+          
+          <category> 项目作品集 </category>
+          
+          <category> 领星 ERP 与紫鸟 </category>
+          
+      </categories>
+      
+      
+        <tags>
+            
+            <tag> 独立项目 </tag>
+            
+            <tag> 领星 ERP 与紫鸟 </tag>
+            
+        </tags>
+      
+    </entry>
+    
+    
+    
+    <entry>
+      <title>领星销售退货查询与工作簿导出</title>
+      <link href="/posts/aa4f1d0be.html"/>
+      <url>/posts/aa4f1d0be.html</url>
+      
+        <content type="html"><![CDATA[<p>把批量退货查询整理成便于客服或运营复核的工作簿，减少在页面间逐单查询和复制的时间。</p><span id="more"></span><h2 id="功能">功能</h2><ul><li>读取一批待核对的订单编号，采集可匹配的退货记录和必要标识。</li><li>保留订单与退货明细之间的对应关系，整理返回、未匹配和失败记录。</li><li>用工作簿分别呈现单批结果和合并结果，便于复查与交接。</li></ul><h2 id="实现">实现</h2><p>Python 负责查询与标识保留，JavaScript 工作簿脚本负责将结构化结果排版。两部分共享同一批次的输入输出协议。</p><h2 id="项目状态">项目状态</h2><p>公开文字只描述流程，不附真实订单、客户信息或含业务结果的工作簿。</p>]]></content>
+      
+      
+      <categories>
+          
+          <category> 项目作品集 </category>
+          
+          <category> 领星 ERP 与紫鸟 </category>
+          
+      </categories>
+      
+      
+        <tags>
+            
+            <tag> 独立项目 </tag>
+            
+            <tag> 领星 ERP 与紫鸟 </tag>
+            
+        </tags>
+      
+    </entry>
+    
+    
+    
+    <entry>
+      <title>Windows RDS 部署脚本</title>
+      <link href="/posts/ab06124c7.html"/>
+      <url>/posts/ab06124c7.html</url>
+      
+        <content type="html"><![CDATA[<p>将 Windows 远程桌面服务的部署和相关系统配置整理为批处理与 PowerShell 入口。</p><span id="more"></span><h2 id="功能">功能</h2><ul><li>通过批处理入口执行部署流程</li><li>检查远程桌面服务和依赖环境</li><li>集中设置远程桌面运行所需配置并输出脚本执行状态</li></ul><h2 id="实现">实现</h2><p>由批处理协调 PowerShell 脚本，配置脚本使用 Windows 系统服务与配置接口，适合在受控设备上执行。</p><h2 id="项目状态">项目状态</h2><p>部署可能改变本机系统配置。网站文档不包含执行结果或环境配置值。</p>]]></content>
+      
+      
+      <categories>
+          
+          <category> 项目作品集 </category>
+          
+          <category> 运维与工作区 </category>
+          
+      </categories>
+      
+      
+        <tags>
+            
+            <tag> 独立项目 </tag>
+            
+            <tag> 运维与工作区 </tag>
+            
+        </tags>
+      
+    </entry>
+    
+    
+    
+    <entry>
+      <title>Clash 节点延迟监测</title>
+      <link href="/posts/a62e00ea0.html"/>
+      <url>/posts/a62e00ea0.html</url>
+      
+        <content type="html"><![CDATA[<p>在具备授权的本地代理环境中定时记录节点延迟，用于比对稳定性。</p><span id="more"></span><h2 id="功能">功能</h2><ul><li>通过 PowerShell 和 Python 入口检测连接延迟，并按时间写入 CSV</li><li>比较不同测试目标或探测方式的结果，便于定位异常</li><li>提供计划任务设置和锁文件辅助脚本，避免采集重叠</li></ul><h2 id="实现">实现</h2><p>脚本调用本地 Clash 接口或套接字探测，并用任务计划与 CSV 完成周期采集。</p><h2 id="项目状态">项目状态</h2><p>代理节点和订阅配置由环境提供。页面资料不含节点线路或端点值。</p>]]></content>
+      
+      
+      <categories>
+          
+          <category> 项目作品集 </category>
+          
+          <category> 运维与工作区 </category>
+          
+      </categories>
+      
+      
+        <tags>
+            
+            <tag> 独立项目 </tag>
+            
+            <tag> 运维与工作区 </tag>
+            
+        </tags>
+      
+    </entry>
+    
+    
+    
+    <entry>
+      <title>紫鸟邮件读取与本地归档工具</title>
+      <link href="/posts/a448dc8c0.html"/>
+      <url>/posts/a448dc8c0.html</url>
+      
+        <content type="html"><![CDATA[<p>把分散的邮件来源和相关报告整理成可复查的记录，让批次归档和后续筛选使用一致格式。</p><span id="more"></span><h2 id="功能">功能</h2><ul><li>解析本地邮件文件和邮件标题、正文，按匹配规则整理相关记录。</li><li>从获授权的业务浏览器场景处理相关报告并跟踪下载状态。</li><li>将邮件提取和报告下载结果汇总，另有 EML 转换辅助脚本。</li></ul><h2 id="实现">实现</h2><p>邮件解析、会话管理、报告下载和结果写出分模块维护。表格输出用于本地审核。</p><h2 id="项目状态">项目状态</h2><p>未接入真实邮箱、联系人或附件。文章不使用真实邮件内容和工作簿。</p>]]></content>
+      
+      
+      <categories>
+          
+          <category> 项目作品集 </category>
+          
+          <category> 领星 ERP 与紫鸟 </category>
+          
+      </categories>
+      
+      
+        <tags>
+            
+            <tag> 独立项目 </tag>
+            
+            <tag> 领星 ERP 与紫鸟 </tag>
+            
+        </tags>
+      
+    </entry>
+    
+    
+    
+    <entry>
+      <title>领星产品资料提醒</title>
+      <link href="/posts/af948c4ed.html"/>
+      <url>/posts/af948c4ed.html</url>
+      
+        <content type="html"><![CDATA[<p>让团队在产品资料缺项进入后续环节前发现问题。按照采购、入库和属性变更的触发场景共用同一套查询和检查基础。</p><span id="more"></span><h2 id="功能">功能</h2><ul><li>检查近期采购与入库记录关联的商品资料，对缺失字段做分类整理。</li><li>根据产品属性创建或变更信息检查需要补齐的资料，并按规则组织待办。</li><li>提供单商品查询入口，方便对提醒条目进行人工复核。</li></ul><h2 id="实现">实现</h2><p>Python 提醒脚本共享 API 客户端与本地配置。各场景有独立查询入口，入库和属性变更保留回归测试。</p><h2 id="项目状态">项目状态</h2><p>保留检查流程和提示方式。实际用到的业务字段、负责人和通知接收范围由本地配置决定。</p>]]></content>
+      
+      
+      <categories>
+          
+          <category> 项目作品集 </category>
+          
+          <category> 领星 ERP 与紫鸟 </category>
+          
+      </categories>
+      
+      
+        <tags>
+            
+            <tag> 独立项目 </tag>
+            
+            <tag> 领星 ERP 与紫鸟 </tag>
+            
+        </tags>
+      
+    </entry>
+    
+    
+    
+    <entry>
+      <title>亚马逊广告与奖金报告下载工具</title>
+      <link href="/posts/ab975a253.html"/>
+      <url>/posts/ab975a253.html</url>
+      
+        <content type="html"><![CDATA[<p>把多店铺的报告请求、生成状态和下载结果串成一项可管理的批处理任务，让操作者更容易发现遗漏。</p><span id="more"></span><h2 id="功能">功能</h2><ul><li>按店铺列表安排报告获取，区分广告与奖金业务流程。</li><li>跟踪报告生成和下载状态，记录超时、失败及可重试项目。</li><li>用一致的命名和目录规则保存结果，便于后续比对。</li></ul><h2 id="实现">实现</h2><p>Python 分离店铺列表读取、授权浏览器管理和报告操作。主入口、状态记录与重试测试归在同一项目。</p><h2 id="项目状态">项目状态</h2><p>实际报告内容和账号接入步骤只在授权环境使用，本次整理未访问店铺后台。</p>]]></content>
+      
+      
+      <categories>
+          
+          <category> 项目作品集 </category>
+          
+          <category> 领星 ERP 与紫鸟 </category>
+          
+      </categories>
+      
+      
+        <tags>
+            
+            <tag> 独立项目 </tag>
+            
+            <tag> 领星 ERP 与紫鸟 </tag>
+            
+        </tags>
+      
+    </entry>
+    
+    
+    
+    <entry>
+      <title>紫鸟店铺邮箱配置工具</title>
+      <link href="/posts/a01c98244.html"/>
+      <url>/posts/a01c98244.html</url>
+      
+        <content type="html"><![CDATA[<p>面向多个店铺和站点的通知偏好整理，使用批次名单、明确目标和逐站点结果来降低配置遗漏。</p><span id="more"></span><h2 id="功能">功能</h2><ul><li>读取预先确认的店铺、站点和通知邮箱配置。</li><li>在各自的站点上下文中确认当前状态，并处理指定的配置变更。</li><li>记录成功与失败条目，可从失败清单中选择重试对象。</li></ul><h2 id="实现">实现</h2><p>Python 主入口负责读取名单和分派站点任务，浏览器会话、页面适配与重试是分开的模块。</p><h2 id="项目状态">项目状态</h2><p>只展示流程描述。实际联系邮箱、店铺身份或后台操作步骤均不用于发布。</p>]]></content>
+      
+      
+      <categories>
+          
+          <category> 项目作品集 </category>
+          
+          <category> 领星 ERP 与紫鸟 </category>
+          
+      </categories>
+      
+      
+        <tags>
+            
+            <tag> 独立项目 </tag>
+            
+            <tag> 领星 ERP 与紫鸟 </tag>
+            
+        </tags>
+      
+    </entry>
+    
+    
+    
+    <entry>
+      <title>根据排班安排桌面音量任务</title>
+      <link href="/posts/a5bc3dd20.html"/>
+      <url>/posts/a5bc3dd20.html</url>
+      
+        <content type="html"><![CDATA[<p>这个小脚本把排班检查和 Windows 桌面任务连起来，让需要调整音量的时间由规则计算，从而减少重复设置。</p><span id="more"></span><h2 id="功能">功能</h2><ul><li>从排班结果提取需要处理的时段。</li><li>根据时段组织开关音量或设置音量的动作。</li><li>生成对应的计划任务参数。</li></ul><h2 id="实现">实现</h2><p>Python 将输入排班、时段判断与 Windows 计划任务调用连接起来，适合在控制机器上定时运行。</p>]]></content>
+      
+      
+      <categories>
+          
+          <category> 项目作品集 </category>
+          
+          <category> 运维与工作区 </category>
+          
+      </categories>
+      
+      
+        <tags>
+            
+            <tag> 同类工具合集 </tag>
+            
+            <tag> 运维与工作区 </tag>
+            
+        </tags>
+      
+    </entry>
+    
+    
+    
+    <entry>
+      <title>紫鸟账号、终端与授权管理</title>
+      <link href="/posts/a32382130.html"/>
+      <url>/posts/a32382130.html</url>
+      
+        <content type="html"><![CDATA[<p>集中处理账号和终端维护中的重复操作，帮助管理员在同一套规则下整理清单、检查改动计划并追踪逐条结果。</p><span id="more"></span><h2 id="功能">功能</h2><ul><li>列出和整理管理范围内的账号，支持批量对照名称与对应记录。</li><li>按已授权管理项处理终端关系、登录信息或权限设置的变更。</li><li>批量与交互入口分别保留，便于先检查计划、逐项确认结果。</li></ul><h2 id="实现">实现</h2><p>Python API 客户端负责调用管理能力，批量入口读取配置并分派到具体操作。命名处理脚本与账号管理一起归档。</p><h2 id="项目状态">项目状态</h2><p>涉及权限或账号修改的操作以管理员职责和批准范围为准。公开内容仅描述工具职责。</p>]]></content>
+      
+      
+      <categories>
+          
+          <category> 项目作品集 </category>
+          
+          <category> 领星 ERP 与紫鸟 </category>
+          
+      </categories>
+      
+      
+        <tags>
+            
+            <tag> 独立项目 </tag>
+            
+            <tag> 领星 ERP 与紫鸟 </tag>
+            
+        </tags>
+      
+    </entry>
+    
+    
+    
+    <entry>
+      <title>新品资料核查与快办提醒</title>
+      <link href="/posts/a56f5edb0.html"/>
+      <url>/posts/a56f5edb0.html</url>
+      
+        <content type="html"><![CDATA[<p>这个工具把新品资料检查放在提醒前面。它先从产品接口获取待检查信息，再整理缺失字段和处理建议，方便把补齐资料这件事交给对应的人。</p><span id="more"></span><h2 id="功能">功能</h2><ul><li>按新品筛选和读取产品信息。</li><li>逐项判断资料是否齐备，整理待补内容。</li><li>保留预览入口，在发送快办任务前查看拟生成的内容。</li></ul><h2 id="实现">实现</h2><p>Python 分离产品读取、签名调用、校验和任务生成。源码包含接口和签名的测试脚本，归档的配置按本机环境填写。</p>]]></content>
+      
+      
+      <categories>
+          
+          <category> 项目作品集 </category>
+          
+          <category> 钉钉、考勤与门禁 </category>
+          
+      </categories>
+      
+      
+        <tags>
+            
+            <tag> 独立项目 </tag>
+            
+            <tag> 钉钉、考勤与门禁 </tag>
+            
+        </tags>
+      
+    </entry>
+    
+    
+    
+    <entry>
+      <title>ERP 角色权限搜索勾选助手</title>
+      <link href="/posts/a27b7fc30.html"/>
+      <url>/posts/a27b7fc30.html</url>
+      
+        <content type="html"><![CDATA[<p>在较长的权限树中找到需要的权限项。搜索面板把关键词、匹配数量和选中状态放到同一处，减少逐项查找。</p><span id="more"></span><h2 id="功能">功能</h2><ul><li>支持多个关键词和精确匹配，并展示命中条数。</li><li>在当前可访问的页面内容中定位示例节点，提供批量勾选或取消操作。</li><li>把权限树本身和面板的搜索逻辑分开，便于先用合成页面检查行为。</li></ul><h2 id="实现">实现</h2><p>浏览器用户脚本按页面元素提取权限文本，通过其独立面板触发搜索和选择。截图中的权限节点均为人工构造。</p><h2 id="项目状态">项目状态</h2><p>仅验证合成节点搜索与勾选。真实权限审核、角色配置和权限变更仍由系统管理员完成。</p><h2 id="界面">界面</h2><p><img src="/assets/project-portfolio/erp-role-browser-helper/role-filter-panel.png" alt="脚本自己的搜索面板。关键词和权限节点均为合成示例。"></p><p>脚本自己的搜索面板。关键词和权限节点均为合成示例。</p>]]></content>
+      
+      
+      <categories>
+          
+          <category> 项目作品集 </category>
+          
+          <category> 领星 ERP 与紫鸟 </category>
+          
+      </categories>
+      
+      
+        <tags>
+            
+            <tag> 独立项目 </tag>
+            
+            <tag> 领星 ERP 与紫鸟 </tag>
+            
+        </tags>
+      
+    </entry>
+    
+    
+    
+    <entry>
+      <title>节日互动活动原型</title>
+      <link href="/posts/ac690ea0c.html"/>
+      <url>/posts/ac690ea0c.html</url>
+      
+        <content type="html"><![CDATA[<p>我把一次节日互动拆成了登录、轮次、提交和结果展示几个页面，便于用少量代码校验活动流程。管理页面保留了查看轮次和活动状态的入口。</p><span id="more"></span><h2 id="功能">功能</h2><ul><li>处理活动入口与用户会话。</li><li>按轮次提交选择并显示当前活动状态。</li><li>读取当前轮次、参与人数和历史结果。</li></ul><h2 id="实现">实现</h2><p>Flask 承载页面、会话与 JSON 接口，HTML 原型演示各个页面状态。该稿只记录流程，不采用真实参与数据。</p><h2 id="界面">界面</h2><p><img src="/assets/project-portfolio/holiday-event-app/preview.png" alt="节日互动原型的轮次看板，参与者和积分均为合成示例"></p><p>节日互动原型的轮次看板，参与者和积分均为合成示例</p>]]></content>
+      
+      
+      <categories>
+          
+          <category> 项目作品集 </category>
+          
+          <category> 日历、天气与看板 </category>
+          
+      </categories>
+      
+      
+        <tags>
+            
+            <tag> 原型 / 脚手架 </tag>
+            
+            <tag> 日历、天气与看板 </tag>
+            
+        </tags>
+      
+    </entry>
+    
+    
+    
+    <entry>
+      <title>紫鸟店铺登录与领星助手启动工具</title>
+      <link href="/posts/a5103dd8d.html"/>
+      <url>/posts/a5103dd8d.html</url>
+      
+        <content type="html"><![CDATA[<p>面向需要依次使用多个店铺后台的工作场景，把账号列表、浏览器启动、页面状态确认和助手打开串成可重复的操作流程。</p><span id="more"></span><h2 id="功能">功能</h2><ul><li>按店铺和平台选择启动任务，组织 Amazon、Temu 与 ERP 助手的分支流程。</li><li>跟踪窗口和页面状态，分别记录完成、异常或需要人工处理的结果。</li><li>保留不同代际的登录脚本，便于对照浏览器或页面变化后的行为。</li></ul><h2 id="实现">实现</h2><p>Python 调度层对接获授权的紫鸟客户端，页面操作按平台分模块实现。配置样例和历史实现随代码保留。</p><h2 id="项目状态">项目状态</h2><p>运行依赖用户自身的店铺权限和平台支持。需要额外验证或确认的场景由人工完成。</p>]]></content>
+      
+      
+      <categories>
+          
+          <category> 项目作品集 </category>
+          
+          <category> 领星 ERP 与紫鸟 </category>
+          
+      </categories>
+      
+      
+        <tags>
+            
+            <tag> 独立项目 </tag>
+            
+            <tag> 领星 ERP 与紫鸟 </tag>
+            
+        </tags>
+      
+    </entry>
+    
+    
+    
+    <entry>
+      <title>领星采购单 SKU 字段检查</title>
+      <link href="/posts/a824fa612.html"/>
+      <url>/posts/a824fa612.html</url>
+      
+        <content type="html"><![CDATA[<p>从采购单找到商品资料，对采购继续流转时常用的资料做一致检查。结果以待核对项为单位汇总。</p><span id="more"></span><h2 id="功能">功能</h2><ul><li>从采购单提取应检查的商品明细，并读取相应产品资料。</li><li>分别检查常规资料与报关相关资料，标记缺失项供人工补齐。</li><li>把查询和检查结果整理成可复核的字段清单。</li></ul><h2 id="实现">实现</h2><p>单个 Python 程序封装授权、商品读取和字段检查。使用 requests 与加解密依赖处理获授权的接口交互。</p><h2 id="项目状态">项目状态</h2><p>规则概要可以介绍；企业实际的字段口径、商品和采购数据只留在作业环境。</p>]]></content>
+      
+      
+      <categories>
+          
+          <category> 项目作品集 </category>
+          
+          <category> 领星 ERP 与紫鸟 </category>
+          
+      </categories>
+      
+      
+        <tags>
+            
+            <tag> 独立项目 </tag>
+            
+            <tag> 领星 ERP 与紫鸟 </tag>
+            
+        </tags>
+      
+    </entry>
+    
+    
+    
+    <entry>
+      <title>Windows 用户目录迁移工具</title>
+      <link href="/posts/ab041db59.html"/>
+      <url>/posts/ab041db59.html</url>
+      
+        <content type="html"><![CDATA[<p>以向导组织 Windows 用户目录迁移的检查、目标选择、进度和后续清理界面。</p><span id="more"></span><h2 id="功能">功能</h2><ul><li>浏览和刷新用户选项，并选择目标盘符和目录</li><li>显示迁移流程日志、阶段状态、速度和剩余时间</li><li>提供暂停、继续和中止界面，以及残留扫描与清理入口</li></ul><h2 id="实现">实现</h2><p>主版本为 C# WinForms 向导，分步骤组织界面与日志；归档同时保留早期 C# 单文件和 Python 实现。</p><h2 id="项目状态">项目状态</h2><p>当前 WinForms 源码中迁移和残留扫描的部分行为是模拟演示。页面只展示界面，未验证实际用户目录迁移。</p><h2 id="界面">界面</h2><p><img src="/assets/project-portfolio/windows-user-profile-mover/profile-mover-demo.png" alt="WinForms 向导的用户选择页。应用离屏实绘，账号与提示为演示数据。"></p><p>WinForms 向导的用户选择页。应用离屏实绘，账号与提示为演示数据。</p><p><img src="/assets/project-portfolio/windows-user-profile-mover/profile-target-demo.png" alt="WinForms 向导的迁移目标页。演示盘符与路径未写入，未启动迁移。"></p><p>WinForms 向导的迁移目标页。演示盘符与路径未写入，未启动迁移。</p>]]></content>
+      
+      
+      <categories>
+          
+          <category> 项目作品集 </category>
+          
+          <category> 运维与工作区 </category>
+          
+      </categories>
+      
+      
+        <tags>
+            
+            <tag> 独立项目 </tag>
+            
+            <tag> 运维与工作区 </tag>
+            
+        </tags>
+      
+    </entry>
+    
+    
+    
+    <entry>
+      <title>温度与降水天气看板</title>
+      <link href="/posts/a287a7257.html"/>
+      <url>/posts/a287a7257.html</url>
+      
+        <content type="html"><![CDATA[<p>这个看板把温度与降水数据分开呈现，并提供按日期和地区查看的入口。它适合先看整体变化，再定位需要关注的位置或时间段。</p><span id="more"></span><h2 id="功能">功能</h2><ul><li>按日期读取温度和降水数据。</li><li>在趋势、地图与地区选择之间查看气象变化。</li><li>在需要时打开详细图表，进一步核对某个对象。</li></ul><h2 id="实现">实现</h2><p>Flask 提供本地页面和日期化数据接口，前端使用 Chart.js 与 Leaflet 展示图表和地图。截图采用模拟天气数据。</p><h2 id="界面">界面</h2><p><img src="/assets/project-portfolio/weather-dashboard/preview.png" alt="天气看板原界面，温度和降水为模拟值，地图底图离线"></p><p>天气看板原界面，温度和降水为模拟值，地图底图离线</p>]]></content>
+      
+      
+      <categories>
+          
+          <category> 项目作品集 </category>
+          
+          <category> 日历、天气与看板 </category>
+          
+      </categories>
+      
+      
+        <tags>
+            
+            <tag> 独立项目 </tag>
+            
+            <tag> 日历、天气与看板 </tag>
+            
+        </tags>
+      
+    </entry>
+    
+    
+    
+    <entry>
+      <title>客服 AI 表格更新服务</title>
+      <link href="/posts/ae88b62f6.html"/>
+      <url>/posts/ae88b62f6.html</url>
+      
+        <content type="html"><![CDATA[<p>把客服表中需要查找的商品字段从数据库整理成统一格式，再发送到授权表格的指定记录。</p><span id="more"></span><h2 id="功能">功能</h2><ul><li>按商品关联字段读取数据库资料并归一化行数据。</li><li>对目标记录执行独立更新，处理暂时性失败和重试。</li><li>保留记录查询与单行更新验证入口，便于检查字段映射。</li></ul><h2 id="实现">实现</h2><p>Python Flask 提供接口入口，连接 PostgreSQL 与表格服务，更新逻辑和输入记录处理在同一服务中维护。</p><h2 id="项目状态">项目状态</h2><p>生产数据库、表格标识和回写样本属于本地配置。本次整理只核对源代码。</p>]]></content>
+      
+      
+      <categories>
+          
+          <category> 项目作品集 </category>
+          
+          <category> 仓储与物流 </category>
+          
+      </categories>
+      
+      
+        <tags>
+            
+            <tag> 独立项目 </tag>
+            
+            <tag> 仓储与物流 </tag>
+            
+        </tags>
+      
+    </entry>
+    
+    
+    
+    <entry>
+      <title>Markdown 编号、清理与 PDF 转文本</title>
+      <link href="/posts/ac33ea879.html"/>
+      <url>/posts/ac33ea879.html</url>
+      
+        <content type="html"><![CDATA[<p>整理文档标题、清理 Markdown 文本，并把可提取的 PDF 文字转换成可继续编辑的文件。</p><span id="more"></span><h2 id="功能">功能</h2><ul><li>为一批 Markdown 文档按标题层级重新编号，保留代码块原样</li><li>清理 Markdown 文本中的多余内容和格式</li><li>从含文本层的本地 PDF 提取文字并保存为 Markdown 文件</li></ul><h2 id="实现">实现</h2><p>三个 Python 入口分别处理目录、文本和 PDF。标题处理使用正则与路径遍历，PDF 入口通过 pdfminer 提取文本。</p><h2 id="项目状态">项目状态</h2><p>转换面向 PDF 文本层。标题编号会修改目标 Markdown 文件，运行前应核对版本或准备副本。</p>]]></content>
+      
+      
+      <categories>
+          
+          <category> 项目作品集 </category>
+          
+          <category> 文档与表格工具 </category>
+          
+      </categories>
+      
+      
+        <tags>
+            
+            <tag> 同类工具合集 </tag>
+            
+            <tag> 文档与表格工具 </tag>
+            
+        </tags>
+      
+    </entry>
+    
+    
+    
+    <entry>
+      <title>三方仓提货状态跟踪与异常提醒</title>
+      <link href="/posts/acba5e75c.html"/>
+      <url>/posts/acba5e75c.html</url>
+      
+        <content type="html"><![CDATA[<p>把第三方仓库的提货状态、表格记录和提醒集中处理，让操作者更快发现提货延迟或状态不一致。</p><span id="more"></span><h2 id="功能">功能</h2><ul><li>整理提货候选与实际提货时间，归一化仓库记录的标识。</li><li>在数据库与业务表之间更新相关节点，保留手工备注或异常信息的处理入口。</li><li>按设定时段发现变化或滞留项目，汇总为便于跟进的提醒。</li></ul><h2 id="实现">实现</h2><p>当前版本将数据库、表格和数据归一化独立封装，提货轮询、双向同步和提醒使用同一基础组件。</p><h2 id="项目状态">项目状态</h2><p>仅介绍同步和提醒结构，不公开现场时限、人员和仓库记录。</p>]]></content>
+      
+      
+      <categories>
+          
+          <category> 项目作品集 </category>
+          
+          <category> 仓储与物流 </category>
+          
+      </categories>
+      
+      
+        <tags>
+            
+            <tag> 独立项目 </tag>
+            
+            <tag> 仓储与物流 </tag>
+            
+        </tags>
+      
+    </entry>
+    
+    
+    
+    <entry>
+      <title>钉钉快办任务导出与核对</title>
+      <link href="/posts/a47e6c942.html"/>
+      <url>/posts/a47e6c942.html</url>
+      
+        <content type="html"><![CDATA[<p>我把原本需要在快办页面反复定位的任务，整理成一套可批量查询和交叉核对的脚本。它适合拿到任务清单后核对状态、所属项目和组织口径。</p><span id="more"></span><h2 id="功能">功能</h2><ul><li>汇总不同空间和项目中的任务并生成表格。</li><li>为项目 ID 匹配可读名称，补全导出字段。</li><li>并排比较精简请求与全量结果，便于排查漏项。</li></ul><h2 id="实现">实现</h2><p>Python 封装 HTTP 访问和命令入口，主流程与临时核对脚本分开。归档中保留了多个时间阶段的实现，用于对照字段和查询范围。</p>]]></content>
+      
+      
+      <categories>
+          
+          <category> 项目作品集 </category>
+          
+          <category> 钉钉、考勤与门禁 </category>
+          
+      </categories>
+      
+      
+        <tags>
+            
+            <tag> 独立项目 </tag>
+            
+            <tag> 钉钉、考勤与门禁 </tag>
+            
+        </tags>
+      
+    </entry>
+    
+    
+    
+    <entry>
+      <title>Frappe 应用门户</title>
+      <link href="/posts/a70ebed42.html"/>
+      <url>/posts/a70ebed42.html</url>
+      
+        <content type="html"><![CDATA[<p>在 Frappe 中集中呈现内部应用入口和可配置的 Dashboard。</p><span id="more"></span><h2 id="功能">功能</h2><ul><li>以 DocType 管理应用入口与门户内容。</li><li>通过授权 API 读取导航和页面配置。</li><li>提供门户路线和浏览器页面模板，支持在 Frappe Bench 独立安装。</li></ul><h2 id="实现">实现</h2><p>Frappe v15 应用，以 Python 方法、DocType 和 Jinja 页面组合门户。</p><h2 id="项目状态">项目状态</h2><p>截图在隔离环境中用模拟接口数据渲染原页面。该图用于展示导航和卡片结构，Frappe 的生产登录与权限流程未验证。</p><h2 id="界面">界面</h2><p><img src="/assets/project-portfolio/frappe-workspace-portal/portal-preview.png" alt="门户原页面的离线渲染，菜单、卡片和品牌标识均为演示样例"></p><p>门户原页面的离线渲染，菜单、卡片和品牌标识均为演示样例</p>]]></content>
+      
+      
+      <categories>
+          
+          <category> 项目作品集 </category>
+          
+          <category> 平台与 AI </category>
+          
+      </categories>
+      
+      
+        <tags>
+            
+            <tag> 平台与 AI </tag>
+            
+            <tag> 独立项目 </tag>
+            
+        </tags>
+      
+    </entry>
+    
+    
+    
+    <entry>
+      <title>商品页面视频整理桌面工具</title>
+      <link href="/posts/a073c8216.html"/>
+      <url>/posts/a073c8216.html</url>
+      
+        <content type="html"><![CDATA[<p>这个桌面原型给批量收集商品页视频提供统一入口。用户把要处理的对象、输出位置和运行参数配置好后，可以从界面查看每条任务的状态。</p><span id="more"></span><h2 id="功能">功能</h2><ul><li>批量读取商品标识、输入清单与处理选项。</li><li>将页面解析和下载任务纳入同一个队列。</li><li>在界面上显示任务进度、输出目录和错误状态。</li></ul><h2 id="实现">实现</h2><p>Python 与 Tkinter 提供界面，后台线程处理任务，浏览器交互使用 Playwright 组件。截图只展示填入合成路径的任务配置界面。</p><h2 id="界面">界面</h2><p><img src="/assets/project-portfolio/amazon-video-downloader/video-downloader-form.png" alt="真实 Tkinter 视频任务配置与日志面板。仅填入合成文件名和输出目录，浏览器与下载流程均未启动。"></p><p>真实 Tkinter 视频任务配置与日志面板。仅填入合成文件名和输出目录，浏览器与下载流程均未启动。</p>]]></content>
+      
+      
+      <categories>
+          
+          <category> 项目作品集 </category>
+          
+          <category> 个人站点与内容制作 </category>
+          
+      </categories>
+      
+      
+        <tags>
+            
+            <tag> 独立项目 </tag>
+            
+            <tag> 个人站点与内容制作 </tag>
+            
+        </tags>
+      
+    </entry>
+    
+    
+    
+    <entry>
+      <title>ERP 中台首页原型</title>
+      <link href="/posts/a507c5966.html"/>
+      <url>/posts/a507c5966.html</url>
+      
+        <content type="html"><![CDATA[<p>用静态页面验证后台首页如何呈现待办、业务入口和统计。</p><span id="more"></span><h2 id="功能">功能</h2><ul><li>主导航、应用中心、待办事项和消息汇集在同页。</li><li>销售趋势、渠道分布与最近订单区域用于演示仪表盘布局。</li><li>使用小型脚本处理菜单和界面切换。</li></ul><h2 id="实现">实现</h2><p>HTML、CSS 和 JavaScript 静态原型，以首页文件独立打开。</p><h2 id="项目状态">项目状态</h2><p>统计与订单区是原型示例，尚未接入 ERP 服务。</p><h2 id="界面">界面</h2><p><img src="/assets/project-portfolio/erp-homepage-prototype/erp-home.png" alt="ERP 首页静态原型的导航、统计卡片与示例区域。"></p><p>ERP 首页静态原型的导航、统计卡片与示例区域。</p>]]></content>
+      
+      
+      <categories>
+          
+          <category> 项目作品集 </category>
+          
+          <category> 平台与 AI </category>
+          
+      </categories>
+      
+      
+        <tags>
+            
+            <tag> 平台与 AI </tag>
+            
+            <tag> 原型 / 脚手架 </tag>
+            
+        </tags>
+      
+    </entry>
+    
+    
+    
+    <entry>
+      <title>中台仪表盘原型</title>
+      <link href="/posts/a49716a23.html"/>
+      <url>/posts/a49716a23.html</url>
+      
+        <content type="html"><![CDATA[<p>用轻量 Web 原型验证门户、数据中心和 AI 创新入口的组织方式。</p><span id="more"></span><h2 id="功能">功能</h2><ul><li>在同一导航中切换门户、数据中心和 AI 创新内容。</li><li>Flask 接口向页面提供导航结构及不同区域的数据。</li><li>保留 HTML 预览版用于对照早期信息布局。</li></ul><h2 id="实现">实现</h2><p>Flask 模板渲染页面，浏览器端 JavaScript 处理区域切换，CSS 定义版面。</p><h2 id="项目状态">项目状态</h2><p>原型体现页面和导航设计。</p><h2 id="界面">界面</h2><p><img src="/assets/project-portfolio/dashboard-prototype/portal-demo.png" alt="Flask 门户原型，菜单和卡片使用合成数据。"></p><p>Flask 门户原型，菜单和卡片使用合成数据。</p>]]></content>
+      
+      
+      <categories>
+          
+          <category> 项目作品集 </category>
+          
+          <category> 平台与 AI </category>
+          
+      </categories>
+      
+      
+        <tags>
+            
+            <tag> 平台与 AI </tag>
+            
+            <tag> 原型 / 脚手架 </tag>
+            
+        </tags>
+      
+    </entry>
+    
+    
+    
+    <entry>
+      <title>电商中台导航壳应用</title>
+      <link href="/posts/adc1610c3.html"/>
+      <url>/posts/adc1610c3.html</url>
+      
+        <content type="html"><![CDATA[<p>为电商后台提供一套可配置的导航壳层，把多个业务入口集中到首页。</p><span id="more"></span><h2 id="功能">功能</h2><ul><li>通过侧栏和模块卡片组织业务应用。</li><li>通过 Frappe API 读取配置和可访问的页面。</li><li>保留导航迭代和项目版本，便于比较壳层交互。</li></ul><h2 id="实现">实现</h2><p>Frappe 提供授权接口和页面挂载点，前端应用构建为站点静态资源。</p><h2 id="项目状态">项目状态</h2><p>早期预览与当前完整壳应用有不同的运行方式。</p><h2 id="界面">界面</h2><p><img src="/assets/project-portfolio/erp-shell/navigation-preview.png" alt="历史导航原型在本地渲染的菜单和示例指标。"></p><p>历史导航原型在本地渲染的菜单和示例指标。</p>]]></content>
+      
+      
+      <categories>
+          
+          <category> 项目作品集 </category>
+          
+          <category> 平台与 AI </category>
+          
+      </categories>
+      
+      
+        <tags>
+            
+            <tag> 平台与 AI </tag>
+            
+            <tag> 独立项目 </tag>
+            
+        </tags>
+      
+    </entry>
+    
+    
+    
+    <entry>
+      <title>Chrome 窗口切换器</title>
+      <link href="/posts/a16da41b6.html"/>
+      <url>/posts/a16da41b6.html</url>
+      
+        <content type="html"><![CDATA[<p>在 Windows 的小型桌面窗口中选择 Chrome 窗口，并按间隔切换展示。</p><span id="more"></span><h2 id="功能">功能</h2><ul><li>列出可见的 Chrome 窗口并勾选要轮播的项目</li><li>为每个选中窗口设置停留秒数和刷新频率</li><li>通过界面开始或停止后台轮播</li></ul><h2 id="实现">实现</h2><p>Tkinter 提供操作界面，PyGetWindow 定位窗口，PyAutoGUI 与后台线程用于切换和计时。</p><h2 id="项目状态">项目状态</h2><p>演示仅显示以合成窗口标题填充的界面。Windows 窗口切换与刷新功能未在这次离线截图中运行。</p><h2 id="界面">界面</h2><p><img src="/assets/project-portfolio/chrome-window-switcher/window-rotation-settings.png" alt="真实 Tkinter 窗口轮播配置页。隔离环境注入三条合成窗口标题，演示勾选、停留时长与刷新设置；Windows 实际切换未测试。"></p><p>真实 Tkinter 窗口轮播配置页。隔离环境注入三条合成窗口标题，演示勾选、停留时长与刷新设置；Windows 实际切换未测试。</p>]]></content>
+      
+      
+      <categories>
+          
+          <category> 项目作品集 </category>
+          
+          <category> 运维与工作区 </category>
+          
+      </categories>
+      
+      
+        <tags>
+            
+            <tag> 独立项目 </tag>
+            
+            <tag> 运维与工作区 </tag>
+            
+        </tags>
+      
+    </entry>
+    
+    
+    
+    <entry>
+      <title>资讯早报与实时看板</title>
+      <link href="/posts/a431e6708.html"/>
+      <url>/posts/a431e6708.html</url>
+      
+        <content type="html"><![CDATA[<p>我把早报和持续更新的消息放在同一页，分别保留两类信息的抓取结果。页面就近读取日期化 JSON 文件，不需要为了展示再跑完整的采集过程。</p><span id="more"></span><h2 id="功能">功能</h2><ul><li>生成按日期组织的早报数据。</li><li>通过另一路脚本补充当天的实时短讯。</li><li>在页面里切换早报与实时资讯。</li></ul><h2 id="实现">实现</h2><p>Python 负责数据采集与输出，HTML 和原生 JavaScript 读取 JSON 并渲染列表。截图内标题为虚构资讯。</p><h2 id="界面">界面</h2><p><img src="/assets/project-portfolio/news-digest-dashboard/preview.png" alt="资讯看板原界面，早报和实时消息均为虚构样例"></p><p>资讯看板原界面，早报和实时消息均为虚构样例</p>]]></content>
+      
+      
+      <categories>
+          
+          <category> 项目作品集 </category>
+          
+          <category> 日历、天气与看板 </category>
+          
+      </categories>
+      
+      
+        <tags>
+            
+            <tag> 独立项目 </tag>
+            
+            <tag> 日历、天气与看板 </tag>
+            
+        </tags>
+      
+    </entry>
+    
+    
+    
+    <entry>
+      <title>营销节日与工作日历</title>
+      <link href="/posts/a8682009a.html"/>
+      <url>/posts/a8682009a.html</url>
+      
+        <content type="html"><![CDATA[<p>这个小应用把节日和营销活动按日期集中到一个工作日历中，适合提前浏览某一段时间的节点，并通过筛选快速定位需要准备的活动。</p><span id="more"></span><h2 id="功能">功能</h2><ul><li>在同一个日历中组织节日与营销事件。</li><li>把来自不同来源的文本或 Markdown 转成统一结构。</li><li>保留不同模板的历史版本，便于对照分类和交互。</li></ul><h2 id="实现">实现</h2><p>Python 和 Flask 承担数据组织与页面渲染，浏览器端提供月份切换和活动展示。稿件以虚构营销活动演示用法。</p><h2 id="界面">界面</h2><p><img src="/assets/project-portfolio/marketing-calendar/preview.png" alt="营销日历原界面，活动为合成示例"></p><p>营销日历原界面，活动为合成示例</p>]]></content>
+      
+      
+      <categories>
+          
+          <category> 项目作品集 </category>
+          
+          <category> 日历、天气与看板 </category>
+          
+      </categories>
+      
+      
+        <tags>
+            
+            <tag> 独立项目 </tag>
+            
+            <tag> 日历、天气与看板 </tag>
+            
+        </tags>
+      
+    </entry>
+    
+    
+    
+    <entry>
+      <title>AI 表格接口文档整理工具</title>
+      <link href="/posts/a6cad504b.html"/>
+      <url>/posts/a6cad504b.html</url>
+      
+        <content type="html"><![CDATA[<p>我把分散在网页中的接口说明和代码片段整理成可搜索的本地 Markdown。需要只看 HTTP 调用时可以输出简版，要核对不同语言的写法时再用全量版。</p><span id="more"></span><h2 id="功能">功能</h2><ul><li>采集现有文档页面的标题、正文和代码区。</li><li>分别输出 HTTP 专版与多语言版。</li><li>在多维表文档中整理页面结构和代码块。</li></ul><h2 id="实现">实现</h2><p>Python 使用 Selenium 和 BeautifulSoup 读取页面及清洗 HTML，产出统一的 Markdown 结构。几个入口针对不同页面布局演变。</p>]]></content>
+      
+      
+      <categories>
+          
+          <category> 项目作品集 </category>
+          
+          <category> 钉钉、考勤与门禁 </category>
+          
+      </categories>
+      
+      
+        <tags>
+            
+            <tag> 钉钉、考勤与门禁 </tag>
+            
+            <tag> 同类工具合集 </tag>
+            
+        </tags>
+      
+    </entry>
+    
+    
+    
+    <entry>
+      <title>价格与促销运营监控</title>
+      <link href="/posts/aa50f7e7f.html"/>
+      <url>/posts/aa50f7e7f.html</url>
+      
+        <content type="html"><![CDATA[<p>让运营统一核对当前卖价、未来促销和活动期价格变化。</p><span id="more"></span><h2 id="功能">功能</h2><ul><li>按平台整理当前价格和未来促销，分别应用既定商品范围。</li><li>比对 VC 与 Walmart 的活动安排，区分活动状态与生效时间。</li><li>生成 VC 活动期的价格监控数据，并支持表格同步。</li></ul><h2 id="实现">实现</h2><p>Python 适配各系统数据源，通过计划任务、数据清洗、规则计算和报表同步连接四项工作流。</p><h2 id="项目状态">项目状态</h2><p>展示的是自动处理逻辑。线上账户、表格目标和完整嵌入式采集器需要独立配置。</p>]]></content>
+      
+      
+      <categories>
+          
+          <category> 项目作品集 </category>
+          
+          <category> 价格与促销 </category>
+          
+      </categories>
+      
+      
+        <tags>
+            
+            <tag> 独立项目 </tag>
+            
+            <tag> 价格与促销 </tag>
+            
+        </tags>
+      
+    </entry>
+    
+    
+    
+    <entry>
+      <title>汇率趋势看板</title>
+      <link href="/posts/ae72dc84a.html"/>
+      <url>/posts/ae72dc84a.html</url>
+      
+        <content type="html"><![CDATA[<p>这个小看板用于浏览当日常用币种汇率，以及关注币种的短期变化。把日期、当前报价和相对上一日的变化放在同一个页面上，有助于快速比对。</p><span id="more"></span><h2 id="功能">功能</h2><ul><li>展示一组币种的参考汇率与日间差异。</li><li>绘制美元等关注币种的时间趋势。</li><li>保留独立汇率读取脚本，支持脱离页面检查采集结果。</li></ul><h2 id="实现">实现</h2><p>Flask 渲染页面，Chart.js 绘制折线。采集脚本和前端模板相互分离，便于用固定样例验证页面展示。</p><h2 id="界面">界面</h2><p><img src="/assets/project-portfolio/currency-exchange-dashboard/preview.png" alt="汇率看板原界面，报价与趋势均为模拟值"></p><p>汇率看板原界面，报价与趋势均为模拟值</p>]]></content>
+      
+      
+      <categories>
+          
+          <category> 项目作品集 </category>
+          
+          <category> 日历、天气与看板 </category>
+          
+      </categories>
+      
+      
+        <tags>
+            
+            <tag> 独立项目 </tag>
+            
+            <tag> 日历、天气与看板 </tag>
+            
+        </tags>
+      
+    </entry>
+    
+    
+    
+    <entry>
+      <title>PDF 标签盖印与区域遮盖</title>
+      <link href="/posts/a5fbd1d5a.html"/>
+      <url>/posts/a5fbd1d5a.html</url>
+      
+        <content type="html"><![CDATA[<p>为 PDF 标签批量加印标记，或根据坐标遮盖指定区域。</p><span id="more"></span><h2 id="功能">功能</h2><ul><li>批量处理多个 PDF 并加印固定标记</li><li>从样例 PDF 提取文本的页面坐标，辅助确定遮盖区域</li><li>从配置载入固定区域并另存带后缀的处理结果</li></ul><h2 id="实现">实现</h2><p>用 Python 和 PyMuPDF 操作页面文字与几何区域。当前命令入口支持配置文件、输出后缀和多文件输入，历史脚本保留按字符串位置处理的方式。</p><h2 id="项目状态">项目状态</h2><p>面向公开脱敏时，应另行检查可提取文本、图层和文件元数据。</p>]]></content>
+      
+      
+      <categories>
+          
+          <category> 项目作品集 </category>
+          
+          <category> 文档与表格工具 </category>
+          
+      </categories>
+      
+      
+        <tags>
+            
+            <tag> 同类工具合集 </tag>
+            
+            <tag> 文档与表格工具 </tag>
+            
+        </tags>
+      
+    </entry>
+    
+    
+    
+    <entry>
+      <title>Keepa 价格监控仪表盘</title>
+      <link href="/posts/a18cde86c.html"/>
+      <url>/posts/a18cde86c.html</url>
+      
+        <content type="html"><![CDATA[<p>为商品价格变化提供历史图表、预警和通知管理。</p><span id="more"></span><h2 id="功能">功能</h2><ul><li>配置跟踪商品与 API Key，安排价格采集任务。</li><li>按商品查看价格记录、趋势和竞争参考。</li><li>配置规则得出预警，支持钉钉和邮件通知。</li></ul><h2 id="实现">实现</h2><p>Flask、SQLAlchemy 与定时任务组成 Web 应用，Keepa 提供价格信号。</p><h2 id="项目状态">项目状态</h2><p>本地演示可使用独立 SQLite 数据库，真实 API Key、跟踪列表和通知通道需单独配置。</p><h2 id="界面">界面</h2><p><img src="/assets/project-portfolio/keepa-price-monitor/price-dashboard.png" alt="使用临时演示账户登录后查看价格监控仪表盘。"></p><p>使用临时演示账户登录后查看价格监控仪表盘。</p>]]></content>
+      
+      
+      <categories>
+          
+          <category> 项目作品集 </category>
+          
+          <category> 价格与促销 </category>
+          
+      </categories>
+      
+      
+        <tags>
+            
+            <tag> 独立项目 </tag>
+            
+            <tag> 价格与促销 </tag>
+            
+        </tags>
+      
+    </entry>
+    
+    
+    
+    <entry>
+      <title>浏览器网页文档导出工具</title>
+      <link href="/posts/aa8311f08.html"/>
+      <url>/posts/aa8311f08.html</url>
+      
+        <content type="html"><![CDATA[<p>把有权限访问的网页文档整理成 Markdown，涵盖普通页面、需登录页面和 Frappe 文档。</p><span id="more"></span><h2 id="功能">功能</h2><ul><li>从普通页面提取文档正文并保存为 Markdown</li><li>在授权浏览器中提取目录和正文，保留章节结构</li><li>遍历 Frappe 文档链接，生成可合并的 Markdown 文件</li></ul><h2 id="实现">实现</h2><p>用 Selenium 获取动态文档，用 BeautifulSoup 和 markdownify 清洗 HTML 并构建 Markdown。Frappe 子工具可经 HTTP 遍历文档和合并输出。</p><h2 id="项目状态">项目状态</h2><p>浏览器是运行环境，项目没有自有操作界面。第三方内容仍遵循访问和再发布权限。</p>]]></content>
+      
+      
+      <categories>
+          
+          <category> 项目作品集 </category>
+          
+          <category> 文档与表格工具 </category>
+          
+      </categories>
+      
+      
+        <tags>
+            
+            <tag> 同类工具合集 </tag>
+            
+            <tag> 文档与表格工具 </tag>
+            
+        </tags>
+      
+    </entry>
+    
+    
+    
+    <entry>
+      <title>简易点餐与订单统计</title>
+      <link href="/posts/afb5e01c5.html"/>
+      <url>/posts/afb5e01c5.html</url>
+      
+        <content type="html"><![CDATA[<p>点餐应用把选菜、提交和后台统计串起来，适合作为小型多人点餐流程的原型。前端表单保持简单，维护菜单和查看统计放在后台。</p><span id="more"></span><h2 id="功能">功能</h2><ul><li>列出可选菜品并接收点餐提交。</li><li>管理员通过专用入口维护菜单。</li><li>汇总提交结果供后台查看。</li></ul><h2 id="实现">实现</h2><p>Flask 路由处理订餐和后台面板，HTML 模板分别呈现选菜、登录、菜单维护和统计。画面里的菜品为演示条目。</p><h2 id="界面">界面</h2><p><img src="/assets/project-portfolio/menu-ordering-app/preview.png" alt="点餐应用原始表单，菜单为虚构样例"></p><p>点餐应用原始表单，菜单为虚构样例</p>]]></content>
+      
+      
+      <categories>
+          
+          <category> 项目作品集 </category>
+          
+          <category> 日历、天气与看板 </category>
+          
+      </categories>
+      
+      
+        <tags>
+            
+            <tag> 独立项目 </tag>
+            
+            <tag> 日历、天气与看板 </tag>
+            
+        </tags>
+      
+    </entry>
+    
+    
+    
+    <entry>
+      <title>报关条码与申报要素工具</title>
+      <link href="/posts/a74c81d56.html"/>
+      <url>/posts/a74c81d56.html</url>
+      
+        <content type="html"><![CDATA[<p>在本地选取报关工作簿，批量准备条码及可核对的申报字段。</p><span id="more"></span><h2 id="功能">功能</h2><ul><li>选择 Excel 输入，批量生成条码及校验位</li><li>按工作表数据填充申报要素，交付前便于人工复核</li><li>从桌面窗体查看处理提示和输出结果</li></ul><h2 id="实现">实现</h2><p>使用 Tkinter 搭建界面和本地文件选择器，Python 结合 pandas 与 openpyxl 读写报关工作簿。仓库另保留历史实现。</p><h2 id="项目状态">项目状态</h2><p>网站演示使用空白或合成数据。正式申报字段仍需业务人员复核。</p><h2 id="界面">界面</h2><p><img src="/assets/project-portfolio/customs-barcode-helper/customs-workbook-input.png" alt="真实 SKU 批量填充界面，展示两项合成工作簿输入。未读取或修改报关工作簿。"></p><p>真实 SKU 批量填充界面，展示两项合成工作簿输入。未读取或修改报关工作簿。</p>]]></content>
+      
+      
+      <categories>
+          
+          <category> 项目作品集 </category>
+          
+          <category> 文档与表格工具 </category>
+          
+      </categories>
+      
+      
+        <tags>
+            
+            <tag> 独立项目 </tag>
+            
+            <tag> 文档与表格工具 </tag>
+            
+        </tags>
+      
+    </entry>
+    
+    
+    
+    <entry>
+      <title>Frappe 容器部署与初始化脚本</title>
+      <link href="/posts/ae817fb68.html"/>
+      <url>/posts/ae817fb68.html</url>
+      
+        <content type="html"><![CDATA[<p>这套脚本整理了 Frappe 的初次安装、应用同步和数据库同步步骤，方便把多次手工确认的环境操作转换成相同的执行顺序。</p><span id="more"></span><h2 id="功能">功能</h2><ul><li>组织容器运行的配置结构。</li><li>区分首次应用同步与数据库同步。</li><li>保留初始化脚本，便于走查软件环境和配置前提。</li></ul><h2 id="实现">实现</h2><p>Shell 与 Docker Compose 负责环境配置和重复执行。项目面向运维场景，实际执行需要单独确认目标环境和配置权限。</p>]]></content>
+      
+      
+      <categories>
+          
+          <category> 项目作品集 </category>
+          
+          <category> 运维与工作区 </category>
+          
+      </categories>
+      
+      
+        <tags>
+            
+            <tag> 独立项目 </tag>
+            
+            <tag> 运维与工作区 </tag>
+            
+        </tags>
+      
+    </entry>
+    
+    
+    
+    <entry>
+      <title>音视频处理与配音工具</title>
+      <link href="/posts/a22fc6c74.html"/>
+      <url>/posts/a22fc6c74.html</url>
+      
+        <content type="html"><![CDATA[<p>把视频压缩、批量音视频处理、表格配音和 Windows 音量排程留作各自独立的实用脚本。</p><span id="more"></span><h2 id="功能">功能</h2><ul><li>使用 FFmpeg 和 Intel Quick Sync 批量压缩指定 MP4，输出到单独目录</li><li>将表格中的文案交给 Azure Speech 合成配音，并保留单条试用脚本</li><li>读取授权的排班信息并借助本地工具创建 Windows 音量切换计划任务</li></ul><h2 id="实现">实现</h2><p>通过 PowerShell 和 Python 调用 FFmpeg、Azure Speech SDK、Windows 计划任务及本地音量工具。各入口使用独立输入和运行环境。</p><h2 id="项目状态">项目状态</h2><p>配音需要外部服务配置；排程只适用于获授权的账号和目标设备。</p>]]></content>
+      
+      
+      <categories>
+          
+          <category> 项目作品集 </category>
+          
+          <category> 个人站点与内容制作 </category>
+          
+      </categories>
+      
+      
+        <tags>
+            
+            <tag> 个人站点与内容制作 </tag>
+            
+            <tag> 同类工具合集 </tag>
+            
+        </tags>
+      
+    </entry>
+    
+    
+    
+    <entry>
+      <title>订单趋势看板</title>
+      <link href="/posts/ae3d94549.html"/>
+      <url>/posts/ae3d94549.html</url>
+      
+        <content type="html"><![CDATA[<p>在浏览器本地加载 Excel，查看买家与商品组合的复购趋势。</p><span id="more"></span><h2 id="功能">功能</h2><ul><li>合并多个工作表并按买家与商品分组</li><li>根据最小复购次数筛选组合并显示总订单数</li><li>切换组合后对照每次订单数量和相邻订单间隔图表</li></ul><h2 id="实现">实现</h2><p>使用 HTML、SheetJS 和 Chart.js。文件选择、聚合计算和图表绘制在浏览器页面内进行。</p><h2 id="项目状态">项目状态</h2><p>演示数据为合成工作簿。页面需要 SheetJS 与 Chart.js，图表展示每个组合的前 10 次订单。</p><h2 id="界面">界面</h2><p><img src="/assets/project-portfolio/order-trend-dashboard/order-trends-demo.png" alt="示例 Excel 导入结果。合成买家与商品组合下方显示发货数量和下单间隔两张趋势图。"></p><p>示例 Excel 导入结果。合成买家与商品组合下方显示发货数量和下单间隔两张趋势图。</p>]]></content>
+      
+      
+      <categories>
+          
+          <category> 项目作品集 </category>
+          
+          <category> 日历、天气与看板 </category>
+          
+      </categories>
+      
+      
+        <tags>
+            
+            <tag> 独立项目 </tag>
+            
+            <tag> 日历、天气与看板 </tag>
+            
+        </tags>
+      
+    </entry>
+    
+    
+    
+    <entry>
+      <title>Prometheus、Grafana 与 Zabbix 运维工具</title>
+      <link href="/posts/a572174f2.html"/>
+      <url>/posts/a572174f2.html</url>
+      
+        <content type="html"><![CDATA[<p>将多个监控系统的配置样例、看板导出和巡检脚本集中维护。</p><span id="more"></span><h2 id="功能">功能</h2><ul><li>整理 Prometheus、SNMP 和日志采集组件的 Compose 配置</li><li>导出并整理 Grafana 看板数据，生成便于核对的工作表</li><li>查询 Zabbix 主机和监控项，辅助批量建主机及对照监控告警</li></ul><h2 id="实现">实现</h2><p>利用容器配置、YAML 与 Python 把现有监控平台串接起来，输出表格或告警结果。</p><h2 id="项目状态">项目状态</h2><p>这套工具以既有的监控平台为入口，补充配置、看板导出和巡检流程。</p><h2 id="Grafana-看板">Grafana 看板</h2><p><img src="/assets/project-portfolio/infrastructure-monitoring-tools/grafana-storage-dashboard.png" alt="由历史 Grafana 看板导出复现的存储设备运行看板，曲线为示例数据。"></p><p>以历史导出的面板布局和指标单位为基础，在 Grafana 中展示系统状态、CPU 使用率和内存使用率。截图中的数值和状态均为示例。</p>]]></content>
+      
+      
+      <categories>
+          
+          <category> 项目作品集 </category>
+          
+          <category> 运维与工作区 </category>
+          
+      </categories>
+      
+      
+        <tags>
+            
+            <tag> 同类工具合集 </tag>
+            
+            <tag> 运维与工作区 </tag>
+            
+        </tags>
+      
+    </entry>
+    
+    
+    
+    <entry>
+      <title>库销异常检测与通知</title>
+      <link href="/posts/aedb06958.html"/>
+      <url>/posts/aedb06958.html</url>
+      
+        <content type="html"><![CDATA[<p>让库存与销售的异常项集中出现在同一份通知中，便于运营围绕需要行动的商品复核。</p><span id="more"></span><h2 id="功能">功能</h2><ul><li>查询和整理库存、销售及已有分析结果，按条件筛出需提醒的记录。</li><li>将异常项归并成适合阅读的消息块，并按业务对应关系组织接收范围。</li><li>保留数据库工作区和历史通知实现，用于回溯数据来源与规则迭代。</li></ul><h2 id="实现">实现</h2><p>Python 脚本将数据库查询、异常整形和消息发送串接，历史版本包含不同卡片与消息构造方式。</p><h2 id="项目状态">项目状态</h2><p>文章不用实际库存、销量、商品或消息接收人作为示例。</p>]]></content>
+      
+      
+      <categories>
+          
+          <category> 项目作品集 </category>
+          
+          <category> 仓储与物流 </category>
+          
+      </categories>
+      
+      
+        <tags>
+            
+            <tag> 独立项目 </tag>
+            
+            <tag> 仓储与物流 </tag>
+            
+        </tags>
+      
+    </entry>
+    
+    
+    
+    <entry>
+      <title>图片链接整理与批量下载</title>
+      <link href="/posts/a9cf732c8.html"/>
+      <url>/posts/a9cf732c8.html</url>
+      
+        <content type="html"><![CDATA[<p>这组脚本把链接收集与下载分开。遇到一批要处理的图片时，可以先整理链接清单，再按输出目录批量保存，减少重复操作。</p><span id="more"></span><h2 id="功能">功能</h2><ul><li>从选定来源提取并整理候选图片链接。</li><li>批量下载图片并按规则保存到文件夹。</li><li>保留 Python 和 Windows 一键执行的不同入口。</li></ul><h2 id="实现">实现</h2><p>项目以 Python、PowerShell 和批处理脚本为主，入口独立，适合单次或重复运行。实际输入采用自有或已获许可的素材链接。</p>]]></content>
+      
+      
+      <categories>
+          
+          <category> 项目作品集 </category>
+          
+          <category> 个人站点与内容制作 </category>
+          
+      </categories>
+      
+      
+        <tags>
+            
+            <tag> 个人站点与内容制作 </tag>
+            
+            <tag> 同类工具合集 </tag>
+            
+        </tags>
+      
+    </entry>
+    
+    
+    
+    <entry>
+      <title>图册表格和图片批处理</title>
+      <link href="/posts/ab7790a71.html"/>
+      <url>/posts/ab7790a71.html</url>
+      
+        <content type="html"><![CDATA[<p>用脚本准备图册工作簿，再按 ZIP 内图片组织批量生成纵向合成图。</p><span id="more"></span><h2 id="功能">功能</h2><ul><li>生成用于整理图册字段或条目的 Excel 工作簿</li><li>扫描 ZIP 中的图片并按文件命名顺序归组</li><li>将分组图片纵向拼接，批量输出到本地目录</li></ul><h2 id="实现">实现</h2><p>工作簿由 openpyxl 生成，图像脚本使用 Pillow 与 Python ZIP 库读取、排序和拼接图片。</p><h2 id="项目状态">项目状态</h2><p>仓库提供批处理入口。原始图册及业务图片由操作者单独提供。</p>]]></content>
+      
+      
+      <categories>
+          
+          <category> 项目作品集 </category>
+          
+          <category> 个人站点与内容制作 </category>
+          
+      </categories>
+      
+      
+        <tags>
+            
+            <tag> 个人站点与内容制作 </tag>
+            
+            <tag> 同类工具合集 </tag>
+            
+        </tags>
+      
+    </entry>
+    
+    
+    
+    <entry>
+      <title>Excel 拆分、合并和整理脚本</title>
+      <link href="/posts/aabc1642c.html"/>
+      <url>/posts/aabc1642c.html</url>
+      
+        <content type="html"><![CDATA[<p>把常见工作簿整理任务做成可独立运行的脚本，覆盖拆表、合表、订单汇总和单元格图片导出。</p><span id="more"></span><h2 id="功能">功能</h2><ul><li>按工作表拆分工作簿，并按文件名规则保存结果</li><li>批量合并输入工作簿，并按业务字段聚合订单明细</li><li>从指定工作表和列提取嵌入图片，可用另一列为图片命名</li><li>识别 Excel 常规图片关系和 WPS 单元格图片，处理重复文件名</li></ul><h2 id="实现">实现</h2><p>脚本主要使用 Python 和 pandas。图片导出器直接读取 XLSX 的 ZIP 包、XML 关系和媒体文件，可通过命令行指定列并在必要时弹出本地文件选择器。</p><h2 id="项目状态">项目状态</h2><p>各脚本入口和输入格式各自独立；文件选择器是辅助入口。</p>]]></content>
+      
+      
+      <categories>
+          
+          <category> 项目作品集 </category>
+          
+          <category> 文档与表格工具 </category>
+          
+      </categories>
+      
+      
+        <tags>
+            
+            <tag> 同类工具合集 </tag>
+            
+            <tag> 文档与表格工具 </tag>
+            
+        </tags>
+      
+    </entry>
+    
+    
+    
+    <entry>
+      <title>天气与台风预警脚本</title>
+      <link href="/posts/acbf33c8e.html"/>
+      <url>/posts/acbf33c8e.html</url>
+      
+        <content type="html"><![CDATA[<p>这个项目的目标是把气象预报转换成能快速阅读的提醒。它保留地区、城市和日程型配置，用批处理把数据转换为消息。</p><span id="more"></span><h2 id="功能">功能</h2><ul><li>按城市或大片区域处理温度和天气触发条件。</li><li>把预警结果转换为结构化内容，再交给消息发送步骤。</li><li>保留天气采集、脚本调度和早期地图范围的历史实现。</li></ul><h2 id="实现">实现</h2><p>主要为 Python 和少量批处理脚本。预警提取和消息投递可分别检查，同类的历史实现保留在项目目录中。</p>]]></content>
+      
+      
+      <categories>
+          
+          <category> 项目作品集 </category>
+          
+          <category> 日历、天气与看板 </category>
+          
+      </categories>
+      
+      
+        <tags>
+            
+            <tag> 独立项目 </tag>
+            
+            <tag> 日历、天气与看板 </tag>
+            
+        </tags>
+      
+    </entry>
+    
+    
+    
+    <entry>
+      <title>钉钉消息、卡片与人员同步脚本</title>
+      <link href="/posts/acc8a361c.html"/>
+      <url>/posts/acc8a361c.html</url>
+      
+        <content type="html"><![CDATA[<p>这组脚本把消息分发、卡片生成和人员对应关系拆开，方便先整理数据，再用合适的消息形式通知指定协作者。</p><span id="more"></span><h2 id="功能">功能</h2><ul><li>整理表格数据和消息模板，生成可读的发送内容。</li><li>验证 Markdown 消息和富卡片结构。</li><li>查询人员关系并将匹配结果用于消息分发与审批数据整理。</li></ul><h2 id="实现">实现</h2><p>Python 脚本分别负责数据读取、身份匹配和消息接口。项目以可配置的小任务为主，实际授权依赖团队自己的应用配置。</p>]]></content>
+      
+      
+      <categories>
+          
+          <category> 项目作品集 </category>
+          
+          <category> 钉钉、考勤与门禁 </category>
+          
+      </categories>
+      
+      
+        <tags>
+            
+            <tag> 钉钉、考勤与门禁 </tag>
+            
+            <tag> 同类工具合集 </tag>
+            
+        </tags>
+      
+    </entry>
+    
+    
+    
+    <entry>
       <title>docker 常用命令大全</title>
       <link href="/posts/20240806.html"/>
       <url>/posts/20240806.html</url>
@@ -102,6 +2393,35 @@
         <tags>
             
             <tag> linux </tag>
+            
+        </tags>
+      
+    </entry>
+    
+    
+    
+    <entry>
+      <title>个人技术博客</title>
+      <link href="/posts/a60a2bb6c.html"/>
+      <url>/posts/a60a2bb6c.html</url>
+      
+        <content type="html"><![CDATA[<p>用静态博客保存技术笔记、工具记录和长期可维护的文章。</p><span id="more"></span><h2 id="功能">功能</h2><ul><li>通过 Markdown 和 Front Matter 管理文章、分类、标签与归档。</li><li>提供相册页面、搜索和导航。</li><li>使用本地构建输出静态页面，并保留文章固定链接。</li></ul><h2 id="实现">实现</h2><p>Hexo 提供内容生成，Butterfly 主题负责页面与导航，源稿和静态资源由 Git 管理。</p><h2 id="项目状态">项目状态</h2><p>旧图床上的部分历史图片可能无法从本地源码恢复。</p><h2 id="界面">界面</h2><p><img src="/assets/project-portfolio/hexo-blog-source/blog-home.png" alt="从整理版 Hexo 源码本地生成的文章归档页面。"></p><p>从整理版 Hexo 源码本地生成的文章归档页面。</p>]]></content>
+      
+      
+      <categories>
+          
+          <category> 项目作品集 </category>
+          
+          <category> 个人站点与内容制作 </category>
+          
+      </categories>
+      
+      
+        <tags>
+            
+            <tag> 独立项目 </tag>
+            
+            <tag> 个人站点与内容制作 </tag>
             
         </tags>
       
