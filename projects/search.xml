@@ -240,7 +240,7 @@
       <link href="/projects/posts/a7ad611f5.html"/>
       <url>/projects/posts/a7ad611f5.html</url>
       
-        <content type="html"><![CDATA[<p>让企业团队集中登记、查找、交接和交付内部 AI 成果。</p><span id="more"></span><h2 id="功能">功能</h2><ul><li>创作者、负责人和管理员通过工作台管理项目及访问权限。</li><li>项目接入流程关联源码仓库、审核反馈、交付状态和资产目录。</li><li>部署和验收通过编排脚本与隔离的执行组件跟踪。</li></ul><h2 id="实现">实现</h2><p>工作台由 Vue 前端与 Node 服务组成，Python 工具实现目录同步、源码审核和交付编排。</p><h2 id="项目状态">项目状态</h2><p>历史基础设施和当前源码是同一平台的不同迭代。</p><h2 id="界面">界面</h2><p><img src="/projects/assets/project-portfolio/aihub-platform/aihub-catalog-demo.png" alt="AIHub 成果台账的隔离预览，项目、部门和账号均为合成示例。"></p><p>AIHub 成果台账的隔离预览，项目、部门和账号均为合成示例。</p>]]></content>
+        <content type="html"><![CDATA[<p>让企业团队集中登记、查找、交接和交付内部 AI 成果。</p><span id="more"></span><h2 id="功能">功能</h2><ul><li>创作者、负责人和管理员通过工作台管理项目及访问权限。</li><li>成果台账可按部门、负责人、业务用途及状态筛选，同时展示成果分类、交付与验收进度。</li><li>台账支持批量修改分类和登记验收，项目详情汇集源码、交付状态和应用入口。</li></ul><h2 id="实现">实现</h2><p>工作台由 Vue 前端与 Node 服务组成，Python 工具实现目录同步、源码审核和交付编排。</p><h2 id="项目状态">项目状态</h2><p>成果台账集中呈现已发布、已收录和已归档的项目。应用访问按项目授权。</p><h2 id="界面">界面</h2><p><img src="/projects/assets/project-portfolio/aihub-platform/aihub-catalog-20261204.png" alt="AIHub 新版成果台账，项目、部门和账号均为演示数据。"></p><p>界面使用已核对的部署版本离线渲染，项目、部门和账号均为演示数据。</p>]]></content>
       
       
       <categories>
@@ -298,7 +298,7 @@
       <link href="/projects/posts/a4720d18a.html"/>
       <url>/projects/posts/a4720d18a.html</url>
       
-        <content type="html"><![CDATA[<p>将 ERP 业务、项目协作和数据任务放进一个统一工作台。</p><span id="more"></span><h2 id="功能">功能</h2><ul><li>ERP 提供产品、采购、仓库、物流、销售计划、统计和核价入口。</li><li>项目管理支持事项、成员、流程状态和项目配置。</li><li>独立服务负责角色授权、定时任务、ETL、AI 代理与消息渠道。</li></ul><h2 id="实现">实现</h2><p>Nuxt 前端调用独立后端服务。ERP 使用 Django，平台服务按身份、数据、任务和代理等能力分层运行。</p><h2 id="项目状态">项目状态</h2><p>截图复用原项目的登录页、页面布局和样式。会话与认证由本地模拟提供，展示范围为登录入口。</p><h2 id="界面">界面</h2><p><img src="/projects/assets/project-portfolio/jr-main/login-preview.png" alt="JR 中台原始登录页的隔离 Nuxt 预览，账号和密码输入为空。"></p><p>JR 中台原始登录页的隔离 Nuxt 预览，账号和密码输入为空。</p>]]></content>
+        <content type="html"><![CDATA[<p>将 ERP 业务、项目协作和数据任务放进一个统一工作台。</p><span id="more"></span><h2 id="功能">功能</h2><ul><li>ERP 提供产品、采购、仓库、物流、销售计划、统计和核价入口。</li><li>项目管理支持事项、成员、流程状态和项目配置。</li><li>系统监控仪表板汇总 CPU、内存、磁盘和容器运行状态。</li><li>独立服务负责角色授权、定时任务、ETL、AI 代理与消息渠道。</li></ul><h2 id="实现">实现</h2><p>Nuxt 前端调用独立后端服务。ERP 使用 Django，平台服务按身份、数据、任务和代理等能力分层运行。</p><h2 id="项目状态">项目状态</h2><p>拥有系统监控权限的用户登录后进入仪表板。其他角色进入各自有权访问的业务模块。</p><h2 id="界面">界面</h2><p><img src="/projects/assets/project-portfolio/jr-main/home-preview.png" alt="JR 中台登录后的系统监控仪表板，资源和容器指标均为演示数据。"></p><p>原项目在隔离环境中完成登录后进入首页，截图中的账户和系统指标均为演示数据。</p>]]></content>
       
       
       <categories>
@@ -816,11 +816,11 @@
     
     
     <entry>
-      <title>AI 成果汇报网站原型</title>
+      <title>AI 成果汇报网站脚手架</title>
       <link href="/projects/posts/a262575c3.html"/>
       <url>/projects/posts/a262575c3.html</url>
       
-        <content type="html"><![CDATA[<p>为 AI 成果汇报预留网站、数据定义和运行入口。</p><span id="more"></span><h2 id="功能">功能</h2><ul><li>提供 Vinext 页面骨架和构建脚本。</li><li>保留数据库 Schema、示例和 Worker 入口供后续接入。</li><li>在当前首页展示开发预览状态。</li></ul><h2 id="实现">实现</h2><p>使用 React、Vinext、Drizzle 数据定义和 Worker 配置。</p><h2 id="项目状态">项目状态</h2><p>本地快照的首页仍是启动骨架，尚无已完成的成果报表或图表。</p><h2 id="界面">界面</h2><p><img src="/projects/assets/project-portfolio/ai-results-reporting-site/scaffold-preview.png" alt="项目源码中的页面骨架离线预览，尚无真实成果列表或后台数据"></p><p>项目源码中的页面骨架离线预览，尚无真实成果列表或后台数据</p>]]></content>
+        <content type="html"><![CDATA[<p>为 AI 成果汇报预留的 ChatGPT Sites 项目目录，处于模板初始化阶段。</p><span id="more"></span><h2 id="文件内容">文件内容</h2><ul><li>Vinext 和 React 的启动骨架，以及 Worker 配置。</li><li>空白的数据库结构文件和模板自带的测试。</li><li>默认首页显示初始化提示，成果列表和图表均待开发。</li></ul><h2 id="留档说明">留档说明</h2><p>文首日期沿用归档中的模板文件修改时间。现有文件记录的是初始化阶段。</p>]]></content>
       
       
       <categories>
@@ -2096,7 +2096,7 @@
       <link href="/projects/posts/a572174f2.html"/>
       <url>/projects/posts/a572174f2.html</url>
       
-        <content type="html"><![CDATA[<p>将多个监控系统的配置样例、看板导出和巡检脚本集中维护。</p><span id="more"></span><h2 id="功能">功能</h2><ul><li>整理 Prometheus、SNMP 和日志采集组件的 Compose 配置</li><li>导出并整理 Grafana 看板数据，生成便于核对的工作表</li><li>查询 Zabbix 主机和监控项，辅助批量建主机及对照监控告警</li></ul><h2 id="实现">实现</h2><p>利用容器配置、YAML 与 Python 把现有监控平台串接起来，输出表格或告警结果。</p><h2 id="项目状态">项目状态</h2><p>Grafana、Prometheus 和 Zabbix 的界面由既有产品提供，仓库没有自有前端。</p>]]></content>
+        <content type="html"><![CDATA[<p>将多个监控系统的配置样例、看板导出和巡检脚本集中维护。</p><span id="more"></span><h2 id="功能">功能</h2><ul><li>整理 Prometheus、SNMP 和日志采集组件的 Compose 配置</li><li>导出并整理 Grafana 看板数据，生成便于核对的工作表</li><li>查询 Zabbix 主机和监控项，辅助批量建主机及对照监控告警</li></ul><h2 id="实现">实现</h2><p>利用容器配置、YAML 与 Python 把现有监控平台串接起来，输出表格或告警结果。</p><h2 id="项目状态">项目状态</h2><p>这套工具以既有的监控平台为入口，补充配置、看板导出和巡检流程。</p><h2 id="Grafana-看板">Grafana 看板</h2><p><img src="/projects/assets/project-portfolio/infrastructure-monitoring-tools/grafana-storage-dashboard.png" alt="由历史 Grafana 看板导出复现的存储设备运行看板，曲线为示例数据。"></p><p>以历史导出的面板布局和指标单位为基础，在 Grafana 中展示系统状态、CPU 使用率和内存使用率。截图中的数值和状态均为示例。</p>]]></content>
       
       
       <categories>
