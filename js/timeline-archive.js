@@ -24,10 +24,7 @@
  *           四舍五入到月，只求体感，别当精确历法看。
  * 胶囊底部细条的分母是 items 的总和（542 条），不是 days。
  *
- * 生效范围（双保险，两道都过才动手）：
- *   a. #article-container 只包着这一条 .timeline —— 全站只有 /site/time/
- *      这一页符合（示例文章里那 3 条 timeline 所在的文章还有别的内容）；
- *   b. 条目数 ≥ 8。
+ * #site-changelog 内的本站记录显式启用；其他页面沿用单时间轴、至少 8 项的判断。
  * 触发时机：首屏 + pjax 换页（pjax:complete / pjax:success / pjax:end）。
  * 幂等：靠 timeline 上的 data-tl-archive 标记，重复调用直接返回。
  * 回滚：删掉 _config.fomalhaut.yml 里引本文件的 <script> 一行即可。
@@ -78,10 +75,13 @@
     var container = document.getElementById('article-container')
     if (!container) return
 
-    // 守卫 a：正文容器里只有这一条 timeline
-    var kids = container.children
-    if (kids.length !== 1 || !kids[0] || kids[0].className.indexOf('timeline') < 0) return
-    var tl = kids[0]
+    var changelog = container.querySelector(':scope > #site-changelog > .timeline')
+    var tl = changelog
+    if (!tl) {
+      var kids = container.children
+      if (kids.length !== 1 || !kids[0].classList.contains('timeline')) return
+      tl = kids[0]
+    }
     if (tl.getAttribute('data-tl-archive') === '1') return
 
     // 拆 headline 与普通条目
@@ -95,8 +95,7 @@
         items.push(all[i])
       }
     }
-    // 守卫 b：长档案页才改（示例文章里的 timeline 只有几条）
-    if (items.length < MIN_ITEMS) return
+    if (!changelog && items.length < MIN_ITEMS) return
 
     // 逐条解析
     var rows = []
@@ -117,7 +116,7 @@
       if (!byYear[y]) { byYear[y] = []; order.push(y) }
       byYear[y].push(rows[k])
     }
-    if (order.length < 2) return
+    if (order.length < (changelog ? 1 : 2)) return
 
     // days 与 items 分开算：年份分隔器与年份胶囊两个数都要用
     var totalItems = 0

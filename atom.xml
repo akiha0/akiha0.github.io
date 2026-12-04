@@ -6,7 +6,7 @@
   <link href="https://akiha0.github.io/atom.xml" rel="self"/>
   
   <link href="https://akiha0.github.io/"/>
-  <updated>2026-11-27T04:06:58.000Z</updated>
+  <updated>2026-12-04T06:42:47.979Z</updated>
   <id>https://akiha0.github.io/</id>
   
   <author>
@@ -15,6 +15,56 @@
   </author>
   
   <generator uri="https://hexo.io/">Hexo</generator>
+  
+  <entry>
+    <title>Hexo 博客学习笔记 · 先把自己的站维护起来</title>
+    <link href="https://akiha0.github.io/posts/f4a12d01.html"/>
+    <id>https://akiha0.github.io/posts/f4a12d01.html</id>
+    <published>2026-12-04T03:00:00.000Z</published>
+    <updated>2026-12-04T06:42:47.979Z</updated>
+    
+    <content type="html"><![CDATA[<p>这份笔记以现在运行在 4021 的个人博客为练习对象。先把写稿、预览和发布这条路径走通，再决定要增加哪些功能。</p><h2 id="先写一篇可以反复预览的文章">先写一篇可以反复预览的文章</h2><p>从本地的 Markdown 与外挂标签参考里选三种写法，例如代码块、折叠内容和图片。做一篇测试稿，检查手机端能否读清楚代码和图注。修改标题和分类后，原有文章的 <code>abbrlink</code> 仍应对应同一个地址。 <a href="/posts/2013454d.html">Markdown 与外挂标签写法汇总</a></p><h2 id="找准改动应该放在哪">找准改动应该放在哪</h2><p>用三个小改动区分文件职责。把文章正文放在 <code>source/_posts/</code>，把个人信息放到站点配置，把菜单和组件开关放到主题配置。每次只改一处，重新生成一次，记录它影响了哪些页面。 <a href="https://www.fomal.cc/posts/76815704.html">Fomalhaut 的网站开源文档</a></p><h2 id="把重要图片保存在可迁移的地方">把重要图片保存在可迁移的地方</h2><p>挑一篇依赖旧图床的文章做试验。拿到原图后，将它放进 <code>source/assets/</code> 的文章子目录，再用站内路径替换旧地址。到生成目录和浏览器里各核对一次。对仍缺原图的链接，单独记录原始文件名和所在文章，后面找回备份时能直接定位。 <a href="https://www.fomal.cc/posts/d7fb1ba1.html">Fomalhaut 的图床教程</a></p><h2 id="用网址和菜单分别进入同一页">用网址和菜单分别进入同一页</h2><p>拿「文章统计」做回归。直接访问一次，再从首页菜单点进去，再切到归档后返回。每次检查三个图表都有数据。这样可以发现只在 PJAX 换页时出现的问题，也能把测试步骤留给下一次主题升级。 <a href="https://www.fomal.cc/posts/d5a4e2f1.html">Fomalhaut 的网站修复实录</a></p><h2 id="记录待优化的首屏资源">记录待优化的首屏资源</h2><p>在开发者工具里分别用禁用缓存和普通刷新打开首页，记录加载最慢的几项。先挑一张大图，核对它的文件大小、展示尺寸和加载时机。调整后用相同条件再测一次，用实际差异判断这项改动是否值得保留。 <a href="https://www.fomal.cc/posts/b48804d5.html">Fomalhaut 的网站性能优化笔记</a></p>]]></content>
+    
+    
+    <summary type="html">用自己的博客练习写稿、维护图片、检查站内跳转和做发布前验证。</summary>
+    
+    
+    
+    <category term="学习笔记" scheme="https://akiha0.github.io/categories/%E5%AD%A6%E4%B9%A0%E7%AC%94%E8%AE%B0/"/>
+    
+    
+    <category term="Hexo" scheme="https://akiha0.github.io/tags/Hexo/"/>
+    
+    <category term="Fomalhaut" scheme="https://akiha0.github.io/tags/Fomalhaut/"/>
+    
+    <category term="静态站点" scheme="https://akiha0.github.io/tags/%E9%9D%99%E6%80%81%E7%AB%99%E7%82%B9/"/>
+    
+  </entry>
+  
+  <entry>
+    <title>AI 工具与数据看板学习笔记 · 从小原型开始</title>
+    <link href="https://akiha0.github.io/posts/f4a12d02.html"/>
+    <id>https://akiha0.github.io/posts/f4a12d02.html</id>
+    <published>2026-12-04T02:55:00.000Z</published>
+    <updated>2026-12-04T06:42:47.980Z</updated>
+    
+    <content type="html"><![CDATA[<p>四个练习可以各自完成。都从本机上几条适合公开的样例数据开始，跑通最小流程以后再接账号和真实服务。</p><h2 id="做一个带更新时间的模型清单">做一个带更新时间的模型清单</h2><p>先用 JSON 存三条记录，每条有供应商、模型 ID、支持的输入类型、文档链接和核验日期。给清单加一个检查命令，报告缺字段、重复 ID 和过期记录。以后接模型接口前，先能说清楚自己依据哪一页文档选择了哪个型号。 <a href="https://www.fomal.cc/posts/3f284ebe.html">Fomalhaut 的模型研究插件案例</a></p><h2 id="给个人-Markdown-笔记加检索">给个人 Markdown 笔记加检索</h2><p>准备十篇短笔记，先实现标题和正文的关键词查找。每条结果展示文件名、匹配位置和一小段上下文。用几个自己确实会忘记的命令或配置名测试，看能否迅速回到原始笔记。 <a href="https://www.fomal.cc/posts/5d9b3e71.html">Fomalhaut 的会话搜索案例</a></p><h2 id="让搜图结果可以追溯">让搜图结果可以追溯</h2><p>先给一篇站内文章找一张来源清楚的图片。把原网页、作者、许可和计划用途与图片一起记录，确认能用于个人网站后再加入资源目录。以后即使更换图床，也能对照来源和本地文件找回它。 <a href="https://www.fomal.cc/posts/a41f7c2e.html">Fomalhaut 的 Agent 搜图案例</a></p><h2 id="做一个能看出数据是否过期的看板">做一个能看出数据是否过期的看板</h2><p>用公开的样例指标做一张小看板。每项指标同时显示数值、取数时间和来源，再模拟一次请求失败。保留上次成功结果，并在页面上写明它的时间，方便读者区分刚更新的数据和缓存。 <a href="https://www.fomal.cc/posts/66daeeae.html">Fomalhaut 的数据看板案例</a></p>]]></content>
+    
+    
+    <summary type="html">练习管理模型清单、检索个人笔记、记录图片来源和展示数据状态。</summary>
+    
+    
+    
+    <category term="学习笔记" scheme="https://akiha0.github.io/categories/%E5%AD%A6%E4%B9%A0%E7%AC%94%E8%AE%B0/"/>
+    
+    
+    <category term="AI" scheme="https://akiha0.github.io/tags/AI/"/>
+    
+    <category term="自动化" scheme="https://akiha0.github.io/tags/%E8%87%AA%E5%8A%A8%E5%8C%96/"/>
+    
+    <category term="数据看板" scheme="https://akiha0.github.io/tags/%E6%95%B0%E6%8D%AE%E7%9C%8B%E6%9D%BF/"/>
+    
+  </entry>
   
   <entry>
     <title>网页域名规则管理工具</title>
@@ -185,9 +235,9 @@
     <category term="领星 ERP 与紫鸟" scheme="https://akiha0.github.io/categories/%E9%A1%B9%E7%9B%AE%E4%BD%9C%E5%93%81%E9%9B%86/%E9%A2%86%E6%98%9F-ERP-%E4%B8%8E%E7%B4%AB%E9%B8%9F/"/>
     
     
-    <category term="领星 ERP 与紫鸟" scheme="https://akiha0.github.io/tags/%E9%A2%86%E6%98%9F-ERP-%E4%B8%8E%E7%B4%AB%E9%B8%9F/"/>
-    
     <category term="独立项目" scheme="https://akiha0.github.io/tags/%E7%8B%AC%E7%AB%8B%E9%A1%B9%E7%9B%AE/"/>
+    
+    <category term="领星 ERP 与紫鸟" scheme="https://akiha0.github.io/tags/%E9%A2%86%E6%98%9F-ERP-%E4%B8%8E%E7%B4%AB%E9%B8%9F/"/>
     
   </entry>
   
@@ -385,9 +435,9 @@
     <category term="领星 ERP 与紫鸟" scheme="https://akiha0.github.io/categories/%E9%A1%B9%E7%9B%AE%E4%BD%9C%E5%93%81%E9%9B%86/%E9%A2%86%E6%98%9F-ERP-%E4%B8%8E%E7%B4%AB%E9%B8%9F/"/>
     
     
-    <category term="领星 ERP 与紫鸟" scheme="https://akiha0.github.io/tags/%E9%A2%86%E6%98%9F-ERP-%E4%B8%8E%E7%B4%AB%E9%B8%9F/"/>
-    
     <category term="独立项目" scheme="https://akiha0.github.io/tags/%E7%8B%AC%E7%AB%8B%E9%A1%B9%E7%9B%AE/"/>
+    
+    <category term="领星 ERP 与紫鸟" scheme="https://akiha0.github.io/tags/%E9%A2%86%E6%98%9F-ERP-%E4%B8%8E%E7%B4%AB%E9%B8%9F/"/>
     
   </entry>
   
@@ -460,59 +510,9 @@
     <category term="领星 ERP 与紫鸟" scheme="https://akiha0.github.io/categories/%E9%A1%B9%E7%9B%AE%E4%BD%9C%E5%93%81%E9%9B%86/%E9%A2%86%E6%98%9F-ERP-%E4%B8%8E%E7%B4%AB%E9%B8%9F/"/>
     
     
-    <category term="领星 ERP 与紫鸟" scheme="https://akiha0.github.io/tags/%E9%A2%86%E6%98%9F-ERP-%E4%B8%8E%E7%B4%AB%E9%B8%9F/"/>
-    
     <category term="独立项目" scheme="https://akiha0.github.io/tags/%E7%8B%AC%E7%AB%8B%E9%A1%B9%E7%9B%AE/"/>
-    
-  </entry>
-  
-  <entry>
-    <title>ChatGPT Business 用量统计</title>
-    <link href="https://akiha0.github.io/posts/aaaa7df2c.html"/>
-    <id>https://akiha0.github.io/posts/aaaa7df2c.html</id>
-    <published>2026-08-18T06:13:55.000Z</published>
-    <updated>2026-09-03T03:00:23.000Z</updated>
-    
-    <content type="html"><![CDATA[<p>汇总工作区用量，帮助管理者校对历史记录、观察模型活动并生成报表。</p><span id="more"></span><h2 id="功能">功能</h2><ul><li>按日期采集并保留归档，计算可用月份的汇总。</li><li>在管理看板筛选日期、模型与使用记录。</li><li>通过脚本生成月度表格，并对源数据、导入和导出进行核对。</li></ul><h2 id="实现">实现</h2><p>Python 采集和 SQLite 归档分开，网页使用本地接口读取报表，Node 脚本生成表格。</p><h2 id="项目状态">项目状态</h2><p>演示应使用虚构的用量和人员，归档未包含管理员凭据及真实报表。</p><h2 id="界面">界面</h2><p><img src="/assets/project-portfolio/openai-business-analytics/usage-dashboard.png" alt="ChatGPT Business 管理看板，使用合成账户和用量。"></p><p>ChatGPT Business 管理看板，使用合成账户和用量。</p>]]></content>
-    
-    
-    <summary type="html">汇总工作区用量，帮助管理者校对历史记录、观察模型活动并生成报表。</summary>
-    
-    
-    
-    <category term="项目作品集" scheme="https://akiha0.github.io/categories/%E9%A1%B9%E7%9B%AE%E4%BD%9C%E5%93%81%E9%9B%86/"/>
-    
-    <category term="平台与 AI" scheme="https://akiha0.github.io/categories/%E9%A1%B9%E7%9B%AE%E4%BD%9C%E5%93%81%E9%9B%86/%E5%B9%B3%E5%8F%B0%E4%B8%8E-AI/"/>
-    
-    
-    <category term="平台与 AI" scheme="https://akiha0.github.io/tags/%E5%B9%B3%E5%8F%B0%E4%B8%8E-AI/"/>
-    
-    <category term="独立项目" scheme="https://akiha0.github.io/tags/%E7%8B%AC%E7%AB%8B%E9%A1%B9%E7%9B%AE/"/>
-    
-  </entry>
-  
-  <entry>
-    <title>亚马逊缺失发票上传工具</title>
-    <link href="https://akiha0.github.io/posts/acfbb9c7b.html"/>
-    <id>https://akiha0.github.io/posts/acfbb9c7b.html</id>
-    <published>2026-07-27T09:29:50.000Z</published>
-    <updated>2026-07-30T02:25:51.000Z</updated>
-    
-    <content type="html"><![CDATA[<p>把本地发票文件和后台缺失发票订单对应起来，先确认文件与订单匹配，再进入明确授权的上传流程。</p><span id="more"></span><h2 id="功能">功能</h2><ul><li>检查 PDF 文件和订单标识，标记缺失、命名不合规或可能重复的文件。</li><li>在匹配阶段区分可处理和需人工确认的订单，提供预检结果。</li><li>在指定执行范围内上传，按条保存处理结果以支持复查。</li></ul><h2 id="实现">实现</h2><p>Python 将本地文件校验、店铺连接和上传页面适配各自封装，保留文件匹配回归用例。</p><h2 id="项目状态">项目状态</h2><p>本次未访问卖家后台，也未处理真实发票或订单。</p>]]></content>
-    
-    
-    <summary type="html">把本地发票文件和后台缺失发票订单对应起来，先确认文件与订单匹配，再进入明确授权的上传流程。</summary>
-    
-    
-    
-    <category term="项目作品集" scheme="https://akiha0.github.io/categories/%E9%A1%B9%E7%9B%AE%E4%BD%9C%E5%93%81%E9%9B%86/"/>
-    
-    <category term="领星 ERP 与紫鸟" scheme="https://akiha0.github.io/categories/%E9%A1%B9%E7%9B%AE%E4%BD%9C%E5%93%81%E9%9B%86/%E9%A2%86%E6%98%9F-ERP-%E4%B8%8E%E7%B4%AB%E9%B8%9F/"/>
-    
     
     <category term="领星 ERP 与紫鸟" scheme="https://akiha0.github.io/tags/%E9%A2%86%E6%98%9F-ERP-%E4%B8%8E%E7%B4%AB%E9%B8%9F/"/>
-    
-    <category term="独立项目" scheme="https://akiha0.github.io/tags/%E7%8B%AC%E7%AB%8B%E9%A1%B9%E7%9B%AE/"/>
     
   </entry>
   
