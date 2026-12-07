@@ -10,43 +10,37 @@
 
   var DEFAULTS = {
     enable: true,
-    api_base: 'https://api.deepseek.com',
-    model: 'deepseek-flash',
-    temperature: 0.7,
-    max_tokens: 8192,
-    has_key: false,
+    api_base: '',
     welcome: '你好，我是这个页面的 AI 助手。可以帮你总结当前页面、解释名词、回答关于本页的问题。',
     first_question: '请用中文总结这个页面的内容：先用一句话概括，再列 3-5 条要点。',
     system_prompt: '你是这个博客的页面助手，语气自然、简洁、像朋友聊天。默认用中文回答；只依据给出的页面内容和对话历史作答，页面里没有的信息不要编造，确实不知道就直说。回答用 Markdown 排版，能用列表就用列表，避免长篇大论。',
-    max_history: 12,
-    max_page_chars: 32000,
+    max_history: 3,
+    max_page_chars: 5000,
     storage_key: 'ai_chat_history_v1',
     panel_width: 460,
     panel_height: 640,
     panel_right: 88,
-    timeout_ms: 10000,
-    // 同源代理（Vercel 函数 /api/chat/completions）：页面里有它时，没配 key 也能用
-    proxy_api_base: '/api',
-    proxy_key_stub: 'via-proxy'
+    timeout_ms: 30000
   };
 
   var CFG = {}, k;
   for (k in DEFAULTS) { if (Object.prototype.hasOwnProperty.call(DEFAULTS, k)) CFG[k] = DEFAULTS[k]; }
   var _src = window.AI_CHAT_CONFIG || {};
   for (k in _src) { if (Object.prototype.hasOwnProperty.call(_src, k)) CFG[k] = _src[k]; }
-  /* 没配 Key 但有同源代理时自动走代理：页面里不含真 key，
-     构建环境忘了设 DEEPSEEK_API_KEY 也不会退化成「还没配 API Key」。 */
-  if (!String(CFG.api_key || '').trim() && String(CFG.proxy_api_base || '').trim()) {
-    CFG.api_base = String(CFG.proxy_api_base).replace(/\/+$/, '');
-    CFG.api_key = String(CFG.proxy_key_stub || 'via-proxy');
-    CFG.proxied = true;
-    CFG.has_key = true;
+  if (CFG.enable === false || !CFG.api_base) return;
+  if (CFG.site_origin && location.origin !== CFG.site_origin) {
+    if (location.protocol === 'http:' && CFG.site_origin === 'https://' + location.host) {
+      location.replace(CFG.site_origin + location.pathname + location.search + location.hash);
+    }
+    return;
   }
-  if (CFG.enable === false) return;
 
   var BTN_ID = 'ai-chat-btn', PANEL_ID = 'ai-chat-panel', STYLE_ID = 'ai-chat-style';
 
   function qs(sel, r) { return (r || document).querySelector(sel); }
+  function privatePage() {
+    return /^\/personal\/(?:bb|love)(?:\/|$)/i.test(location.pathname) || !!qs('#hexo-blog-encrypt, #hbeData');
+  }
   function mk(tag, cls, html) {
     var n = document.createElement(tag);
     if (cls) n.className = cls;
@@ -271,6 +265,11 @@
   // 按钮挂在右侧竖排的「常显」组 #rightside-config-show 里，紧跟设置齿轮之后，
   // 这样它和齿轮同属一组：右侧部件整体隐藏时它自动跟着消失，不需要额外处理。
   function ensureButton() {
+    if (privatePage()) {
+      var existing = document.getElementById(BTN_ID);
+      if (existing) existing.remove();
+      return;
+    }
     ensureStyle();
     if (document.getElementById(BTN_ID)) return;
     var host = qs('#rightside-config-show') || qs('#rightside');
@@ -365,7 +364,7 @@
   // 所以趁页面空闲先把 DOM 建好、再强制算一次样式和布局，点开时就只剩翻转 class 了。
   var prewarmed = false;
   function prewarm() {
-    if (prewarmed) return;
+    if (prewarmed || privatePage()) return;
     prewarmed = true;
     var p = buildPanel();
     try { void p.offsetHeight; } catch (e) {}
@@ -377,6 +376,7 @@
   }
 
   function openPanel() {
+    if (privatePage()) return;
     var p = buildPanel();
     paintSel(p);
     p.classList.add('ai-open');
@@ -553,7 +553,7 @@
       }
     }
     text = text.replace(/[ \t]+\n/g, '\n').replace(/\n{3,}/g, '\n\n');
-    var max = px(CFG.max_page_chars, 32000);
+    var max = Math.min(px(CFG.max_page_chars, 5000), 5000);
     var rawLen = text.length;
     var trunc = rawLen > max;
     if (trunc) {
@@ -570,7 +570,7 @@
         (hs.length ? '，省略的正文里包含这些小节：' + hs.join(' / ') : '') +
         '。如果用户问的刚好落在省略的部分，直接说明那部分正文你没看到，不要猜。）\n\n' + tail;
     }
-    return { title: title, url: location.href, text: text, trunc: trunc, rawLen: rawLen };
+    return { title: title, url: location.origin + location.pathname, text: text, trunc: trunc, rawLen: rawLen };
   }
 
   // 截断时别把 emoji / 代理对劈成两半
@@ -625,6 +625,7 @@
     };
   }
   function updateCtx() {
+    if (privatePage()) return;
     var p = document.getElementById(PANEL_ID);
     if (!p) return;
     paintSel(p);
@@ -818,26 +819,24 @@
     ta.style.overflowY = full > TA_CAP ? 'auto' : 'hidden';   // 只有一行（或没到上限）时不要把滚动条摆出来
   }
   function apiUrl() {
-    var b = String(CFG.api_base || 'https://api.deepseek.com').replace(/\/+$/, '');
+    var b = String(CFG.api_base).replace(/\/+$/, '');
     return /\/chat\/completions$/.test(b) ? b : b + '/chat/completions';
   }
 
   /* ------------------------------------------------------------------ 发送 / 流式接收 */
   function send(text) {
     var p = document.getElementById(PANEL_ID);
-    if (!p || state.busy) return;
+    if (!p || state.busy || privatePage()) return;
     text = String(text == null ? '' : text).trim();
     if (!text) return;
 
     addRow('user', text);
     var bub = addTyping();
 
-    var key = String(CFG.api_key || '');
-    if (!key) {
+    if (text.length > 1500) {
       if (bub) {
         bub.parentNode.className = 'ai-row err';
-        bub.innerHTML = '还没配 API Key：打开 <code>_config.fomalhaut.yml</code>，在 <code>ai_chat</code> 段填 <code>api_key</code>；' +
-          '或者把 Key 单独存到站点根目录的 <code>.ai-chat-key</code>（已在 .gitignore 里，不会进仓库）。改完重新生成一次站点即可。';
+        bub.textContent = '问题请控制在 1,500 字以内。';
       }
       return;
     }
@@ -848,8 +847,12 @@
     updateCtx();
 
     var msgs = [{ role: 'system', content: sysMessage() }];
-    var n = px(CFG.max_history, 12) * 2;
-    hist.slice(-n).forEach(function (m) { msgs.push({ role: m.r === 'user' ? 'user' : 'assistant', content: String(m.c) }); });
+    var n = Math.min(px(CFG.max_history, 3), 3) * 2;
+    hist.slice(-n - 1, -1).forEach(function (m) {
+      var content = String(m.c);
+      msgs.push({ role: m.r === 'user' ? 'user' : 'assistant', content: content.slice(0, cutSafe(content, 500)) });
+    });
+    msgs.push({ role: 'user', content: text });
     for (var mi = 0; mi < msgs.length; mi++) msgs[mi].content = cleanSurrogates(msgs[mi].content);
 
     state.busy = true;
@@ -875,7 +878,7 @@
       tailEl.innerHTML = md(acc.slice(settled)) + '<span class="ai-cursor"></span>';
       scrollBottom(false);
     }
-    var timeoutMs = px(CFG.timeout_ms, 10000);
+    var timeoutMs = px(CFG.timeout_ms, 30000);
     // 超时保护：首字迟迟不来、或中途卡住不再吐字，都算超时（每收到一段就重新计时）
     var to = null;
     function armTo() {
@@ -923,9 +926,7 @@
         // 思考型模型会先吐 reasoning_content：如果 max_tokens 被思考吃光，正文一个字都不会有
         // （流正常结束但 finish_reason=length）。这时别再说「模型没有返回内容」——它在想，只是没写完。
         bub.innerHTML = gotThink
-          ? '这次只吐了思考过程、正文没写完就被截断了：当前 <code>max_tokens=' + px(CFG.max_tokens, 8192) + '</code> 不够用（思考的 token 也算在里面）。' +
-            '把 <code>_config.fomalhaut.yml</code> 里 <code>ai_chat.max_tokens</code> 再调大，或者把 <code>model</code> 换成不思考的 <code>deepseek-chat</code>，' +
-            '也可以把问题问得更具体些再试。'
+          ? '这次没能生成完整回答，请缩短问题后重试。'
           : '模型没有返回内容，稍后再试一次。';
         scrollBottom(false);
         return;
@@ -942,14 +943,8 @@
       if (m) {
         var code = m[1], detail = (m[2] || '').trim();
         var tail = detail ? '<br><span style="opacity:.7">接口原文：' + esc(detail.slice(0, 300)) + '</span>' : '';
-        if (code === '401') return 'API Key 无效或已失效。检查 <code>ai_chat.api_key</code> / <code>.ai-chat-key</code>，改完重新生成站点。' + tail;
-        if (code === '402') return 'DeepSeek 账户余额不足，充值后再试。' + tail;
-        if (code === '429') return '请求太频繁了，等几秒再发。' + tail;
-        if (code === '400' && /model/i.test(detail)) return '模型名不可用：把 <code>ai_chat.model</code> 换成可用模型（如 <code>deepseek-chat</code>）。' + tail;
-        if (code === '403') return '这个域名的 AI 代理没放行（403）：把域名加进 Vercel 环境变量 <code>AI_PROXY_ORIGINS</code> 再重新部署。' + tail;
-        if (code === '502') return '代理连不上 DeepSeek（502）：过一会儿再试，或看 Vercel 函数的日志。' + tail;
-        if (code === '500') return '服务端出错（500）：检查 Vercel 环境变量 <code>DEEPSEEK_API_KEY</code> 是否配好。' + tail;
-        if (code === '404') return '接口地址不通（404）：检查 <code>ai_chat.api_base</code>。' + tail;
+        if (code === '429') return detail ? esc(detail) : 'AI 请求已达到限制，请稍后再试。';
+        if (code === '403') return '当前地址未启用 AI 助手。' + tail;
         return '请求失败（HTTP ' + code + '）。' + tail;
       }
       if (/Failed to fetch|NetworkError|Load failed|Network request failed/i.test(String(msg))) {
@@ -960,13 +955,10 @@
 
     fetch(apiUrl(), {
       method: 'POST',
-      headers: { 'Content-Type': 'application/json', 'Authorization': 'Bearer ' + key },
+      headers: { 'Content-Type': 'application/json' },
       body: JSON.stringify({
-        model: CFG.model,
         messages: msgs,
-        stream: true,
-        temperature: Number(CFG.temperature) || 0.7,
-        max_tokens: px(CFG.max_tokens, 2048)
+        stream: true
       }),
       signal: state.ctrl ? state.ctrl.signal : undefined
     }).then(function (resp) {
@@ -1130,7 +1122,10 @@
     } catch (e) {}
     // pjax：右侧部件被整体替换，重新挂按钮；面板挂在 body 上不受影响，但要切回新页面的历史
     if (window.jQuery) {
-      window.jQuery(document).on('pjax:send', function () { closePanel(); });
+      window.jQuery(document).on('pjax:send', function () {
+        if (state.ctrl) state.ctrl.abort();
+        closePanel();
+      });
       window.jQuery(document).on('pjax:complete', function () {
         closePanel();
         var p = document.getElementById(PANEL_ID);
