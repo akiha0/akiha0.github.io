@@ -172,9 +172,14 @@ setTimeout(function(){preloader.endLoading();}, 5000);
 document.getElementById('loading-box').addEventListener('click',()=> {preloader.endLoading()})</script><div class="js-pjax"><script>(()=>{
   const previewPrefix = ""
   const allowedOrigin = "https://www.akiha.vip"
-  const isLoopback = ['127.0.0.1', 'localhost', '[::1]'].includes(window.location.hostname)
-  if (!isLoopback && (previewPrefix || (allowedOrigin && window.location.origin !== allowedOrigin))) return
-  const getCommentPath = () => previewPrefix + window.location.pathname
+  const { location } = window
+  if (!previewPrefix && location.protocol === 'http:' && allowedOrigin === 'https://' + location.host) {
+    location.replace(allowedOrigin + location.pathname + location.search + location.hash)
+    return
+  }
+  const isLoopback = ['127.0.0.1', 'localhost', '[::1]'].includes(location.hostname)
+  if (!isLoopback && (previewPrefix || (allowedOrigin && location.origin !== allowedOrigin))) return
+  const getCommentPath = () => previewPrefix + location.pathname
 
   const init = () => {
     const initOptions = Object.assign({
