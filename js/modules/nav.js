@@ -68,6 +68,51 @@ function scrollToTop() {
 
 /* ------------------------------ 欢迎信息 ------------------------------ */
 let welcomeLocationRequested = false;
+let welcomeGeoRequest;
+let welcomeGeo;
+let welcomeTimezones = {};
+
+async function fetchWelcomeJson(url) {
+  const response = await fetch(url, {
+    credentials: 'omit', cache: 'no-store', referrerPolicy: 'no-referrer', signal: AbortSignal.timeout(4000),
+  });
+  if (!response.ok) throw new Error('Welcome location unavailable');
+  return response.json();
+}
+
+function normalizeWelcomeGeo(data) {
+  const ip = typeof data?.ip === 'string' ? data.ip.trim() : '';
+  if (!/^[\da-f:.]{1,45}$/i.test(ip)) return null;
+  if (ip.includes(':')) {
+    try { new URL(`http://[${ip}]/`); } catch { return null; }
+  } else if (!/^(\d{1,3}\.){3}\d{1,3}$/.test(ip) || ip.split('.').some(part => Number(part) > 255)) {
+    return null;
+  }
+  const code = typeof data.country_code === 'string' ? data.country_code.toUpperCase() : '';
+  const countryCode = /^[A-Z]{2}$/.test(code) && code !== 'XX' && code !== 'ZZ' ? code : '';
+  const place = [data.region, data.city, data.district]
+    .filter(value => typeof value === 'string' && value.trim())
+    .map(value => value.trim().slice(0, 80));
+  return { ip, countryCode, place: [...new Set(place)] };
+}
+
+async function getWelcomeGeo(endpoint, localPreview) {
+  if (endpoint) return normalizeWelcomeGeo(await fetchWelcomeJson(endpoint));
+  if (!localPreview) return null;
+
+  try {
+    const result = await fetchWelcomeJson('https://api.vore.top/api/IPdata');
+    const geo = result?.code === 200 && normalizeWelcomeGeo({
+      ip: result.ipinfo?.text,
+      country_code: result.detail?.country_code,
+      region: result.detail?.state,
+      city: result.detail?.city,
+      district: result.detail?.district,
+    });
+    if (geo?.countryCode) return geo;
+  } catch { /* Use the next provider for the local preview. */ }
+  return normalizeWelcomeGeo(await fetchWelcomeJson('https://get.geojs.io/v1/ip/geo.json'));
+}
 
 function showWelcome() {
   const box = document.getElementById('welcome-info');
@@ -81,22 +126,62 @@ function showWelcome() {
   else if (hour >= 11) greeting = '中午好';
   else if (hour >= 5) greeting = '上午好';
   const clock = `${String(hour).padStart(2, '0')}:${String(now.getMinutes()).padStart(2, '0')}`;
+  const privatePage = /^\/personal\/(?:bb|love)(?:\/|$)/i.test(location.pathname)
+    || document.querySelector('#hexo-blog-encrypt, #hbeData');
+  const endpoint = box.dataset.locationOrigin === location.origin ? box.dataset.locationEndpoint?.trim() : '';
+  const localPreview = box.dataset.locationPreview === 'true'
+    && ['127.0.0.1', 'localhost', '[::1]'].includes(location.hostname);
+  const useNewLocation = !privatePage && (endpoint || localPreview);
+  if (useNewLocation && !welcomeGeoRequest) {
+    welcomeGeoRequest = Promise.all([
+      getWelcomeGeo(endpoint, localPreview).catch(() => null),
+      fetchWelcomeJson('/js/data/welcome-timezones.json').catch(() => ({})),
+    ]).then(([geo, zones]) => {
+      welcomeGeo = geo;
+      welcomeTimezones = zones;
+      showWelcome();
+    });
+  }
+
   const address = window.ipLoacation?.result?.ad_info;
-  const region = address?.nation === '中国'
+  const oldRegion = address?.nation === '中国'
     ? [address.province, address.city, address.district].filter(Boolean).join(' ')
     : address?.nation;
-  const highlight = (text) => {
+  const highlight = (text, className = '') => {
     const span = document.createElement('span');
+    span.className = className;
     span.textContent = text;
     return span;
   };
   const welcome = box.querySelector('.welcome-copy') || box;
+  if (useNewLocation && welcomeGeo) {
+    const { ip, countryCode, place } = welcomeGeo;
+    const timezone = Intl.DateTimeFormat().resolvedOptions().timeZone;
+    const timezoneCountries = welcomeTimezones?.[timezone?.toLowerCase()];
+    const suspect = countryCode && Array.isArray(timezoneCountries) && !timezoneCountries.includes(countryCode);
+    const countryName = countryCode && (typeof Intl.DisplayNames === 'function'
+      ? new Intl.DisplayNames(['zh-CN'], { type: 'region' }).of(countryCode)
+      : countryCode);
+    const fullRegion = [...new Set([countryName, ...place].filter(Boolean))].join(' ');
+    const region = suspect ? (countryCode === 'CN' ? '中国大陆' : '海外') : fullRegion || '远方';
+    welcome.replaceChildren('来自 ', highlight(region));
+    if (suspect) {
+      const badge = document.createElement('i');
+      badge.className = 'welcome-proxy';
+      badge.textContent = '疑似代理出口';
+      badge.title = `出口归属地：${fullRegion}，浏览器时区：${timezone}`;
+      welcome.append(badge);
+    }
+    welcome.append(' 的访客，', highlight(greeting), '，现在是 ', highlight(clock), '，IP地址：', highlight(ip, 'welcome-ip'));
+    return;
+  }
+
   welcome.replaceChildren(highlight(greeting), '，现在是 ', highlight(clock), '。');
-  if (region) welcome.prepend('欢迎来自 ', highlight(region), ' 的小伙伴！');
+  if (!privatePage && !useNewLocation && oldRegion) welcome.prepend('欢迎来自 ', highlight(oldRegion), ' 的小伙伴！');
   else welcome.prepend('欢迎来访！');
 
   const key = box.dataset.locationKey?.trim();
-  if (!key || welcomeLocationRequested || !window.jQuery) return;
+  if (privatePage || useNewLocation || !key || welcomeLocationRequested || !window.jQuery) return;
   welcomeLocationRequested = true;
   window.jQuery.ajax({
     url: 'https://apis.map.qq.com/ws/location/v1/ip',
@@ -111,6 +196,7 @@ function showWelcome() {
   });
 }
 document.addEventListener('pjax:complete', showWelcome);
+setInterval(showWelcome, 60000);
 showWelcome();
 
 /* ------------------------------ 随便逛逛 ------------------------------ */

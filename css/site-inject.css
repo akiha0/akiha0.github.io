@@ -176,6 +176,12 @@ background: linear-gradient(135deg, color-mix(in srgb, var(--anno-accent) 88%, v
 .card-widget.card-announcement #welcome-info center { text-align: left; margin: 0 0 2px; font-size: 12px;
   letter-spacing: .5px; color: var(--anno-muted); font-weight: 700; }
 .card-widget.card-announcement #welcome-info span { color: var(--anno-strong) !important; font-weight: 800; }
+.card-widget.card-announcement #welcome-info .welcome-proxy {
+  display: inline-block; margin-inline-start: .35em; padding: 0 .45em; border: 1px solid currentColor;
+  border-radius: 999px; color: var(--anno-strong); font-size: .8em; font-style: normal; line-height: 1.5;
+  white-space: nowrap;
+}
+.card-widget.card-announcement #welcome-info .welcome-ip { overflow-wrap: anywhere; }
 
 /* ── 3/12  #pcLightTheme  ← 原 _config.fomalhaut.yml:1306-1344 ── */
 /* 版权卡片 · 白天配色（2026-10-05）：原文那套粉-青-米渐变是主题作者写死的固定值，跟主题色无关； */
