@@ -2,5 +2,5 @@
 User-agent: *
 Allow: /
 
-Sitemap: https://example.com/sitemap.xml
-Sitemap: https://example.com/baidusitemap.xml
+Sitemap: https://www.akiha.vip/sitemap.xml
+Sitemap: https://www.akiha.vip/baidusitemap.xml
