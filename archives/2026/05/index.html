@@ -9,7 +9,25 @@
 <meta property="article:author" content="akiha">
 <meta property="article:tag" content="博客">
 <meta name="twitter:card" content="summary">
-<meta name="twitter:image" content="https://akiha0.github.io/assets/images/avatar.md.jpg"><link rel="shortcut icon" href="/favicon.ico"><link rel="canonical" href="https://akiha0.github.io/archives/2026/05/"><link rel="preconnect" href="//cdn.jsdelivr.net"/><link rel="preconnect" href="//events.vercount.one"/><link rel="stylesheet" href="/css/index.css"><link rel="stylesheet" href="https://registry.npmmirror.com/@fortawesome/fontawesome-free/6.0.0/files/css/all.min.css" media="print" onload="this.media='all'"><link rel="stylesheet" href="https://registry.npmmirror.com/@fancyapps/ui/4.0.31/files/dist/fancybox.css" media="print" onload="this.media='all'"><script>const GLOBAL_CONFIG = { 
+<meta name="twitter:image" content="https://akiha0.github.io/assets/images/avatar.md.jpg"><link rel="shortcut icon" href="/favicon.ico"><link rel="canonical" href="https://akiha0.github.io/archives/2026/05/"><link rel="preconnect" href="//cdn.jsdelivr.net"/><link rel="preconnect" href="//events.vercount.one"/><link rel="stylesheet" href="/css/index.css"><link rel="stylesheet" href="https://registry.npmmirror.com/@fortawesome/fontawesome-free/6.0.0/files/css/all.min.css" media="print" onload="this.media='all'"><link rel="stylesheet" href="https://registry.npmmirror.com/@fancyapps/ui/4.0.31/files/dist/fancybox.css" media="print" onload="this.media='all'"><script id="akiha-baidu">(function () {
+  if (location.origin !== "https://www.akiha.vip" || window.akihaBaiduPageview) return;
+  function isPrivate() {
+    return /^\/personal\/(?:bb|love)(?:\/|$)/i.test(location.pathname) || document.getElementById('hexo-blog-encrypt');
+  }
+  if (isPrivate()) return;
+  var current = location.pathname;
+  window._hmt = window._hmt || [];
+  window.akihaBaiduPageview = function () {
+    if (isPrivate() || current === location.pathname) return;
+    current = location.pathname;
+    window._hmt.push(['_trackPageview', current]);
+  };
+  var hm = document.createElement('script');
+  hm.async = true;
+  hm.src = "https://hm.baidu.com/hm.js?274688551c7666243d0890d359b1746c";
+  document.head.appendChild(hm);
+})();
+</script><script>const GLOBAL_CONFIG = {
   root: '/',
   algolia: undefined,
   localSearch: {"path":"/search.xml","preload":true,"languages":{"hits_empty":"找不到您查询的内容：${query}"}},
@@ -215,7 +233,7 @@ document.addEventListener('pjax:complete', function () {
   typeof gtag === 'function' && gtag('config', '', {'page_path': window.location.pathname});
 
   // baidu analytics
-  typeof _hmt === 'object' && _hmt.push(['_trackPageview',window.location.pathname]);
+  typeof window.akihaBaiduPageview === 'function' && window.akihaBaiduPageview();
 
   typeof loadMeting === 'function' && document.getElementsByClassName('aplayer').length && loadMeting()
 
