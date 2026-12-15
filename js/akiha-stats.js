@@ -2,13 +2,15 @@
 (() => {
   'use strict'
   if (window.getAkihaStats) return
-  const endpoint = ''
+  const endpoint = 'https://akiha-tongji.1029297207.workers.dev/census-data.json'
   const fallback = '/census-data.json'
   const day = time => new Date(time + 28800000).toISOString().slice(0, 10)
   const isPublic = () => !/^\/personal\/(?:bb|love)(?:\/|$)/i.test(location.pathname) &&
     !document.getElementById('hexo-blog-encrypt')
   const count = v => Number.isSafeInteger(v) && v >= 0
-  let pending, expires = 0
+  const hour = 3600000
+  const slot = t => Math.floor(t / hour)
+  let pending, latest, timer, expires = 0
 
   async function read(url, timeout) {
     const ctrl = new AbortController()
@@ -41,15 +43,36 @@
   window.getAkihaStats = function () {
     if (!isPublic()) return Promise.reject(Error('Private page'))
     if (!pending || Date.now() >= expires) {
-      expires = Date.now() + 300000
-      pending = (endpoint ? read(endpoint, 4000).catch(() => read(fallback, 5000)) : read(fallback, 5000))
+      expires = Math.min(Date.now() + 300000, (slot(Date.now()) + 1) * hour + 20000)
+      pending = read(endpoint, 6500).catch(() => latest || read(fallback, 5000))
+        .then(data => {
+          if (!latest || Date.parse(data.updatedAt) >= Date.parse(latest.updatedAt)) latest = data
+          schedule()
+          return latest
+        })
         .catch(err => { pending = null; throw err })
     }
     return pending.then(forToday)
   }
 
+  function schedule() {
+    clearTimeout(timer)
+    if (document.hidden || !isPublic()) return
+    const now = Date.now()
+    const next = (slot(now) + 1) * hour + 20000
+    const behind = !latest || slot(Date.parse(latest.updatedAt)) < slot(now)
+    timer = setTimeout(updateOpenPage, Math.min(next - now, behind ? 300000 : hour + 20000))
+  }
+  async function updateOpenPage() {
+    if (document.hidden || !isPublic()) return
+    if (latest && slot(Date.parse(latest.updatedAt)) === slot(Date.now())) return schedule()
+    expires = 0
+    await render()
+    if (document.getElementById('site-census')) window.akihaMountCensus?.(true)
+    schedule()
+  }
   async function render() {
-    if (!isPublic() || !document.querySelector('#baidu_site_uv,#baidu_site_pv,#baidu_page_pv')) return
+    if (!isPublic() || !document.querySelector('#baidu_site_uv,#baidu_site_pv,#baidu_page_pv,#site-census')) return
     const path = location.pathname
     try {
       const data = await window.getAkihaStats()
@@ -63,9 +86,10 @@
         element.textContent = count(value) ? value.toLocaleString('zh-CN') : '—'
         element.title = '百度统计 · www.akiha.vip · 自 ' + data.startDate + ' 起 · ' + time + ' 更新（北京时间）'
       }
-    } catch { /* Keep the initial dash until a report is available. */ }
+    } catch { schedule() }
   }
   if (document.readyState === 'loading') document.addEventListener('DOMContentLoaded', render, {once: true})
   else render()
   document.addEventListener('pjax:complete', render)
+  document.addEventListener('visibilitychange', updateOpenPage)
 })()

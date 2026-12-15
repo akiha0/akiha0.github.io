@@ -211,6 +211,8 @@
     const kpis = root.querySelectorAll('[data-census-field]')
     const period = root.querySelector('#census-period')
     const regionNote = root.querySelector('#census-region-note')
+    regionNote.hidden = true
+    regionNote.textContent = ''
     const chartHosts = Array.from(root.querySelectorAll('.census-chart'))
     const charts = new Map()
     const visibleTasks = new Map()
@@ -290,6 +292,8 @@
       const time = typeof stats.updatedAt === 'string' ? Date.parse(stats.updatedAt) : NaN
       updated.textContent = Number.isFinite(time) ? `${beijingDate(time)} 更新（UTC+8）` : '更新时间未知'
       if (stale) updated.textContent += ' · 今日数据待更新'
+      else if (Date.now() - time > 75 * 60000) updated.textContent += ' · 当前显示上次成功获取的报表'
+      else updated.textContent += ' · 每小时自动刷新'
       if (!hasTotals) updated.textContent += ' · 暂无访客指标'
 
       if (dayPattern.test(stats.startDate) && dayPattern.test(stats.endDate)) {
@@ -323,9 +327,9 @@
     }
   }
 
-  function refresh() {
+  function refresh(force = false) {
     const root = document.getElementById('site-census')
-    if (root === currentPage?.root) return
+    if (root === currentPage?.root && force !== true) return
     currentPage?.dispose()
     currentPage = root ? { root, dispose: mount(root) } : null
   }
