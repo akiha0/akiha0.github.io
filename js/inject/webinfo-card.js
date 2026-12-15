@@ -132,17 +132,6 @@
       })(nodes[i]);
     }
   }
-  // 计数兜底：Vercount / 不蒜子的 span 若 6 秒后仍是空的或还在转圈，一律写「—」，
-  // 免得统计服务再挂一次时读者一直看 spinner（卡片里的两格初始就是 —，这里主要管文章页）。
-  function stampDash() {
-    try {
-      var ns = document.querySelectorAll('[id^="vercount_value_"],[id^="busuanzi_value_"]');
-      for (var i = 0; i < ns.length; i++) {
-        var el = ns[i], t = (el.textContent || '').replace(/\s/g, '');
-        if (!t || t === '-' || t === '—' || el.querySelector('i.fa-spin')) { el.textContent = '—'; }
-      }
-    } catch (e) {}
-  }
   function init() {
     var el = document.querySelector(ROOT + ' .wi-deploy-v');
     if (el) {
@@ -151,10 +140,9 @@
       paintDeploy();
       if (!c || (Date.now() - c.at) > DEPLOY_TTL) deployFetch();   // 过期就后台校正
     }
-    refresh(); countUp(); setTimeout(stampDash, 6000);
+    refresh(); countUp();
   }
   if (document.readyState === 'loading') { document.addEventListener('DOMContentLoaded', init); } else { init(); }
   document.addEventListener('pjax:complete', init);
-  window.addEventListener('load', function () { setTimeout(stampDash, 6000); });
   setInterval(refresh, 60000);
 })();

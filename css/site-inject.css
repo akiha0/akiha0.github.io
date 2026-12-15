@@ -290,10 +290,6 @@ html[data-rm="off"] #rightside button:has(> i.fa-mouse) > i{opacity:.4;}
 html[data-rm="off"] #rightside button:has(> i.fa-mouse)::after{content:"";position:absolute;left:50%;top:50%;width:20px;height:2px;border-radius:2px;background:#fff;opacity:.95;transform:translate(-50%,-50%) rotate(-45deg);}
 
 /* ── 8/12  #webinfoCard  ← 原 _config.fomalhaut.yml:1492-1518 ── */
-/* （2026-10-03）不蒜子已弃用，统计源改为 Vercount（见 additional-js.pug）。 */
-/* 原先这两段（bsz-guard 拦截器 / bsz-lazy 延迟兜底）是专为 busuanzi.ibruce.info 写的； */
-/* 其中 bsz-lazy 的 6 秒超时会把 Vercount 已经写好的数字覆盖成「—」，故整段删除。 */
-/* 原文与备份见 bak/20261003-webinfo/。 */
 /* 小站资讯卡（2026-10-03 改版）样式 */
 /* 小站资讯卡 2026-10-03 改版 */
 .card-webinfo .wi{margin-top:2px;container-type:inline-size}
