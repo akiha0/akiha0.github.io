@@ -4,6 +4,64 @@
 
 
     <entry>
+      <title>页面上看得见，脚本却读不到，我把两份 JSON 摆到了一起</title>
+      <link href="/posts/ca121702.html"/>
+      <url>/posts/ca121702.html</url>
+
+        <content type="html"><![CDATA[<p>我遇到过一次很像解析错误的现象。网页上能看到一段文字，脚本读出来却是空白。我找了一条能正常显示的记录作对照，再看两边各自收到的内容。对齐到同一个编号后，差异在脚本开始取值之前就出现了。</p><span id="more"></span><h2 id="两张星图，第一行指向不同的星星">两张星图，第一行指向不同的星星</h2><p>下面是一个虚构的观星小程序。屏幕上有一张详细星图，离线版还有一份简表。两份资料都列了「小舟」和「灯塔」，排列顺序刚好相反。</p><table><thead><tr><th>编号</th><th>详细星图的批注</th><th>简表的批注</th></tr></thead><tbody><tr><td>A</td><td>靠近树梢</td><td>靠近树梢</td></tr><tr><td>B</td><td>月亮左边</td><td>没有这一项</td></tr></tbody></table><p>如果总是取第一行，详细星图拿到的是小舟，简表拿到的却是灯塔。即使两个文件都完整，这种比法也很容易得出错误结论。</p><h2 id="让两份输入走同一段代码">让两份输入走同一段代码</h2><p>我只保留编号、名字和批注。下面两段字符串就是全部输入，复制到 <code>compare.py</code> 后运行 <code>python compare.py</code> 即可，不会发起网络请求。</p><figure class="highlight python"><table><tr><td class="gutter"><pre><span class="line">1</span><br><span class="line">2</span><br><span class="line">3</span><br><span class="line">4</span><br><span class="line">5</span><br><span class="line">6</span><br><span class="line">7</span><br><span class="line">8</span><br><span class="line">9</span><br><span class="line">10</span><br><span class="line">11</span><br><span class="line">12</span><br><span class="line">13</span><br><span class="line">14</span><br><span class="line">15</span><br><span class="line">16</span><br><span class="line">17</span><br><span class="line">18</span><br><span class="line">19</span><br><span class="line">20</span><br><span class="line">21</span><br><span class="line">22</span><br></pre></td><td class="code"><pre><span class="line"><span class="keyword">import</span> json</span><br><span class="line"></span><br><span class="line">chart = <span class="string">&quot;&quot;&quot;[</span></span><br><span class="line"><span class="string">  &#123;&quot;id&quot;: &quot;A&quot;, &quot;name&quot;: &quot;小舟&quot;, &quot;note&quot;: &quot;靠近树梢&quot;&#125;,</span></span><br><span class="line"><span class="string">  &#123;&quot;id&quot;: &quot;B&quot;, &quot;name&quot;: &quot;灯塔&quot;, &quot;note&quot;: &quot;月亮左边&quot;&#125;</span></span><br><span class="line"><span class="string">]&quot;&quot;&quot;</span></span><br><span class="line">brief = <span class="string">&quot;&quot;&quot;[</span></span><br><span class="line"><span class="string">  &#123;&quot;id&quot;: &quot;B&quot;, &quot;name&quot;: &quot;灯塔&quot;&#125;,</span></span><br><span class="line"><span class="string">  &#123;&quot;id&quot;: &quot;A&quot;, &quot;name&quot;: &quot;小舟&quot;, &quot;note&quot;: &quot;靠近树梢&quot;&#125;</span></span><br><span class="line"><span class="string">]&quot;&quot;&quot;</span></span><br><span class="line"></span><br><span class="line"><span class="keyword">def</span> <span class="title function_">inspect</span>(<span class="params">raw, key</span>):</span><br><span class="line">    hits = [row <span class="keyword">for</span> row <span class="keyword">in</span> json.loads(raw) <span class="keyword">if</span> row[<span class="string">&quot;id&quot;</span>] == key]</span><br><span class="line">    <span class="keyword">if</span> <span class="built_in">len</span>(hits) != <span class="number">1</span>:</span><br><span class="line">        <span class="keyword">raise</span> ValueError(<span class="string">f&quot;<span class="subst">&#123;key&#125;</span> 匹配到 <span class="subst">&#123;<span class="built_in">len</span>(hits)&#125;</span> 条&quot;</span>)</span><br><span class="line">    row = hits[<span class="number">0</span>]</span><br><span class="line">    <span class="keyword">if</span> <span class="string">&quot;note&quot;</span> <span class="keyword">not</span> <span class="keyword">in</span> row:</span><br><span class="line">        <span class="keyword">return</span> <span class="string">&quot;缺少批注项&quot;</span></span><br><span class="line">    <span class="keyword">return</span> <span class="built_in">repr</span>(row[<span class="string">&quot;note&quot;</span>])</span><br><span class="line"></span><br><span class="line"><span class="keyword">for</span> key <span class="keyword">in</span> (<span class="string">&quot;A&quot;</span>, <span class="string">&quot;B&quot;</span>):</span><br><span class="line">    <span class="built_in">print</span>(key, inspect(chart, key), inspect(brief, key))</span><br></pre></td></tr></table></figure><p>输出的第一行是我的对照。小舟在两份输入中都能读到相同的批注。第二行才是要追的线索。</p><figure class="highlight text"><table><tr><td class="gutter"><pre><span class="line">1</span><br><span class="line">2</span><br></pre></td><td class="code"><pre><span class="line">A &#x27;靠近树梢&#x27; &#x27;靠近树梢&#x27;</span><br><span class="line">B &#x27;月亮左边&#x27; 缺少批注项</span><br></pre></td></tr></table></figure><p><a href="https://docs.python.org/zh-cn/3/library/json.html#json.loads">json.loads</a> 把字符串解析成 Python 对象。为了能和输入直接比对，我在这一步保留了取到的原值。假如有一段批注只写了一个空格，<code>repr</code> 会把它显示成 <code>' '</code>，肉眼就能看出区别。</p><h2 id="一次只改一个地方">一次只改一个地方</h2><p>我喜欢在这个小例子上再试三次。每次先还原代码，避免把前一次的改动带进来。</p><ol><li>把简表的两行交换顺序。两行输出都应保持原样，这能检查程序到底按什么找到星星。</li><li>给简表里的灯塔补上 <code>&quot;note&quot;: &quot;月亮左边&quot;</code>，注意在前一项末尾加逗号。两边现在应当读到完全一样的内容。</li><li>把简表里小舟的编号改成 B。查 A 时会报出零条匹配。如果把循环顺序换成先查 B，还能看到两条匹配。遇到这种输入，我宁可让检查停下来，也不随手挑第一条。</li></ol><p>真实排查时，我会先核对两份输入的采样时间和编号，再依次看收到的原文、解析结果和最后显示的文字。如果原文里已经缺了内容，就去确认两边拿的是不是同一份资料。如果解析结果里有文字，画面上却空着，再去看显示时做了哪些处理。</p><p>这次对照能确定差异最早出现在哪一步。至于简表为什么少了一项，还需要单独核实它的生成过程。</p>]]></content>
+
+
+      <categories>
+
+          <category> 开发笔记 </category>
+
+      </categories>
+
+
+        <tags>
+
+            <tag> 故障排查 </tag>
+
+            <tag> Python </tag>
+
+            <tag> JSON </tag>
+
+        </tags>
+
+    </entry>
+
+
+
+    <entry>
+      <title>改表之前，我先把 SQLite 备份恢复到一个空库</title>
+      <link href="/posts/ca121701.html"/>
+      <url>/posts/ca121701.html</url>
+
+        <content type="html"><![CDATA[<p>升级程序时，我最想核实的是两件事。旧数据能不能从备份里读回来？新版程序打开它以后，原来的内容还在吗？一次升级前，我把恢复和数据比对都做了一遍。后来我把这套检查缩成了一个能在本机跑完的小实验。</p><span id="more"></span><h2 id="给两条同名的录音加个星标">给两条同名的录音加个星标</h2><p>假设我写了一个虚构的自然声音收藏夹。旧版里有两段都叫「雨声」的录音，一段只有 12 秒，另一段有 48 秒。新版要增加星标功能，原有录音默认都不加星。</p><p>我特意留下这两个相同的名字。只要有人把「按编号修改」写成了「按标题修改」，两条录音就可能一起变。表里还是两行，程序照样能打开。</p><p>我准备了三份独立的内存库。第一份装旧数据，第二份保存备份，第三份接收恢复结果。所有升级操作都在第三份上完成。</p><h2 id="先恢复，再改表">先恢复，再改表</h2><p>把这段代码保存成 <code>rehearse.py</code>，用 <code>python rehearse.py</code> 运行。它用到的都是 Python 标准库，不会打开你电脑上的数据库文件。</p><figure class="highlight python"><table><tr><td class="gutter"><pre><span class="line">1</span><br><span class="line">2</span><br><span class="line">3</span><br><span class="line">4</span><br><span class="line">5</span><br><span class="line">6</span><br><span class="line">7</span><br><span class="line">8</span><br><span class="line">9</span><br><span class="line">10</span><br><span class="line">11</span><br><span class="line">12</span><br><span class="line">13</span><br><span class="line">14</span><br><span class="line">15</span><br><span class="line">16</span><br><span class="line">17</span><br><span class="line">18</span><br><span class="line">19</span><br><span class="line">20</span><br><span class="line">21</span><br><span class="line">22</span><br><span class="line">23</span><br><span class="line">24</span><br><span class="line">25</span><br><span class="line">26</span><br><span class="line">27</span><br><span class="line">28</span><br><span class="line">29</span><br><span class="line">30</span><br><span class="line">31</span><br><span class="line">32</span><br><span class="line">33</span><br><span class="line">34</span><br><span class="line">35</span><br><span class="line">36</span><br><span class="line">37</span><br><span class="line">38</span><br></pre></td><td class="code"><pre><span class="line"><span class="keyword">import</span> sqlite3</span><br><span class="line"><span class="keyword">from</span> contextlib <span class="keyword">import</span> ExitStack, closing</span><br><span class="line"></span><br><span class="line"><span class="keyword">def</span> <span class="title function_">old_rows</span>(<span class="params">db</span>):</span><br><span class="line">    <span class="keyword">return</span> db.execute(</span><br><span class="line">        <span class="string">&quot;SELECT id, title, seconds FROM clips ORDER BY id&quot;</span></span><br><span class="line">    ).fetchall()</span><br><span class="line"></span><br><span class="line"><span class="keyword">with</span> ExitStack() <span class="keyword">as</span> stack:</span><br><span class="line">    <span class="keyword">def</span> <span class="title function_">empty_db</span>():</span><br><span class="line">        <span class="keyword">return</span> stack.enter_context(closing(sqlite3.connect(<span class="string">&quot;:memory:&quot;</span>)))</span><br><span class="line"></span><br><span class="line">    original, backup, trial = empty_db(), empty_db(), empty_db()</span><br><span class="line">    original.execute(</span><br><span class="line">        <span class="string">&quot;CREATE TABLE clips(id INTEGER PRIMARY KEY, title TEXT, seconds INTEGER)&quot;</span></span><br><span class="line">    )</span><br><span class="line">    original.executemany(</span><br><span class="line">        <span class="string">&quot;INSERT INTO clips VALUES (?, ?, ?)&quot;</span>,</span><br><span class="line">        [(<span class="number">1</span>, <span class="string">&quot;雨声&quot;</span>, <span class="number">12</span>), (<span class="number">2</span>, <span class="string">&quot;雨声&quot;</span>, <span class="number">48</span>)]</span><br><span class="line">    )</span><br><span class="line">    original.commit()</span><br><span class="line">    expected = old_rows(original)</span><br><span class="line"></span><br><span class="line">    original.backup(backup)</span><br><span class="line">    backup.backup(trial)</span><br><span class="line">    <span class="keyword">assert</span> old_rows(trial) == expected, <span class="string">&quot;恢复结果有差异&quot;</span></span><br><span class="line"></span><br><span class="line">    trial.execute(</span><br><span class="line">        <span class="string">&quot;ALTER TABLE clips ADD COLUMN starred INTEGER NOT NULL DEFAULT 0&quot;</span></span><br><span class="line">    )</span><br><span class="line">    trial.commit()</span><br><span class="line">    <span class="keyword">assert</span> old_rows(trial) == expected, <span class="string">&quot;旧数据变了&quot;</span></span><br><span class="line">    stars = trial.execute(</span><br><span class="line">        <span class="string">&quot;SELECT id, starred FROM clips ORDER BY id&quot;</span></span><br><span class="line">    ).fetchall()</span><br><span class="line">    <span class="keyword">assert</span> stars == [(<span class="number">1</span>, <span class="number">0</span>), (<span class="number">2</span>, <span class="number">0</span>)], <span class="string">&quot;星标初始值有误&quot;</span></span><br><span class="line">    <span class="keyword">assert</span> old_rows(original) == old_rows(backup) == expected</span><br><span class="line">    <span class="built_in">print</span>(<span class="string">&quot;恢复和迁移检查通过&quot;</span>, stars)</span><br></pre></td></tr></table></figure><p>这里最值得慢下来读的是中间那两行 <code>backup</code>。按 <a href="https://docs.python.org/zh-cn/3/library/sqlite3.html#sqlite3.Connection.backup">Python 的 SQLite 备份说明</a>，调用方法的连接提供数据，括号里的连接接收数据。第二行把备份变成了数据来源。要再做一轮测试，我会重新开一个空库，从这份备份恢复，保证每次都从相同的状态起步。</p><h2 id="故意制造一次「行数正确」的错误">故意制造一次「行数正确」的错误</h2><p>在 <code>trial.commit()</code> 上面插入下面这一行，保持相同缩进，再跑一次。</p><figure class="highlight python"><table><tr><td class="gutter"><pre><span class="line">1</span><br></pre></td><td class="code"><pre><span class="line">trial.execute(<span class="string">&quot;UPDATE clips SET seconds = 12 WHERE title = &#x27;雨声&#x27;&quot;</span>)</span><br></pre></td></tr></table></figure><p>这次会停在「旧数据变了」。第一条依然是 12 秒，第二条从 48 秒变成了 12 秒。查总行数会得到 2，查标题也还是两个「雨声」。把稳定编号和原始字段一起按顺序取出来，才抓住了差异。</p><p>如果换成自己维护的小程序，我还会用新版实际打开恢复副本，给第二条录音加星，关掉程序后再打开，检查第一条有没有跟着变。这里的实验只验证内存里的恢复和改表，程序退出后数据就消失了。要验收一份真正留存的备份，还得从将来准备用来恢复的那份文件开始。</p>]]></content>
+
+
+      <categories>
+
+          <category> 开发笔记 </category>
+
+      </categories>
+
+
+        <tags>
+
+            <tag> 测试 </tag>
+
+            <tag> Python </tag>
+
+            <tag> SQLite </tag>
+
+        </tags>
+
+    </entry>
+
+
+
+    <entry>
       <title>仓库里有 16 个提交，为什么 GitHub 日历只亮了两天？</title>
       <link href="/posts/ca121501.html"/>
       <url>/posts/ca121501.html</url>
