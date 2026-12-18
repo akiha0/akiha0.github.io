@@ -4,6 +4,64 @@
 
 
     <entry>
+      <title>定时任务报过错，怎么查还有哪天没补上？</title>
+      <link href="/posts/ca121802.html"/>
+      <url>/posts/ca121802.html</url>
+
+        <content type="html"><![CDATA[<p>我翻过一批定时任务的运行日志。搜索「失败」能找到一条旧记录，往后看，同一天的数据后来又补跑成功了。原先的错误还在，那个日期的缺口已经补上。为了看清到底还缺哪天，我先把应该有结果的日期一天天列出来。</p><span id="more"></span><h2 id="先把日历上的两个日期写清楚">先把日历上的两个日期写清楚</h2><p>下面是个虚构的观测站。每天凌晨，它把前一天的观测整理成一张图。所有时间都按观测站当地时间记。现在要核对 4 月 1 日到 5 日的五张图，起止两天都算。</p><table><thead><tr><th>实际运行时间</th><th>要画哪天的图</th><th>结果</th></tr></thead><tbody><tr><td>4 月 2 日凌晨</td><td>4 月 1 日</td><td>成功</td></tr><tr><td>4 月 3 日凌晨</td><td>4 月 2 日</td><td>失败</td></tr><tr><td>4 月 4 日上午</td><td>4 月 2 日</td><td>补跑成功</td></tr><tr><td>4 月 4 日中午</td><td>4 月 3 日</td><td>成功</td></tr><tr><td>4 月 6 日凌晨</td><td>4 月 5 日</td><td>失败</td></tr></tbody></table><p>五天，恰好也有五条运行记录。可 4 月 4 日跑了两次，做的分别是 2 日和 3 日的图。<strong>4 月 4 日自己的图没有一条记录。</strong> 如果仅按日志里出现过的目标日分组，这一天甚至不会出现在结果里。</p><h2 id="用日期集合把缺口列出来">用日期集合把缺口列出来</h2><p>我给这个实验定了一个前提。图生成后要能重新打开，才把那次运行记为成功。每个日期只要有一张可用的图就算完成，同一天重复成功也只算一次。</p><p>把代码保存为 <code>coverage.py</code>，用 <code>python coverage.py</code> 运行。为了让读者容易照着表格修改，三列依次放运行日、目标日和结果。</p><figure class="highlight python"><table><tr><td class="gutter"><pre><span class="line">1</span><br><span class="line">2</span><br><span class="line">3</span><br><span class="line">4</span><br><span class="line">5</span><br><span class="line">6</span><br><span class="line">7</span><br><span class="line">8</span><br><span class="line">9</span><br><span class="line">10</span><br><span class="line">11</span><br><span class="line">12</span><br><span class="line">13</span><br><span class="line">14</span><br><span class="line">15</span><br><span class="line">16</span><br><span class="line">17</span><br><span class="line">18</span><br><span class="line">19</span><br><span class="line">20</span><br><span class="line">21</span><br><span class="line">22</span><br><span class="line">23</span><br><span class="line">24</span><br><span class="line">25</span><br><span class="line">26</span><br><span class="line">27</span><br><span class="line">28</span><br><span class="line">29</span><br><span class="line">30</span><br><span class="line">31</span><br><span class="line">32</span><br><span class="line">33</span><br></pre></td><td class="code"><pre><span class="line"><span class="keyword">from</span> datetime <span class="keyword">import</span> date, timedelta</span><br><span class="line"></span><br><span class="line">start = date(<span class="number">2026</span>, <span class="number">4</span>, <span class="number">1</span>)</span><br><span class="line">end = date(<span class="number">2026</span>, <span class="number">4</span>, <span class="number">5</span>)</span><br><span class="line">expected = &#123;start + timedelta(days=i)</span><br><span class="line">            <span class="keyword">for</span> i <span class="keyword">in</span> <span class="built_in">range</span>((end - start).days + <span class="number">1</span>)&#125;</span><br><span class="line"></span><br><span class="line">runs = [</span><br><span class="line">    (<span class="string">&quot;2026-04-02&quot;</span>, <span class="string">&quot;2026-04-01&quot;</span>, <span class="string">&quot;ok&quot;</span>),</span><br><span class="line">    (<span class="string">&quot;2026-04-03&quot;</span>, <span class="string">&quot;2026-04-02&quot;</span>, <span class="string">&quot;failed&quot;</span>),</span><br><span class="line">    (<span class="string">&quot;2026-04-04&quot;</span>, <span class="string">&quot;2026-04-02&quot;</span>, <span class="string">&quot;ok&quot;</span>),</span><br><span class="line">    (<span class="string">&quot;2026-04-04&quot;</span>, <span class="string">&quot;2026-04-03&quot;</span>, <span class="string">&quot;ok&quot;</span>),</span><br><span class="line">    (<span class="string">&quot;2026-04-06&quot;</span>, <span class="string">&quot;2026-04-05&quot;</span>, <span class="string">&quot;failed&quot;</span>),</span><br><span class="line">]</span><br><span class="line"></span><br><span class="line">done, failed = <span class="built_in">set</span>(), <span class="built_in">set</span>()</span><br><span class="line"><span class="keyword">for</span> run_day, target_day, status <span class="keyword">in</span> runs:</span><br><span class="line">    day = date.fromisoformat(target_day)</span><br><span class="line">    <span class="keyword">if</span> day <span class="keyword">not</span> <span class="keyword">in</span> expected:</span><br><span class="line">        <span class="keyword">continue</span></span><br><span class="line">    <span class="keyword">if</span> status == <span class="string">&quot;ok&quot;</span>:</span><br><span class="line">        done.add(day)</span><br><span class="line">    <span class="keyword">elif</span> status == <span class="string">&quot;failed&quot;</span>:</span><br><span class="line">        failed.add(day)</span><br><span class="line">    <span class="keyword">else</span>:</span><br><span class="line">        <span class="keyword">raise</span> ValueError(<span class="string">f&quot;<span class="subst">&#123;run_day&#125;</span> 出现未知状态 <span class="subst">&#123;status&#125;</span>&quot;</span>)</span><br><span class="line"></span><br><span class="line"><span class="keyword">def</span> <span class="title function_">show</span>(<span class="params">days</span>):</span><br><span class="line">    <span class="keyword">return</span> [d.isoformat() <span class="keyword">for</span> d <span class="keyword">in</span> <span class="built_in">sorted</span>(days)]</span><br><span class="line"></span><br><span class="line"><span class="built_in">print</span>(<span class="string">&quot;有过失败但已有成果&quot;</span>, show(failed &amp; done))</span><br><span class="line"><span class="built_in">print</span>(<span class="string">&quot;失败后仍无成果&quot;</span>, show(failed - done))</span><br><span class="line"><span class="built_in">print</span>(<span class="string">&quot;没找到运行记录&quot;</span>, show(expected - (failed | done)))</span><br></pre></td></tr></table></figure><p>运行结果把两种要跟进的情况分开了。</p><figure class="highlight text"><table><tr><td class="gutter"><pre><span class="line">1</span><br><span class="line">2</span><br><span class="line">3</span><br></pre></td><td class="code"><pre><span class="line">有过失败但已有成果 [&#x27;2026-04-02&#x27;]</span><br><span class="line">失败后仍无成果 [&#x27;2026-04-05&#x27;]</span><br><span class="line">没找到运行记录 [&#x27;2026-04-04&#x27;]</span><br></pre></td></tr></table></figure><p>这里用到的 <a href="https://docs.python.org/zh-cn/3/library/stdtypes.html#set-types-set-frozenset">集合运算</a> 很适合回答这个问题。两边都出现过的日期有过失败，也留下过成功结果。把所有出现过的目标日从日历里扣掉，剩下的就是需要另查记录的日期。</p><h2 id="我会先查-4-日，再看-5-日">我会先查 4 日，再看 5 日</h2><p>4 日没有记录。我会先确认日志有没有保留完整，调度器有没有启动，以及目录里是否已经有这一天的图。5 日有明确的失败记录，可以直接从那次错误往下查。</p><p>查日志时还得给补跑留时间。比如 4 月 5 日的图本来就要到 6 日凌晨才生成。若只取运行时间截至 5 日晚上的日志，最后一行会被漏掉。我的做法是先取到核查时刻，再按目标日筛选。</p><p>你可以在循环之前加一行 <code>runs.append((&quot;2026-04-07&quot;, &quot;2026-04-05&quot;, &quot;ok&quot;))</code> 再运行。5 日会从第二组移到第一组，4 日依旧没有记录。</p><p>这套判断适用于旧成果会保留的情况。如果重跑会覆盖甚至删掉上次的图，我还会拿今天能打开的文件清单再核对一次。过去成功过和今天还能用，得分别检查。</p>]]></content>
+
+
+      <categories>
+
+          <category> 开发笔记 </category>
+
+      </categories>
+
+
+        <tags>
+
+            <tag> 自动化 </tag>
+
+            <tag> Python </tag>
+
+            <tag> 故障排查 </tag>
+
+        </tags>
+
+    </entry>
+
+
+
+    <entry>
+      <title>一批文件下到一半，重跑时怎么只补缺的？</title>
+      <link href="/posts/ca121801.html"/>
+      <url>/posts/ca121801.html</url>
+
+        <content type="html"><![CDATA[<p>我给一个批量下载脚本做过一次复查。第一遍把文件取齐，第二遍用同一份清单再跑，确认它没有重复下载。后来我又给自己出了道题。如果其中一个文件只写了一半，另一个文件悄悄换了内容，下一次运行能把它们挑出来吗？</p><span id="more"></span><h2 id="文件夹里少了一份，实际要补三份">文件夹里少了一份，实际要补三份</h2><p>假设我在整理一套虚构的游戏音效。清单里有四段声音，程序中断后，目录里留下了清单上的三个文件。为方便演示，下面每段声音都用几个字节代替。</p><table><thead><tr><th>文件</th><th>清单里的内容</th><th>当前内容</th><th>这次要做什么</th></tr></thead><tbody><tr><td>海浪</td><td><code>wave</code></td><td><code>wave</code></td><td>跳过</td></tr><tr><td>雨点</td><td><code>rain</code></td><td><code>ra</code></td><td>补齐</td></tr><tr><td>铃声</td><td><code>ding</code></td><td><code>dong</code></td><td>替换</td></tr><tr><td>风声</td><td><code>wind</code></td><td>缺文件</td><td>下载</td></tr></tbody></table><p>铃声最有意思。<code>ding</code> 和 <code>dong</code> 同样长，文件名和字节数都能对上。只查大小就会把它当成好文件。所以我用 <a href="https://docs.python.org/zh-cn/3/library/hashlib.html">hashlib</a> 给每份文件再算一个 SHA-256 摘要，重跑时拿手里的内容和清单逐个比。</p><h2 id="用临时目录跑两遍">用临时目录跑两遍</h2><p>把下面的代码保存为 <code>sounds.py</code>，用 <code>python sounds.py</code> 运行。字典模拟下载来源，整个实验不用联网。程序会在临时目录里创建样例，退出时自动清理。</p><figure class="highlight python"><table><tr><td class="gutter"><pre><span class="line">1</span><br><span class="line">2</span><br><span class="line">3</span><br><span class="line">4</span><br><span class="line">5</span><br><span class="line">6</span><br><span class="line">7</span><br><span class="line">8</span><br><span class="line">9</span><br><span class="line">10</span><br><span class="line">11</span><br><span class="line">12</span><br><span class="line">13</span><br><span class="line">14</span><br><span class="line">15</span><br><span class="line">16</span><br><span class="line">17</span><br><span class="line">18</span><br><span class="line">19</span><br><span class="line">20</span><br><span class="line">21</span><br><span class="line">22</span><br><span class="line">23</span><br><span class="line">24</span><br><span class="line">25</span><br><span class="line">26</span><br><span class="line">27</span><br><span class="line">28</span><br><span class="line">29</span><br><span class="line">30</span><br><span class="line">31</span><br><span class="line">32</span><br><span class="line">33</span><br><span class="line">34</span><br><span class="line">35</span><br><span class="line">36</span><br><span class="line">37</span><br></pre></td><td class="code"><pre><span class="line"><span class="keyword">from</span> hashlib <span class="keyword">import</span> sha256</span><br><span class="line"><span class="keyword">from</span> pathlib <span class="keyword">import</span> Path</span><br><span class="line"><span class="keyword">from</span> tempfile <span class="keyword">import</span> TemporaryDirectory</span><br><span class="line"></span><br><span class="line">source = &#123;</span><br><span class="line">    <span class="string">&quot;wave.bin&quot;</span>: <span class="string">b&quot;wave&quot;</span>,</span><br><span class="line">    <span class="string">&quot;rain.bin&quot;</span>: <span class="string">b&quot;rain&quot;</span>,</span><br><span class="line">    <span class="string">&quot;bell.bin&quot;</span>: <span class="string">b&quot;ding&quot;</span>,</span><br><span class="line">    <span class="string">&quot;wind.bin&quot;</span>: <span class="string">b&quot;wind&quot;</span>,</span><br><span class="line">&#125;</span><br><span class="line">manifest = &#123;name: sha256(data).hexdigest()</span><br><span class="line">            <span class="keyword">for</span> name, data <span class="keyword">in</span> source.items()&#125;</span><br><span class="line"></span><br><span class="line"><span class="keyword">def</span> <span class="title function_">matches</span>(<span class="params">path, expected</span>):</span><br><span class="line">    <span class="keyword">return</span> path.is_file() <span class="keyword">and</span> sha256(path.read_bytes()).hexdigest() == expected</span><br><span class="line"></span><br><span class="line"><span class="keyword">def</span> <span class="title function_">sync</span>(<span class="params">folder</span>):</span><br><span class="line">    fetched = []</span><br><span class="line">    <span class="keyword">for</span> name, expected <span class="keyword">in</span> manifest.items():</span><br><span class="line">        target = folder / name</span><br><span class="line">        <span class="keyword">if</span> matches(target, expected):</span><br><span class="line">            <span class="keyword">continue</span></span><br><span class="line">        temp = target.with_suffix(<span class="string">&quot;.bin.part&quot;</span>)</span><br><span class="line">        temp.write_bytes(source[name])</span><br><span class="line">        <span class="keyword">if</span> <span class="keyword">not</span> matches(temp, expected):</span><br><span class="line">            <span class="keyword">raise</span> ValueError(<span class="string">f&quot;<span class="subst">&#123;name&#125;</span> 校验失败&quot;</span>)</span><br><span class="line">        temp.replace(target)</span><br><span class="line">        fetched.append(name)</span><br><span class="line">    <span class="keyword">return</span> fetched</span><br><span class="line"></span><br><span class="line"><span class="keyword">with</span> TemporaryDirectory() <span class="keyword">as</span> work:</span><br><span class="line">    folder = Path(work)</span><br><span class="line">    (folder / <span class="string">&quot;wave.bin&quot;</span>).write_bytes(<span class="string">b&quot;wave&quot;</span>)</span><br><span class="line">    (folder / <span class="string">&quot;rain.bin&quot;</span>).write_bytes(<span class="string">b&quot;ra&quot;</span>)</span><br><span class="line">    (folder / <span class="string">&quot;bell.bin&quot;</span>).write_bytes(<span class="string">b&quot;dong&quot;</span>)</span><br><span class="line">    <span class="built_in">print</span>(<span class="string">&quot;第一遍&quot;</span>, sync(folder))</span><br><span class="line">    <span class="built_in">print</span>(<span class="string">&quot;第二遍&quot;</span>, sync(folder))</span><br></pre></td></tr></table></figure><p>我在本机得到的结果是下面两行。</p><figure class="highlight text"><table><tr><td class="gutter"><pre><span class="line">1</span><br><span class="line">2</span><br></pre></td><td class="code"><pre><span class="line">第一遍 [&#x27;rain.bin&#x27;, &#x27;bell.bin&#x27;, &#x27;wind.bin&#x27;]</span><br><span class="line">第二遍 []</span><br></pre></td></tr></table></figure><p>第一遍跳过了完好的海浪，第二遍四份都通过了检查。程序没有另存一张「上次下载到了第几个」的表。只要清单没变，换个顺序也能从头核对。</p><h2 id="再试一次坏下载">再试一次坏下载</h2><p>在第一条 <code>print</code> 前面加上下面这行，缩进和 <code>print</code> 保持一致。此时清单已经生成，改动的只是模拟下载返回的内容。</p><figure class="highlight python"><table><tr><td class="gutter"><pre><span class="line">1</span><br></pre></td><td class="code"><pre><span class="line">source[<span class="string">&quot;bell.bin&quot;</span>] = <span class="string">b&quot;oops&quot;</span></span><br></pre></td></tr></table></figure><p>这次会报「bell.bin 校验失败」。程序停在临时文件写完之后，正式文件还没被替换。把新加的那行删掉就能重新做实验。这里用了 <a href="https://docs.python.org/zh-cn/3/library/pathlib.html#pathlib.Path.replace">Path.replace</a>，它会覆盖已有目标，所以我把内容校验放在它前面。</p><p>实际用这套办法时，我会先确认能否拿到对应版本的可信摘要。示例能直接从原件算出清单，因为原件也在手边。如果只给刚下完的文件算一次摘要，日后可以据此发现它发生过变化，第一次有没有下对还得另找依据。</p><p>最后要分清补的是哪一部分。这个例子能从一批文件中挑出需要重新获取的那几份。遇到只剩半截的雨点文件，它会重新取完整的一份。大文件要从上次中断的字节继续传，还需要下载端和服务端另外配合。</p>]]></content>
+
+
+      <categories>
+
+          <category> 开发笔记 </category>
+
+      </categories>
+
+
+        <tags>
+
+            <tag> 自动化 </tag>
+
+            <tag> Python </tag>
+
+            <tag> 文件校验 </tag>
+
+        </tags>
+
+    </entry>
+
+
+
+    <entry>
       <title>页面上看得见，脚本却读不到，我把两份 JSON 摆到了一起</title>
       <link href="/posts/ca121702.html"/>
       <url>/posts/ca121702.html</url>
@@ -20,11 +78,11 @@
 
         <tags>
 
-            <tag> 故障排查 </tag>
-
             <tag> Python </tag>
 
             <tag> JSON </tag>
+
+            <tag> 故障排查 </tag>
 
         </tags>
 
@@ -78,11 +136,11 @@
 
         <tags>
 
+            <tag> Hexo </tag>
+
             <tag> Git </tag>
 
             <tag> GitHub </tag>
-
-            <tag> Hexo </tag>
 
         </tags>
 
@@ -165,11 +223,11 @@
 
         <tags>
 
+            <tag> 故障排查 </tag>
+
             <tag> HTTPS </tag>
 
             <tag> curl </tag>
-
-            <tag> 故障排查 </tag>
 
         </tags>
 
