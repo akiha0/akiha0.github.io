@@ -4,6 +4,33 @@
 
 
     <entry>
+      <title>最后一次检查是九点，花也是九点开的吗？</title>
+      <link href="/posts/ca122101.html"/>
+      <url>/posts/ca122101.html</url>
+
+        <content type="html"><![CDATA[<p>我核对过一组历史记录。两个地方显示的内容完全相同，旁边的时间却对不上。我按先后顺序把旧记录排开，发现后面几次检查读到的值都一样。每次检查都重写「更新时间」，反而把最想知道的那一刻盖掉了。</p><span id="more"></span><h2 id="五张照片，三个时间">五张照片，三个时间</h2><p>拿一株虚构的睡莲举例。相机在同一个上午拍了五张照片，我把看得清的花朵状态记了下来。</p><table><thead><tr><th>拍摄时间</th><th>花朵状态</th><th>看完这一张能确定什么</th></tr></thead><tbody><tr><td>07:10</td><td>合拢</td><td>第一次看到这朵花</td></tr><tr><td>07:40</td><td>合拢</td><td>和上次相同</td></tr><tr><td>08:00</td><td>看不清</td><td>叶子挡住了镜头</td></tr><tr><td>08:20</td><td>开放</td><td>第一次看到它开了</td></tr><tr><td>09:00</td><td>开放</td><td>最近一次检查时依旧开着</td></tr></tbody></table><p>如果我在九点写下「花刚开」，就把已经知道的四十分钟抹掉了。还有个更容易忽略的地方，<strong>08:20 是我第一次看见花开着的时间</strong>。最后一张能确认它合拢的照片拍于 07:40。中间那张被挡住了，我没法把开花时间再缩小到八点以后。</p><p>所以我想让程序分别给出第一次看到花的时间、最近一次检查的时间，以及最后一次发现变化时的前后两张照片。</p><h2 id="先把照片排回原来的顺序">先把照片排回原来的顺序</h2><p>下面故意把照片顺序打乱，模拟相机分批导出。代码只处理同一天、同一个时区的照片，<code>None</code> 表示这次看不清。把它存成 <code>flower.py</code>，用 <code>python flower.py</code> 运行。</p><figure class="highlight python"><table><tr><td class="gutter"><pre><span class="line">1</span><br><span class="line">2</span><br><span class="line">3</span><br><span class="line">4</span><br><span class="line">5</span><br><span class="line">6</span><br><span class="line">7</span><br><span class="line">8</span><br><span class="line">9</span><br><span class="line">10</span><br><span class="line">11</span><br><span class="line">12</span><br><span class="line">13</span><br><span class="line">14</span><br><span class="line">15</span><br><span class="line">16</span><br><span class="line">17</span><br><span class="line">18</span><br><span class="line">19</span><br><span class="line">20</span><br><span class="line">21</span><br><span class="line">22</span><br><span class="line">23</span><br><span class="line">24</span><br><span class="line">25</span><br><span class="line">26</span><br><span class="line">27</span><br><span class="line">28</span><br><span class="line">29</span><br><span class="line">30</span><br><span class="line">31</span><br></pre></td><td class="code"><pre><span class="line"><span class="keyword">from</span> datetime <span class="keyword">import</span> time</span><br><span class="line"></span><br><span class="line"><span class="keyword">def</span> <span class="title function_">summarize</span>(<span class="params">photos</span>):</span><br><span class="line">    readings = &#123;&#125;</span><br><span class="line">    <span class="keyword">for</span> stamp, state <span class="keyword">in</span> photos:</span><br><span class="line">        moment = time.fromisoformat(stamp)</span><br><span class="line">        <span class="keyword">if</span> moment <span class="keyword">in</span> readings <span class="keyword">and</span> readings[moment] != state:</span><br><span class="line">            <span class="keyword">raise</span> ValueError(<span class="string">f&quot;<span class="subst">&#123;stamp&#125;</span> 有两条互相冲突的记录&quot;</span>)</span><br><span class="line">        readings[moment] = state</span><br><span class="line"></span><br><span class="line">    first = checked = change = previous = <span class="literal">None</span></span><br><span class="line">    <span class="keyword">for</span> moment <span class="keyword">in</span> <span class="built_in">sorted</span>(readings):</span><br><span class="line">        checked = moment.strftime(<span class="string">&quot;%H:%M&quot;</span>)</span><br><span class="line">        state = readings[moment]</span><br><span class="line">        <span class="keyword">if</span> state <span class="keyword">is</span> <span class="literal">None</span>:</span><br><span class="line">            <span class="keyword">continue</span></span><br><span class="line">        <span class="keyword">if</span> previous <span class="keyword">is</span> <span class="literal">None</span>:</span><br><span class="line">            first = checked</span><br><span class="line">        <span class="keyword">elif</span> state != previous[<span class="number">1</span>]:</span><br><span class="line">            change = (previous[<span class="number">0</span>], checked)</span><br><span class="line">        previous = (checked, state)</span><br><span class="line">    <span class="keyword">return</span> first, checked, change</span><br><span class="line"></span><br><span class="line">photos = [</span><br><span class="line">    (<span class="string">&quot;09:00&quot;</span>, <span class="string">&quot;开放&quot;</span>),</span><br><span class="line">    (<span class="string">&quot;07:10&quot;</span>, <span class="string">&quot;合拢&quot;</span>),</span><br><span class="line">    (<span class="string">&quot;08:20&quot;</span>, <span class="string">&quot;开放&quot;</span>),</span><br><span class="line">    (<span class="string">&quot;08:00&quot;</span>, <span class="literal">None</span>),</span><br><span class="line">    (<span class="string">&quot;07:40&quot;</span>, <span class="string">&quot;合拢&quot;</span>),</span><br><span class="line">]</span><br><span class="line"><span class="built_in">print</span>(summarize(photos))</span><br></pre></td></tr></table></figure><p>运行结果是 <code>('07:10', '09:00', ('07:40', '08:20'))</code>。</p><p>我用 <a href="https://docs.python.org/zh-cn/3/library/datetime.html#datetime.time.fromisoformat">time.fromisoformat</a> 把时刻读进来，再按拍摄时间排序。照片跨过午夜时，还要把拍摄日期一起带上。</p><p>代码里最值得留意的是 <code>previous = (checked, state)</code> 的位置。07:40 那张照片和第一张看起来一样，仍然值得记住。要是只在花朵状态发生变化时才更新 <code>previous</code>，程序就会拿 07:10 当起点，白白丢掉半小时的观察结果。</p><h2 id="再试三种容易误判的情况">再试三种容易误判的情况</h2><p>我把下面几行接在脚本末尾，逐个检查边界情况。</p><figure class="highlight python"><table><tr><td class="gutter"><pre><span class="line">1</span><br><span class="line">2</span><br><span class="line">3</span><br><span class="line">4</span><br><span class="line">5</span><br><span class="line">6</span><br><span class="line">7</span><br></pre></td><td class="code"><pre><span class="line"><span class="keyword">assert</span> summarize([(<span class="string">&quot;07:10&quot;</span>, <span class="string">&quot;合拢&quot;</span>)]) == (<span class="string">&quot;07:10&quot;</span>, <span class="string">&quot;07:10&quot;</span>, <span class="literal">None</span>)</span><br><span class="line"><span class="keyword">assert</span> summarize(photos + [(<span class="string">&quot;09:15&quot;</span>, <span class="literal">None</span>)]) == (</span><br><span class="line">    <span class="string">&quot;07:10&quot;</span>, <span class="string">&quot;09:15&quot;</span>, (<span class="string">&quot;07:40&quot;</span>, <span class="string">&quot;08:20&quot;</span>)</span><br><span class="line">)</span><br><span class="line"><span class="keyword">assert</span> summarize(photos + [(<span class="string">&quot;09:30&quot;</span>, <span class="string">&quot;合拢&quot;</span>)]) == (</span><br><span class="line">    <span class="string">&quot;07:10&quot;</span>, <span class="string">&quot;09:30&quot;</span>, (<span class="string">&quot;09:00&quot;</span>, <span class="string">&quot;09:30&quot;</span>)</span><br><span class="line">)</span><br></pre></td></tr></table></figure><p>第一组只有一张照片，无法判断花有没有变化。第二组多了一张看不清的照片，最近检查时间往后走，原来的变化区间保留。第三组最有意思，花又合上了。如果只比较第一张和最后一张，这个上午看起来什么都没发生。</p><p>回到日常用的小工具，我会把「最近检查」和「最近发现变化」分开显示。如果历史只留下当前这一条，就把变化时间标成「还没有可比较的记录」。这样即使程序每隔几分钟检查一次，也不会让一条没动过的内容看起来像刚刚更新。</p>]]></content>
+
+
+      <categories>
+
+          <category> 开发笔记 </category>
+
+      </categories>
+
+
+        <tags>
+
+            <tag> 数据同步 </tag>
+
+            <tag> Python </tag>
+
+        </tags>
+
+    </entry>
+
+
+
+    <entry>
       <title>定时任务报过错，怎么查还有哪天没补上？</title>
       <link href="/posts/ca121802.html"/>
       <url>/posts/ca121802.html</url>
@@ -136,11 +163,11 @@
 
         <tags>
 
-            <tag> Hexo </tag>
-
             <tag> Git </tag>
 
             <tag> GitHub </tag>
+
+            <tag> Hexo </tag>
 
         </tags>
 
@@ -571,9 +598,9 @@
 
         <tags>
 
-            <tag> 独立项目 </tag>
-
             <tag> 领星 ERP 与紫鸟 </tag>
+
+            <tag> 独立项目 </tag>
 
         </tags>
 
@@ -803,9 +830,9 @@
 
         <tags>
 
-            <tag> 独立项目 </tag>
-
             <tag> 领星 ERP 与紫鸟 </tag>
+
+            <tag> 独立项目 </tag>
 
         </tags>
 
@@ -890,9 +917,9 @@
 
         <tags>
 
-            <tag> 独立项目 </tag>
-
             <tag> 领星 ERP 与紫鸟 </tag>
+
+            <tag> 独立项目 </tag>
 
         </tags>
 
@@ -948,9 +975,9 @@
 
         <tags>
 
-            <tag> 独立项目 </tag>
-
             <tag> 领星 ERP 与紫鸟 </tag>
+
+            <tag> 独立项目 </tag>
 
         </tags>
 
@@ -1151,9 +1178,9 @@
 
         <tags>
 
-            <tag> 独立项目 </tag>
-
             <tag> 领星 ERP 与紫鸟 </tag>
+
+            <tag> 独立项目 </tag>
 
         </tags>
 
@@ -1325,9 +1352,9 @@
 
         <tags>
 
-            <tag> 独立项目 </tag>
-
             <tag> 领星 ERP 与紫鸟 </tag>
+
+            <tag> 独立项目 </tag>
 
         </tags>
 
@@ -1354,9 +1381,9 @@
 
         <tags>
 
-            <tag> 独立项目 </tag>
-
             <tag> 领星 ERP 与紫鸟 </tag>
+
+            <tag> 独立项目 </tag>
 
         </tags>
 
@@ -1441,9 +1468,9 @@
 
         <tags>
 
-            <tag> 独立项目 </tag>
-
             <tag> 领星 ERP 与紫鸟 </tag>
+
+            <tag> 独立项目 </tag>
 
         </tags>
 
@@ -1470,9 +1497,9 @@
 
         <tags>
 
-            <tag> 独立项目 </tag>
-
             <tag> 领星 ERP 与紫鸟 </tag>
+
+            <tag> 独立项目 </tag>
 
         </tags>
 
@@ -1499,9 +1526,9 @@
 
         <tags>
 
-            <tag> 独立项目 </tag>
-
             <tag> 领星 ERP 与紫鸟 </tag>
+
+            <tag> 独立项目 </tag>
 
         </tags>
 
@@ -1528,9 +1555,9 @@
 
         <tags>
 
-            <tag> 独立项目 </tag>
-
             <tag> 领星 ERP 与紫鸟 </tag>
+
+            <tag> 独立项目 </tag>
 
         </tags>
 
@@ -1557,9 +1584,9 @@
 
         <tags>
 
-            <tag> 同类工具合集 </tag>
-
             <tag> 运维与工作区 </tag>
+
+            <tag> 同类工具合集 </tag>
 
         </tags>
 
@@ -1586,9 +1613,9 @@
 
         <tags>
 
-            <tag> 独立项目 </tag>
-
             <tag> 领星 ERP 与紫鸟 </tag>
+
+            <tag> 独立项目 </tag>
 
         </tags>
 
@@ -1644,9 +1671,9 @@
 
         <tags>
 
-            <tag> 独立项目 </tag>
-
             <tag> 领星 ERP 与紫鸟 </tag>
+
+            <tag> 独立项目 </tag>
 
         </tags>
 
@@ -1702,9 +1729,9 @@
 
         <tags>
 
-            <tag> 独立项目 </tag>
-
             <tag> 领星 ERP 与紫鸟 </tag>
+
+            <tag> 独立项目 </tag>
 
         </tags>
 
@@ -1731,9 +1758,9 @@
 
         <tags>
 
-            <tag> 独立项目 </tag>
-
             <tag> 领星 ERP 与紫鸟 </tag>
+
+            <tag> 独立项目 </tag>
 
         </tags>
 
@@ -1847,9 +1874,9 @@
 
         <tags>
 
-            <tag> 文档与表格工具 </tag>
-
             <tag> 同类工具合集 </tag>
+
+            <tag> 文档与表格工具 </tag>
 
         </tags>
 
@@ -2253,9 +2280,9 @@
 
         <tags>
 
-            <tag> 文档与表格工具 </tag>
-
             <tag> 同类工具合集 </tag>
+
+            <tag> 文档与表格工具 </tag>
 
         </tags>
 
@@ -2311,9 +2338,9 @@
 
         <tags>
 
-            <tag> 文档与表格工具 </tag>
-
             <tag> 同类工具合集 </tag>
+
+            <tag> 文档与表格工具 </tag>
 
         </tags>
 
@@ -2485,9 +2512,9 @@
 
         <tags>
 
-            <tag> 同类工具合集 </tag>
-
             <tag> 运维与工作区 </tag>
+
+            <tag> 同类工具合集 </tag>
 
         </tags>
 
@@ -2601,9 +2628,9 @@
 
         <tags>
 
-            <tag> 文档与表格工具 </tag>
-
             <tag> 同类工具合集 </tag>
+
+            <tag> 文档与表格工具 </tag>
 
         </tags>
 
