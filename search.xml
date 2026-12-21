@@ -4,6 +4,60 @@
 
 
     <entry>
+      <title>两幅画都叫《晚风》，下次打开还能选对吗？</title>
+      <link href="/posts/ca122103.html"/>
+      <url>/posts/ca122103.html</url>
+
+        <content type="html"><![CDATA[<p>我给一个选择框做测试时，特意放进了两个同名选项。点第二个，保存，再打开。框里显示的文字完全正确。可只凭这几个字，我怎么知道它记住的是第二个？</p><span id="more"></span><h2 id="把两幅画换个位置">把两幅画换个位置</h2><p>我虚构了一场小画展。入口放着一幅水彩《晚风》，走到里面还能看到一幅同名的木刻。观众想把木刻加到收藏夹。</p><table><thead><tr><th>作品编号</th><th>画名</th><th>展厅</th><th>材料</th></tr></thead><tbody><tr><td>W7</td><td>晚风</td><td>南厅</td><td>水彩</td></tr><tr><td>M4</td><td>晚风</td><td>北厅</td><td>木刻</td></tr><tr><td>P2</td><td>潮声</td><td>北厅</td><td>铅笔</td></tr></tbody></table><p>如果收藏夹里只存了「晚风」，重新打开时按画名找第一条，结果就取决于展览目录的排列顺序。下面这段 Python 可以直接跑。</p><figure class="highlight python"><table><tr><td class="gutter"><pre><span class="line">1</span><br><span class="line">2</span><br><span class="line">3</span><br><span class="line">4</span><br><span class="line">5</span><br><span class="line">6</span><br><span class="line">7</span><br><span class="line">8</span><br><span class="line">9</span><br><span class="line">10</span><br><span class="line">11</span><br><span class="line">12</span><br><span class="line">13</span><br></pre></td><td class="code"><pre><span class="line">works = [</span><br><span class="line">    (<span class="string">&quot;W7&quot;</span>, <span class="string">&quot;晚风&quot;</span>, <span class="string">&quot;南厅&quot;</span>, <span class="string">&quot;水彩&quot;</span>),</span><br><span class="line">    (<span class="string">&quot;M4&quot;</span>, <span class="string">&quot;晚风&quot;</span>, <span class="string">&quot;北厅&quot;</span>, <span class="string">&quot;木刻&quot;</span>),</span><br><span class="line">    (<span class="string">&quot;P2&quot;</span>, <span class="string">&quot;潮声&quot;</span>, <span class="string">&quot;北厅&quot;</span>, <span class="string">&quot;铅笔&quot;</span>),</span><br><span class="line">]</span><br><span class="line"></span><br><span class="line"></span><br><span class="line"><span class="keyword">def</span> <span class="title function_">first_match</span>(<span class="params">rows, name</span>):</span><br><span class="line">    <span class="keyword">return</span> <span class="built_in">next</span>(row[<span class="number">0</span>] <span class="keyword">for</span> row <span class="keyword">in</span> rows <span class="keyword">if</span> row[<span class="number">1</span>] == name)</span><br><span class="line"></span><br><span class="line"></span><br><span class="line"><span class="built_in">print</span>(first_match(works, <span class="string">&quot;晚风&quot;</span>))</span><br><span class="line"><span class="built_in">print</span>(first_match(works[::-<span class="number">1</span>], <span class="string">&quot;晚风&quot;</span>))</span><br></pre></td></tr></table></figure><p>第一次打印 <code>W7</code>，第二次打印 <code>M4</code>。这里的 <a href="https://docs.python.org/zh-cn/3/library/functions.html#next">next</a> 只取下一个满足条件的结果。要是恰好拿第二种顺序做测试，还会以为收藏功能一直都对。</p><h2 id="搜索用画名，收藏用编号">搜索用画名，收藏用编号</h2><p>我把这两步拆开。搜索「晚风」时，两幅作品都要出现。选项上写清楚展厅和材料，点选后只保存那幅画的稳定编号。这个例子假定每幅画都有唯一的编号，撤展后也不会把编号分给新作品。</p><p>接着上一段运行，试试把展览目录倒过来。</p><figure class="highlight python"><table><tr><td class="gutter"><pre><span class="line">1</span><br><span class="line">2</span><br><span class="line">3</span><br><span class="line">4</span><br><span class="line">5</span><br><span class="line">6</span><br><span class="line">7</span><br><span class="line">8</span><br><span class="line">9</span><br><span class="line">10</span><br><span class="line">11</span><br><span class="line">12</span><br><span class="line">13</span><br><span class="line">14</span><br><span class="line">15</span><br><span class="line">16</span><br><span class="line">17</span><br></pre></td><td class="code"><pre><span class="line"><span class="keyword">def</span> <span class="title function_">choices</span>(<span class="params">rows, name</span>):</span><br><span class="line">    <span class="keyword">return</span> [(code, <span class="string">f&quot;<span class="subst">&#123;title&#125;</span> · <span class="subst">&#123;room&#125;</span> · <span class="subst">&#123;kind&#125;</span>&quot;</span>)</span><br><span class="line">            <span class="keyword">for</span> code, title, room, kind <span class="keyword">in</span> rows <span class="keyword">if</span> title == name]</span><br><span class="line"></span><br><span class="line"></span><br><span class="line"><span class="keyword">def</span> <span class="title function_">reopen</span>(<span class="params">rows, saved</span>):</span><br><span class="line">    matches = [row <span class="keyword">for</span> row <span class="keyword">in</span> rows <span class="keyword">if</span> row[<span class="number">0</span>] == saved]</span><br><span class="line">    <span class="keyword">if</span> <span class="built_in">len</span>(matches) &gt; <span class="number">1</span>:</span><br><span class="line">        <span class="keyword">raise</span> ValueError(<span class="string">&quot;作品编号重复&quot;</span>)</span><br><span class="line">    <span class="keyword">return</span> matches[<span class="number">0</span>] <span class="keyword">if</span> matches <span class="keyword">else</span> <span class="literal">None</span></span><br><span class="line"></span><br><span class="line"></span><br><span class="line">options = choices(works, <span class="string">&quot;晚风&quot;</span>)</span><br><span class="line"><span class="built_in">print</span>(options)</span><br><span class="line">saved = options[<span class="number">1</span>][<span class="number">0</span>]  <span class="comment"># 模拟观众点选列表里的第二幅</span></span><br><span class="line"><span class="keyword">assert</span> saved == <span class="string">&quot;M4&quot;</span></span><br><span class="line"><span class="keyword">assert</span> reopen(works[::-<span class="number">1</span>], saved) == (<span class="string">&quot;M4&quot;</span>, <span class="string">&quot;晚风&quot;</span>, <span class="string">&quot;北厅&quot;</span>, <span class="string">&quot;木刻&quot;</span>)</span><br></pre></td></tr></table></figure><p>选项分别显示「晚风 · 南厅 · 水彩」和「晚风 · 北厅 · 木刻」。这里用下标模拟这一次点击。下次打开收藏夹，列表位置已经没有用了。</p><h2 id="最容易漏测的情况是只剩一幅">最容易漏测的情况是只剩一幅</h2><p>木刻撤展了，水彩还在。这时按画名恰好能找到唯一的结果，界面看起来甚至比之前更正常。</p><figure class="highlight python"><table><tr><td class="gutter"><pre><span class="line">1</span><br><span class="line">2</span><br><span class="line">3</span><br></pre></td><td class="code"><pre><span class="line">remaining = [row <span class="keyword">for</span> row <span class="keyword">in</span> works <span class="keyword">if</span> row[<span class="number">0</span>] != saved]</span><br><span class="line"><span class="keyword">assert</span> <span class="built_in">len</span>(choices(remaining, <span class="string">&quot;晚风&quot;</span>)) == <span class="number">1</span></span><br><span class="line"><span class="keyword">assert</span> reopen(remaining, saved) <span class="keyword">is</span> <span class="literal">None</span></span><br></pre></td></tr></table></figure><p>收藏夹现在应该提示「原作品已撤展或暂时找不到」。还可以把同名水彩列在下面，让观众自己决定要不要另存。要是直接把它换进去，观众再也看不出曾经收藏过木刻。</p><p>至于以前只记了画名的收藏，即使今天只搜到一个候选，也无法据此还原当初的选择。我会保留旧画名，标上「待确认」，等观众选定后再补上编号。</p>]]></content>
+
+
+      <categories>
+
+          <category> 开发笔记 </category>
+
+      </categories>
+
+
+        <tags>
+
+            <tag> 测试 </tag>
+
+            <tag> Python </tag>
+
+        </tags>
+
+    </entry>
+
+
+
+    <entry>
+      <title>新文件都搬过来了，目标目录里的旧文件还好吗？</title>
+      <link href="/posts/ca122102.html"/>
+      <url>/posts/ca122102.html</url>
+
+        <content type="html"><![CDATA[<p>这次做文件迁移，我拿到了两份校验结果。一份说迁入的文件全部通过，另一份说目标目录里原有的文件也都通过了。我试着把第二份检查拿掉，做出了一个很容易漏看的错误。新文件一份没少，文件总数也对，一张旧纸样却没了。</p><span id="more"></span><h2 id="两个文件夹里都有一张帽檐">两个文件夹里都有一张帽檐</h2><p>下面是我虚构的手工纸样库。桌上的纸样要收进柜子，柜子里原来的纸样都要留着。表里的数字代表裁剪尺寸，单位是厘米。</p><table><thead><tr><th>相对路径</th><th>桌上准备收进来的</th><th>柜子里原来就有的</th></tr></thead><tbody><tr><td>夏帽/帽檐.txt</td><td>12</td><td>—</td></tr><tr><td>冬帽/帽檐.txt</td><td>—</td><td>16</td></tr><tr><td>围巾.txt</td><td>—</td><td>80</td></tr><tr><td>方巾.txt</td><td>35</td><td>35</td></tr></tbody></table><p>两张帽檐放在不同的子目录里，只看文件名就会把它们混在一起。方巾则连路径和内容都一样，这次只要保留一份。合并后应该有四个路径。</p><p>现在把冬帽的帽檐漏掉，多放一张草稿，再把围巾的尺寸从 80 改成 60。总数还是四个，桌上的两份也都找得到。只查这两项，错误就过去了。</p><h2 id="把柜子合并前的样子也记下来">把柜子合并前的样子也记下来</h2><p>我用三个字典模拟三次读取的结果，键是相对路径，值是文件内容。例子直接比较很短的字节串，整段可以在内存里运行。</p><figure class="highlight python"><table><tr><td class="gutter"><pre><span class="line">1</span><br><span class="line">2</span><br><span class="line">3</span><br><span class="line">4</span><br><span class="line">5</span><br><span class="line">6</span><br><span class="line">7</span><br><span class="line">8</span><br><span class="line">9</span><br><span class="line">10</span><br><span class="line">11</span><br><span class="line">12</span><br><span class="line">13</span><br><span class="line">14</span><br><span class="line">15</span><br><span class="line">16</span><br><span class="line">17</span><br><span class="line">18</span><br><span class="line">19</span><br><span class="line">20</span><br><span class="line">21</span><br><span class="line">22</span><br><span class="line">23</span><br><span class="line">24</span><br><span class="line">25</span><br><span class="line">26</span><br><span class="line">27</span><br><span class="line">28</span><br></pre></td><td class="code"><pre><span class="line">incoming = &#123;<span class="string">&quot;夏帽/帽檐.txt&quot;</span>: <span class="string">b&quot;12&quot;</span>, <span class="string">&quot;方巾.txt&quot;</span>: <span class="string">b&quot;35&quot;</span>&#125;</span><br><span class="line">before = &#123;<span class="string">&quot;冬帽/帽檐.txt&quot;</span>: <span class="string">b&quot;16&quot;</span>, <span class="string">&quot;围巾.txt&quot;</span>: <span class="string">b&quot;80&quot;</span>, <span class="string">&quot;方巾.txt&quot;</span>: <span class="string">b&quot;35&quot;</span>&#125;</span><br><span class="line">after = &#123;<span class="string">&quot;夏帽/帽檐.txt&quot;</span>: <span class="string">b&quot;12&quot;</span>, <span class="string">&quot;方巾.txt&quot;</span>: <span class="string">b&quot;35&quot;</span>,</span><br><span class="line">         <span class="string">&quot;围巾.txt&quot;</span>: <span class="string">b&quot;60&quot;</span>, <span class="string">&quot;草稿.txt&quot;</span>: <span class="string">b&quot;10&quot;</span>&#125;</span><br><span class="line"></span><br><span class="line"></span><br><span class="line"><span class="keyword">def</span> <span class="title function_">plan</span>(<span class="params">old, new</span>):</span><br><span class="line">    shared = <span class="built_in">set</span>(old) &amp; <span class="built_in">set</span>(new)</span><br><span class="line">    conflicts = <span class="built_in">sorted</span>(p <span class="keyword">for</span> p <span class="keyword">in</span> shared <span class="keyword">if</span> old[p] != new[p])</span><br><span class="line">    <span class="keyword">if</span> conflicts:</span><br><span class="line">        <span class="keyword">raise</span> ValueError(conflicts)</span><br><span class="line">    <span class="keyword">return</span> &#123;**old, **new&#125;</span><br><span class="line"></span><br><span class="line"></span><br><span class="line"><span class="keyword">def</span> <span class="title function_">audit</span>(<span class="params">expected, actual</span>):</span><br><span class="line">    want, have = <span class="built_in">set</span>(expected), <span class="built_in">set</span>(actual)</span><br><span class="line">    <span class="keyword">return</span> &#123;</span><br><span class="line">        <span class="string">&quot;缺少&quot;</span>: <span class="built_in">sorted</span>(want - have),</span><br><span class="line">        <span class="string">&quot;内容变化&quot;</span>: <span class="built_in">sorted</span>(p <span class="keyword">for</span> p <span class="keyword">in</span> want &amp; have</span><br><span class="line">                           <span class="keyword">if</span> expected[p] != actual[p]),</span><br><span class="line">        <span class="string">&quot;多出&quot;</span>: <span class="built_in">sorted</span>(have - want),</span><br><span class="line">    &#125;</span><br><span class="line"></span><br><span class="line"></span><br><span class="line">expected = plan(before, incoming)</span><br><span class="line"><span class="keyword">assert</span> <span class="built_in">len</span>(expected) == <span class="built_in">len</span>(after) == <span class="number">4</span></span><br><span class="line"><span class="keyword">assert</span> <span class="built_in">all</span>(after[p] == v <span class="keyword">for</span> p, v <span class="keyword">in</span> incoming.items())</span><br><span class="line"><span class="built_in">print</span>(audit(expected, after))</span><br></pre></td></tr></table></figure><p>两条断言都通过了。再看最后一行打印的结果。</p><figure class="highlight text"><table><tr><td class="gutter"><pre><span class="line">1</span><br></pre></td><td class="code"><pre><span class="line">&#123;&#x27;缺少&#x27;: [&#x27;冬帽/帽檐.txt&#x27;], &#x27;内容变化&#x27;: [&#x27;围巾.txt&#x27;], &#x27;多出&#x27;: [&#x27;草稿.txt&#x27;]&#125;</span><br></pre></td></tr></table></figure><p>我把缺少和多出分开列，排查起来方便得多。可以先看那张草稿是不是放错地方的帽檐。即使最后发现是改了名字，也先保留两条线索。围巾占的字节数没变，只比较文件大小还会漏掉这一处。</p><h2 id="如果两张方巾的尺寸不同呢？">如果两张方巾的尺寸不同呢？</h2><p>在上面的代码后面加一行，再运行一次。</p><figure class="highlight python"><table><tr><td class="gutter"><pre><span class="line">1</span><br></pre></td><td class="code"><pre><span class="line">plan(before, &#123;**incoming, <span class="string">&quot;方巾.txt&quot;</span>: <span class="string">b&quot;38&quot;</span>&#125;)</span><br></pre></td></tr></table></figure><p>这次会得到 <code>ValueError: ['方巾.txt']</code>。我把检查放在生成预期清单之前。如果先用新字典覆盖旧字典，再用合并结果去验收，丢掉旧尺寸这件事就已经被当成了正确答案。要保留两个版本，可以先给新纸样另取一个名字，再生成清单。</p><p>这里用到的交集和差集可以在 <a href="https://docs.python.org/zh-cn/3/tutorial/datastructures.html#sets">Python 的集合教程</a> 里对照。要用到真实目录，我会先固定两边的内容，把清单另存到合并范围以外，完成后重新读取目标目录。这个小例子只核对普通文件的相对路径和内容，假设路径已经按目标文件系统的规则整理好。空目录、链接和权限还得另外检查。</p>]]></content>
+
+
+      <categories>
+
+          <category> 开发笔记 </category>
+
+      </categories>
+
+
+        <tags>
+
+            <tag> Python </tag>
+
+            <tag> 文件校验 </tag>
+
+        </tags>
+
+    </entry>
+
+
+
+    <entry>
       <title>最后一次检查是九点，花也是九点开的吗？</title>
       <link href="/posts/ca122101.html"/>
       <url>/posts/ca122101.html</url>
@@ -49,9 +103,9 @@
 
             <tag> 自动化 </tag>
 
-            <tag> Python </tag>
-
             <tag> 故障排查 </tag>
+
+            <tag> Python </tag>
 
         </tags>
 
@@ -105,11 +159,11 @@
 
         <tags>
 
+            <tag> 故障排查 </tag>
+
             <tag> Python </tag>
 
             <tag> JSON </tag>
-
-            <tag> 故障排查 </tag>
 
         </tags>
 
@@ -250,11 +304,11 @@
 
         <tags>
 
-            <tag> 故障排查 </tag>
-
             <tag> HTTPS </tag>
 
             <tag> curl </tag>
+
+            <tag> 故障排查 </tag>
 
         </tags>
 
@@ -598,9 +652,9 @@
 
         <tags>
 
-            <tag> 领星 ERP 与紫鸟 </tag>
-
             <tag> 独立项目 </tag>
+
+            <tag> 领星 ERP 与紫鸟 </tag>
 
         </tags>
 
@@ -685,9 +739,9 @@
 
         <tags>
 
-            <tag> 独立项目 </tag>
-
             <tag> 钉钉、考勤与门禁 </tag>
+
+            <tag> 独立项目 </tag>
 
         </tags>
 
@@ -743,9 +797,9 @@
 
         <tags>
 
-            <tag> 独立项目 </tag>
-
             <tag> 钉钉、考勤与门禁 </tag>
+
+            <tag> 独立项目 </tag>
 
         </tags>
 
@@ -830,9 +884,9 @@
 
         <tags>
 
-            <tag> 领星 ERP 与紫鸟 </tag>
-
             <tag> 独立项目 </tag>
+
+            <tag> 领星 ERP 与紫鸟 </tag>
 
         </tags>
 
@@ -888,9 +942,9 @@
 
         <tags>
 
-            <tag> 独立项目 </tag>
-
             <tag> 钉钉、考勤与门禁 </tag>
+
+            <tag> 独立项目 </tag>
 
         </tags>
 
@@ -917,9 +971,9 @@
 
         <tags>
 
-            <tag> 领星 ERP 与紫鸟 </tag>
-
             <tag> 独立项目 </tag>
+
+            <tag> 领星 ERP 与紫鸟 </tag>
 
         </tags>
 
@@ -975,9 +1029,9 @@
 
         <tags>
 
-            <tag> 领星 ERP 与紫鸟 </tag>
-
             <tag> 独立项目 </tag>
+
+            <tag> 领星 ERP 与紫鸟 </tag>
 
         </tags>
 
@@ -1004,9 +1058,9 @@
 
         <tags>
 
-            <tag> 独立项目 </tag>
-
             <tag> 钉钉、考勤与门禁 </tag>
+
+            <tag> 独立项目 </tag>
 
         </tags>
 
@@ -1033,9 +1087,9 @@
 
         <tags>
 
-            <tag> 独立项目 </tag>
-
             <tag> 钉钉、考勤与门禁 </tag>
+
+            <tag> 独立项目 </tag>
 
         </tags>
 
@@ -1178,9 +1232,9 @@
 
         <tags>
 
-            <tag> 领星 ERP 与紫鸟 </tag>
-
             <tag> 独立项目 </tag>
+
+            <tag> 领星 ERP 与紫鸟 </tag>
 
         </tags>
 
@@ -1265,9 +1319,9 @@
 
         <tags>
 
-            <tag> 独立项目 </tag>
-
             <tag> 钉钉、考勤与门禁 </tag>
+
+            <tag> 独立项目 </tag>
 
         </tags>
 
@@ -1352,9 +1406,9 @@
 
         <tags>
 
-            <tag> 领星 ERP 与紫鸟 </tag>
-
             <tag> 独立项目 </tag>
+
+            <tag> 领星 ERP 与紫鸟 </tag>
 
         </tags>
 
@@ -1381,9 +1435,9 @@
 
         <tags>
 
-            <tag> 领星 ERP 与紫鸟 </tag>
-
             <tag> 独立项目 </tag>
+
+            <tag> 领星 ERP 与紫鸟 </tag>
 
         </tags>
 
@@ -1468,9 +1522,9 @@
 
         <tags>
 
-            <tag> 领星 ERP 与紫鸟 </tag>
-
             <tag> 独立项目 </tag>
+
+            <tag> 领星 ERP 与紫鸟 </tag>
 
         </tags>
 
@@ -1497,9 +1551,9 @@
 
         <tags>
 
-            <tag> 领星 ERP 与紫鸟 </tag>
-
             <tag> 独立项目 </tag>
+
+            <tag> 领星 ERP 与紫鸟 </tag>
 
         </tags>
 
@@ -1526,9 +1580,9 @@
 
         <tags>
 
-            <tag> 领星 ERP 与紫鸟 </tag>
-
             <tag> 独立项目 </tag>
+
+            <tag> 领星 ERP 与紫鸟 </tag>
 
         </tags>
 
@@ -1555,9 +1609,9 @@
 
         <tags>
 
-            <tag> 领星 ERP 与紫鸟 </tag>
-
             <tag> 独立项目 </tag>
+
+            <tag> 领星 ERP 与紫鸟 </tag>
 
         </tags>
 
@@ -1584,9 +1638,9 @@
 
         <tags>
 
-            <tag> 运维与工作区 </tag>
-
             <tag> 同类工具合集 </tag>
+
+            <tag> 运维与工作区 </tag>
 
         </tags>
 
@@ -1613,9 +1667,9 @@
 
         <tags>
 
-            <tag> 领星 ERP 与紫鸟 </tag>
-
             <tag> 独立项目 </tag>
+
+            <tag> 领星 ERP 与紫鸟 </tag>
 
         </tags>
 
@@ -1642,9 +1696,9 @@
 
         <tags>
 
-            <tag> 独立项目 </tag>
-
             <tag> 钉钉、考勤与门禁 </tag>
+
+            <tag> 独立项目 </tag>
 
         </tags>
 
@@ -1671,9 +1725,9 @@
 
         <tags>
 
-            <tag> 领星 ERP 与紫鸟 </tag>
-
             <tag> 独立项目 </tag>
+
+            <tag> 领星 ERP 与紫鸟 </tag>
 
         </tags>
 
@@ -1729,9 +1783,9 @@
 
         <tags>
 
-            <tag> 领星 ERP 与紫鸟 </tag>
-
             <tag> 独立项目 </tag>
+
+            <tag> 领星 ERP 与紫鸟 </tag>
 
         </tags>
 
@@ -1758,9 +1812,9 @@
 
         <tags>
 
-            <tag> 领星 ERP 与紫鸟 </tag>
-
             <tag> 独立项目 </tag>
+
+            <tag> 领星 ERP 与紫鸟 </tag>
 
         </tags>
 
@@ -1932,9 +1986,9 @@
 
         <tags>
 
-            <tag> 独立项目 </tag>
-
             <tag> 钉钉、考勤与门禁 </tag>
+
+            <tag> 独立项目 </tag>
 
         </tags>
 
@@ -2512,9 +2566,9 @@
 
         <tags>
 
-            <tag> 运维与工作区 </tag>
-
             <tag> 同类工具合集 </tag>
+
+            <tag> 运维与工作区 </tag>
 
         </tags>
 
