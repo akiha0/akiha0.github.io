@@ -6,7 +6,7 @@
   <link href="https://www.akiha.vip/atom.xml" rel="self"/>
 
   <link href="https://www.akiha.vip/"/>
-  <updated>2026-12-21T12:33:51.000Z</updated>
+  <updated>2026-12-22T12:33:14.000Z</updated>
   <id>https://www.akiha.vip/</id>
 
   <author>
@@ -15,6 +15,31 @@
   </author>
 
   <generator uri="https://hexo.io/">Hexo</generator>
+
+  <entry>
+    <title>同一张底片扫了两次，怎样让它沿用原来的编号？</title>
+    <link href="https://www.akiha.vip/posts/ca122201.html"/>
+    <id>https://www.akiha.vip/posts/ca122201.html</id>
+    <published>2026-12-22T12:33:14.000Z</published>
+    <updated>2026-12-22T12:33:14.000Z</updated>
+
+    <content type="html"><![CDATA[<p>我在测试自动编号时，最想知道程序停在一半会怎样。假如第二个号码已经发出去了，文件还没来得及改名，重跑时能找回这个号码吗？我把这个问题搬进了一间虚构的暗房。</p><span id="more"></span><h2 id="先给两张底片贴标签">先给两张底片贴标签</h2><p>桌上有两卷胶片，各自贴着不会重复使用的卷标。我要把它们扫进同一个相册，相册里的照片从 1 开始编号。</p><table><thead><tr><th>底片</th><th>第一次扫描时分到的号码</th><th>中断时的进度</th></tr></thead><tbody><tr><td>松林卷，第 7 格</td><td>1</td><td>已写好文件名</td></tr><tr><td>松林卷，第 8 格</td><td>2</td><td>编号已保存，还没写文件名</td></tr><tr><td>海岸卷，第 7 格</td><td>待分配</td><td>还没扫到</td></tr></tbody></table><p>第二天我先扫了海岸卷，再回头补松林卷。如果按这次的扫描顺序从 1 开始，海岸卷就会拿走松林卷已经用过的号码。如果只看相册里的文件名，看到最大的号码是 1，接着发 2，也会把已经留给松林卷第 8 格的号码发出去。</p><p>我希望能双向查找。看到相册里的 2 号照片，我能找出原底片。反过来，手里拿着松林卷第 8 格，我也能查到它已经领过 2 号。</p><h2 id="让数据库记住卷标和格号">让数据库记住卷标和格号</h2><p>我用一张表保存这两个方向的对应关系。<code>number</code> 是相册编号，由 SQLite 的 <a href="https://www.sqlite.org/autoinc.html">INTEGER PRIMARY KEY</a> 自动分配。把卷标和格号一起设为唯一键，既允许两卷胶片都有第 7 格，又能阻止同一格多领一个号。</p><p>这段示例用到 SQLite 3.24.0 起支持的 <a href="https://www.sqlite.org/lang_upsert.html">UPSERT 语法</a>。把下面两段 Python 放进同一个文件，按顺序运行。</p><figure class="highlight python"><table><tr><td class="gutter"><pre><span class="line">1</span><br><span class="line">2</span><br><span class="line">3</span><br><span class="line">4</span><br><span class="line">5</span><br><span class="line">6</span><br><span class="line">7</span><br><span class="line">8</span><br><span class="line">9</span><br><span class="line">10</span><br><span class="line">11</span><br><span class="line">12</span><br><span class="line">13</span><br><span class="line">14</span><br><span class="line">15</span><br><span class="line">16</span><br><span class="line">17</span><br><span class="line">18</span><br><span class="line">19</span><br><span class="line">20</span><br><span class="line">21</span><br><span class="line">22</span><br><span class="line">23</span><br><span class="line">24</span><br><span class="line">25</span><br></pre></td><td class="code"><pre><span class="line"><span class="keyword">import</span> sqlite3</span><br><span class="line"><span class="keyword">from</span> contextlib <span class="keyword">import</span> closing</span><br><span class="line"><span class="keyword">from</span> pathlib <span class="keyword">import</span> Path</span><br><span class="line"><span class="keyword">from</span> tempfile <span class="keyword">import</span> TemporaryDirectory</span><br><span class="line"></span><br><span class="line"></span><br><span class="line"><span class="keyword">def</span> <span class="title function_">album_number</span>(<span class="params">path, roll, frame</span>):</span><br><span class="line">    <span class="keyword">with</span> closing(sqlite3.connect(path)) <span class="keyword">as</span> db:</span><br><span class="line">        <span class="keyword">with</span> db:</span><br><span class="line">            db.execute(<span class="string">&quot;&quot;&quot;</span></span><br><span class="line"><span class="string">                CREATE TABLE IF NOT EXISTS album (</span></span><br><span class="line"><span class="string">                    number INTEGER PRIMARY KEY,</span></span><br><span class="line"><span class="string">                    roll TEXT NOT NULL,</span></span><br><span class="line"><span class="string">                    frame INTEGER NOT NULL,</span></span><br><span class="line"><span class="string">                    UNIQUE (roll, frame)</span></span><br><span class="line"><span class="string">                )</span></span><br><span class="line"><span class="string">            &quot;&quot;&quot;</span>)</span><br><span class="line">            db.execute(<span class="string">&quot;&quot;&quot;</span></span><br><span class="line"><span class="string">                INSERT INTO album (roll, frame) VALUES (?, ?)</span></span><br><span class="line"><span class="string">                ON CONFLICT (roll, frame) DO NOTHING</span></span><br><span class="line"><span class="string">            &quot;&quot;&quot;</span>, (roll, frame))</span><br><span class="line">            row = db.execute(<span class="string">&quot;&quot;&quot;</span></span><br><span class="line"><span class="string">                SELECT number FROM album WHERE roll = ? AND frame = ?</span></span><br><span class="line"><span class="string">            &quot;&quot;&quot;</span>, (roll, frame)).fetchone()</span><br><span class="line">    <span class="keyword">return</span> row[<span class="number">0</span>]</span><br></pre></td></tr></table></figure><p>这里有个细节。碰到已登记的底片时，<code>DO NOTHING</code> 会跳过这次插入，可调用方还在等一个号码。所以无论有没有插入新行，我都会按卷标和格号查一次。函数返回时，这次写入已经提交，连接也关掉了。</p><h2 id="故意丢掉第二次的返回值">故意丢掉第二次的返回值</h2><p>这次我只模拟分配编号，省掉了扫描和改名。第二次调用没有接住返回值，模拟写库成功后程序中断。接下来重新打开数据库，先看看中断时留下了什么。</p><figure class="highlight python"><table><tr><td class="gutter"><pre><span class="line">1</span><br><span class="line">2</span><br><span class="line">3</span><br><span class="line">4</span><br><span class="line">5</span><br><span class="line">6</span><br><span class="line">7</span><br><span class="line">8</span><br><span class="line">9</span><br><span class="line">10</span><br><span class="line">11</span><br><span class="line">12</span><br><span class="line">13</span><br><span class="line">14</span><br><span class="line">15</span><br><span class="line">16</span><br><span class="line">17</span><br><span class="line">18</span><br><span class="line">19</span><br></pre></td><td class="code"><pre><span class="line"><span class="keyword">with</span> TemporaryDirectory() <span class="keyword">as</span> folder:</span><br><span class="line">    path = Path(folder) / <span class="string">&quot;album.db&quot;</span></span><br><span class="line">    first = album_number(path, <span class="string">&quot;松林&quot;</span>, <span class="number">7</span>)</span><br><span class="line">    album_number(path, <span class="string">&quot;松林&quot;</span>, <span class="number">8</span>)</span><br><span class="line"></span><br><span class="line">    <span class="keyword">with</span> closing(sqlite3.connect(path)) <span class="keyword">as</span> db:</span><br><span class="line">        before = db.execute(</span><br><span class="line">            <span class="string">&quot;SELECT roll, frame, number FROM album ORDER BY number&quot;</span></span><br><span class="line">        ).fetchall()</span><br><span class="line">    <span class="built_in">print</span>(before)</span><br><span class="line"></span><br><span class="line">    queue = [(<span class="string">&quot;海岸&quot;</span>, <span class="number">7</span>), (<span class="string">&quot;松林&quot;</span>, <span class="number">8</span>), (<span class="string">&quot;松林&quot;</span>, <span class="number">7</span>), (<span class="string">&quot;松林&quot;</span>, <span class="number">8</span>)]</span><br><span class="line">    result = [album_number(path, *key) <span class="keyword">for</span> key <span class="keyword">in</span> queue]</span><br><span class="line">    <span class="built_in">print</span>(result)</span><br><span class="line"></span><br><span class="line">    <span class="keyword">assert</span> before == [(<span class="string">&quot;松林&quot;</span>, <span class="number">7</span>, <span class="number">1</span>), (<span class="string">&quot;松林&quot;</span>, <span class="number">8</span>, <span class="number">2</span>)]</span><br><span class="line">    <span class="keyword">assert</span> result == [<span class="number">3</span>, <span class="number">2</span>, first, <span class="number">2</span>]</span><br><span class="line">    <span class="keyword">with</span> closing(sqlite3.connect(path)) <span class="keyword">as</span> db:</span><br><span class="line">        <span class="keyword">assert</span> db.execute(<span class="string">&quot;SELECT COUNT(*) FROM album&quot;</span>).fetchone()[<span class="number">0</span>] == <span class="number">3</span></span><br></pre></td></tr></table></figure><p>我在本机跑出的两行结果如下。</p><figure class="highlight text"><table><tr><td class="gutter"><pre><span class="line">1</span><br><span class="line">2</span><br></pre></td><td class="code"><pre><span class="line">[(&#x27;松林&#x27;, 7, 1), (&#x27;松林&#x27;, 8, 2)]</span><br><span class="line">[3, 2, 1, 2]</span><br></pre></td></tr></table></figure><p>我最关心第二行里的两个 2。第一个说明跨过一次中断，原来分出去的号码还能找回来。第二个说明补扫队列里即使又混进同一张底片，它领到的号码仍然没变。两卷胶片的第 7 格也各有各的编号。</p><p>实验里的临时目录会在代码块结束时清掉。实际用时要把数据库保存在相册的固定位置，和照片一起备份，保留已经分配的记录。这里还假定一格底片只对应一个相册编号。如果同一格的黑白版和彩色版要分别编号，就得把版本也放进唯一键和查询条件。</p><p>最后还差一道检查。数据库里有 2 号，只能说明这个号码已经分配出去了。下次打开相册，仍要单独检查 2 号照片有没有写完。这样就可以拿着原来的号码补扫，省得又贴一张标签。</p>]]></content>
+
+
+    <summary type="html">用两卷虚构的胶片做一次 Python 小实验。模拟 SQLite 已经记下编号，脚本却没来得及用它的情况，再打乱顺序重跑。</summary>
+
+
+
+    <category term="开发笔记" scheme="https://www.akiha.vip/categories/%E5%BC%80%E5%8F%91%E7%AC%94%E8%AE%B0/"/>
+
+
+    <category term="测试" scheme="https://www.akiha.vip/tags/%E6%B5%8B%E8%AF%95/"/>
+
+    <category term="Python" scheme="https://www.akiha.vip/tags/Python/"/>
+
+    <category term="SQLite" scheme="https://www.akiha.vip/tags/SQLite/"/>
+
+  </entry>
 
   <entry>
     <title>两幅画都叫《晚风》，下次打开还能选对吗？</title>
@@ -104,9 +129,9 @@
 
     <category term="自动化" scheme="https://www.akiha.vip/tags/%E8%87%AA%E5%8A%A8%E5%8C%96/"/>
 
-    <category term="故障排查" scheme="https://www.akiha.vip/tags/%E6%95%85%E9%9A%9C%E6%8E%92%E6%9F%A5/"/>
-
     <category term="Python" scheme="https://www.akiha.vip/tags/Python/"/>
+
+    <category term="故障排查" scheme="https://www.akiha.vip/tags/%E6%95%85%E9%9A%9C%E6%8E%92%E6%9F%A5/"/>
 
   </entry>
 
@@ -152,11 +177,11 @@
     <category term="开发笔记" scheme="https://www.akiha.vip/categories/%E5%BC%80%E5%8F%91%E7%AC%94%E8%AE%B0/"/>
 
 
-    <category term="故障排查" scheme="https://www.akiha.vip/tags/%E6%95%85%E9%9A%9C%E6%8E%92%E6%9F%A5/"/>
-
     <category term="Python" scheme="https://www.akiha.vip/tags/Python/"/>
 
     <category term="JSON" scheme="https://www.akiha.vip/tags/JSON/"/>
+
+    <category term="故障排查" scheme="https://www.akiha.vip/tags/%E6%95%85%E9%9A%9C%E6%8E%92%E6%9F%A5/"/>
 
   </entry>
 
@@ -202,11 +227,11 @@
     <category term="建站记录" scheme="https://www.akiha.vip/categories/%E5%BB%BA%E7%AB%99%E8%AE%B0%E5%BD%95/"/>
 
 
+    <category term="Hexo" scheme="https://www.akiha.vip/tags/Hexo/"/>
+
     <category term="Git" scheme="https://www.akiha.vip/tags/Git/"/>
 
     <category term="GitHub" scheme="https://www.akiha.vip/tags/GitHub/"/>
-
-    <category term="Hexo" scheme="https://www.akiha.vip/tags/Hexo/"/>
 
   </entry>
 
@@ -277,11 +302,11 @@
     <category term="开发笔记" scheme="https://www.akiha.vip/categories/%E5%BC%80%E5%8F%91%E7%AC%94%E8%AE%B0/"/>
 
 
+    <category term="故障排查" scheme="https://www.akiha.vip/tags/%E6%95%85%E9%9A%9C%E6%8E%92%E6%9F%A5/"/>
+
     <category term="HTTPS" scheme="https://www.akiha.vip/tags/HTTPS/"/>
 
     <category term="curl" scheme="https://www.akiha.vip/tags/curl/"/>
-
-    <category term="故障排查" scheme="https://www.akiha.vip/tags/%E6%95%85%E9%9A%9C%E6%8E%92%E6%9F%A5/"/>
 
   </entry>
 
@@ -480,31 +505,6 @@
     <category term="独立项目" scheme="https://www.akiha.vip/tags/%E7%8B%AC%E7%AB%8B%E9%A1%B9%E7%9B%AE/"/>
 
     <category term="运维与工作区" scheme="https://www.akiha.vip/tags/%E8%BF%90%E7%BB%B4%E4%B8%8E%E5%B7%A5%E4%BD%9C%E5%8C%BA/"/>
-
-  </entry>
-
-  <entry>
-    <title>PDF 页面裁切器</title>
-    <link href="https://www.akiha.vip/posts/a9b180c98.html"/>
-    <id>https://www.akiha.vip/posts/a9b180c98.html</id>
-    <published>2026-11-17T07:34:28.000Z</published>
-    <updated>2026-11-17T07:40:58.000Z</updated>
-
-    <content type="html"><![CDATA[<p>在 Windows 界面中调整 PDF 页面留白，并逐页对照原稿和裁切预览。</p><span id="more"></span><h2 id="功能">功能</h2><ul><li>设置保留留白比例、额外边距、背景阈值和处理页码</li><li>预览原稿与裁切结果并翻页核对，支持统一裁剪边距与页面尺寸</li><li>在独立任务中处理 PDF，可取消预览并另存为新文件</li></ul><h2 id="实现">实现</h2><p>使用 Tkinter 搭建界面，通过 pdfCropMargins 和 PyMuPDF 计算、保存及渲染页面，独立进程执行裁切。</p><h2 id="项目状态">项目状态</h2><p>页面裁切只调整可见边界，不能作为敏感内容的安全删除方式。密码 PDF 的副本与签名处理有单独限制。</p><h2 id="界面">界面</h2><p><img src="/assets/project-portfolio/pdf-crop-gui/pdf-crop-preview.png" alt="真实 PDF 裁切界面，左侧为合成原稿，右侧为工具对同一份样例生成的裁切预览。"></p><p>真实 PDF 裁切界面，左侧为合成原稿，右侧为工具对同一份样例生成的裁切预览。</p>]]></content>
-
-
-    <summary type="html">在 Windows 界面中调整 PDF 页面留白，并逐页对照原稿和裁切预览。</summary>
-
-
-
-    <category term="项目作品集" scheme="https://www.akiha.vip/categories/%E9%A1%B9%E7%9B%AE%E4%BD%9C%E5%93%81%E9%9B%86/"/>
-
-    <category term="文档与表格工具" scheme="https://www.akiha.vip/categories/%E9%A1%B9%E7%9B%AE%E4%BD%9C%E5%93%81%E9%9B%86/%E6%96%87%E6%A1%A3%E4%B8%8E%E8%A1%A8%E6%A0%BC%E5%B7%A5%E5%85%B7/"/>
-
-
-    <category term="独立项目" scheme="https://www.akiha.vip/tags/%E7%8B%AC%E7%AB%8B%E9%A1%B9%E7%9B%AE/"/>
-
-    <category term="文档与表格工具" scheme="https://www.akiha.vip/tags/%E6%96%87%E6%A1%A3%E4%B8%8E%E8%A1%A8%E6%A0%BC%E5%B7%A5%E5%85%B7/"/>
 
   </entry>
 
