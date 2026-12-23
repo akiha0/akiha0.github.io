@@ -6,7 +6,7 @@
   <link href="https://www.akiha.vip/atom.xml" rel="self"/>
 
   <link href="https://www.akiha.vip/"/>
-  <updated>2026-12-22T12:33:14.000Z</updated>
+  <updated>2026-12-23T12:33:12.000Z</updated>
   <id>https://www.akiha.vip/</id>
 
   <author>
@@ -15,6 +15,31 @@
   </author>
 
   <generator uri="https://hexo.io/">Hexo</generator>
+
+  <entry>
+    <title>明明有这一列，为什么 Python 读 CSV 时找不到它？</title>
+    <link href="https://www.akiha.vip/posts/ca122301.html"/>
+    <id>https://www.akiha.vip/posts/ca122301.html</id>
+    <published>2026-12-23T12:33:12.000Z</published>
+    <updated>2026-12-23T12:33:12.000Z</updated>
+
+    <content type="html"><![CDATA[<p>换了一版表格，导入工具突然找不到原来能读到的那一列了。我查到的原因是表头里多了一个换行。麻烦在于，单元格太窄时，文字也会自动折到下一行。光看表格，怎么分得清换行有没有写进列名？</p><span id="more"></span><h2 id="先看看-Python-读到了几个字段">先看看 Python 读到了几个字段</h2><p>我用一份虚构的纸飞机试飞记录复现这个问题。表头里有一个换行，备注里也有一个。把下面几段 Python 放在一起，按顺序运行就行。</p><figure class="highlight python"><table><tr><td class="gutter"><pre><span class="line">1</span><br><span class="line">2</span><br><span class="line">3</span><br><span class="line">4</span><br><span class="line">5</span><br><span class="line">6</span><br><span class="line">7</span><br><span class="line">8</span><br><span class="line">9</span><br><span class="line">10</span><br><span class="line">11</span><br><span class="line">12</span><br><span class="line">13</span><br><span class="line">14</span><br><span class="line">15</span><br><span class="line">16</span><br><span class="line">17</span><br></pre></td><td class="code"><pre><span class="line"><span class="keyword">import</span> csv</span><br><span class="line"><span class="keyword">from</span> io <span class="keyword">import</span> StringIO</span><br><span class="line"></span><br><span class="line">raw = <span class="string">&#x27;&#x27;&#x27;机型,&quot;飞行距离</span></span><br><span class="line"><span class="string">（米）&quot;,备注</span></span><br><span class="line"><span class="string">燕子,6.4,&quot;第一次向左偏</span></span><br><span class="line"><span class="string">第二次把右翼折回一点&quot;</span></span><br><span class="line"><span class="string">&#x27;&#x27;&#x27;</span></span><br><span class="line"></span><br><span class="line">reader = csv.reader(StringIO(raw, newline=<span class="string">&quot;&quot;</span>), strict=<span class="literal">True</span>)</span><br><span class="line">header = <span class="built_in">next</span>(reader)</span><br><span class="line">row = <span class="built_in">next</span>(reader)</span><br><span class="line">wanted = <span class="string">&quot;飞行距离（米）&quot;</span></span><br><span class="line"></span><br><span class="line"><span class="built_in">print</span>(<span class="built_in">len</span>(header), <span class="built_in">len</span>(row))</span><br><span class="line"><span class="built_in">print</span>(<span class="built_in">repr</span>(header[<span class="number">1</span>]))</span><br><span class="line"><span class="built_in">print</span>(wanted <span class="keyword">in</span> header)</span><br></pre></td></tr></table></figure><p>我在本机跑出了这三行结果。</p><figure class="highlight text"><table><tr><td class="gutter"><pre><span class="line">1</span><br><span class="line">2</span><br><span class="line">3</span><br></pre></td><td class="code"><pre><span class="line">3 3</span><br><span class="line">&#x27;飞行距离\n（米）&#x27;</span><br><span class="line">False</span><br></pre></td></tr></table></figure><p>屏幕上写了四行，读出来刚好是两条记录，每条三个字段。第二行输出里的 <code>\n</code> 是关键。直接 <code>print(header[1])</code>，单位会换到下一行。用 <code>repr</code> 打印，换行的位置就一眼可见了。</p><p>例子里我把包含换行的字段放在双引号里，让 <a href="https://docs.python.org/zh-cn/3/library/csv.html#csv.reader">Python 的 csv.reader</a> 判断一条记录到哪里结束。读取实际的 UTF-8 文件时，可以用 <code>open(&quot;flight.csv&quot;, encoding=&quot;utf-8&quot;, newline=&quot;&quot;)</code> 打开，再把文件对象交给它。要是先把整份文本里的换行都删掉，表头和第一条数据就粘到一起了。</p><h2 id="只在找列的时候忽略换行">只在找列的时候忽略换行</h2><p>这张表有个约定，单位可以另起一行。我只在比较列名时去掉回车和换行，仍用原来的列位置取值。数字、单位、括号和普通空格都照原样比较。</p><figure class="highlight python"><table><tr><td class="gutter"><pre><span class="line">1</span><br><span class="line">2</span><br><span class="line">3</span><br><span class="line">4</span><br><span class="line">5</span><br><span class="line">6</span><br><span class="line">7</span><br><span class="line">8</span><br><span class="line">9</span><br><span class="line">10</span><br><span class="line">11</span><br><span class="line">12</span><br><span class="line">13</span><br><span class="line">14</span><br><span class="line">15</span><br><span class="line">16</span><br><span class="line">17</span><br><span class="line">18</span><br></pre></td><td class="code"><pre><span class="line"><span class="keyword">def</span> <span class="title function_">find_column</span>(<span class="params">names, target</span>):</span><br><span class="line">    hits = []</span><br><span class="line">    <span class="keyword">for</span> index, name <span class="keyword">in</span> <span class="built_in">enumerate</span>(names):</span><br><span class="line">        label = name.replace(<span class="string">&quot;\r&quot;</span>, <span class="string">&quot;&quot;</span>).replace(<span class="string">&quot;\n&quot;</span>, <span class="string">&quot;&quot;</span>)</span><br><span class="line">        <span class="keyword">if</span> label == target:</span><br><span class="line">            hits.append(index)</span><br><span class="line"></span><br><span class="line">    <span class="keyword">if</span> <span class="built_in">len</span>(hits) != <span class="number">1</span>:</span><br><span class="line">        columns = [i + <span class="number">1</span> <span class="keyword">for</span> i <span class="keyword">in</span> hits]</span><br><span class="line">        <span class="keyword">raise</span> ValueError(<span class="string">f&quot;<span class="subst">&#123;target&#125;</span> 应匹配一列，实际列号为 <span class="subst">&#123;columns&#125;</span>&quot;</span>)</span><br><span class="line">    <span class="keyword">return</span> hits[<span class="number">0</span>]</span><br><span class="line"></span><br><span class="line"></span><br><span class="line">distance = find_column(header, wanted)</span><br><span class="line">comments = find_column(header, <span class="string">&quot;备注&quot;</span>)</span><br><span class="line"><span class="keyword">assert</span> row[distance] == <span class="string">&quot;6.4&quot;</span></span><br><span class="line"><span class="keyword">assert</span> row[comments] == <span class="string">&quot;第一次向左偏\n第二次把右翼折回一点&quot;</span></span><br><span class="line"><span class="keyword">assert</span> header[distance] == <span class="string">&quot;飞行距离\n（米）&quot;</span></span><br></pre></td></tr></table></figure><p>最后一条断言专门检查原始表头。以后有人问是哪一列匹配上的，我还能把读到的原文打印出来。</p><h2 id="为什么找到第一列还要接着找？">为什么找到第一列还要接着找？</h2><p>假设试飞表又改了一次。旧列没删，旁边加了一列带换行的新标题。两列都能匹配，数值却可能不同。这时直接返回第一个结果，读到哪一列就取决于它们的排列顺序。</p><figure class="highlight python"><table><tr><td class="gutter"><pre><span class="line">1</span><br><span class="line">2</span><br><span class="line">3</span><br><span class="line">4</span><br><span class="line">5</span><br><span class="line">6</span><br><span class="line">7</span><br><span class="line">8</span><br><span class="line">9</span><br><span class="line">10</span><br><span class="line">11</span><br><span class="line">12</span><br><span class="line">13</span><br></pre></td><td class="code"><pre><span class="line"><span class="keyword">assert</span> find_column([<span class="string">&quot;机型&quot;</span>, wanted], wanted) == <span class="number">1</span></span><br><span class="line"><span class="keyword">assert</span> find_column([<span class="string">&quot;飞行距离\r\n（米）&quot;</span>, <span class="string">&quot;备注&quot;</span>], wanted) == <span class="number">0</span></span><br><span class="line"></span><br><span class="line"><span class="keyword">for</span> names <span class="keyword">in</span> [</span><br><span class="line">    [<span class="string">&quot;机型&quot;</span>, <span class="string">&quot;飞行距离（厘米）&quot;</span>],</span><br><span class="line">    [<span class="string">&quot;机型&quot;</span>, wanted, <span class="string">&quot;飞行距离\n（米）&quot;</span>],</span><br><span class="line">]:</span><br><span class="line">    <span class="keyword">try</span>:</span><br><span class="line">        find_column(names, wanted)</span><br><span class="line">    <span class="keyword">except</span> ValueError <span class="keyword">as</span> error:</span><br><span class="line">        <span class="built_in">print</span>(error)</span><br><span class="line">    <span class="keyword">else</span>:</span><br><span class="line">        <span class="keyword">raise</span> AssertionError(<span class="string">&quot;这张表需要先确认列名&quot;</span>)</span><br></pre></td></tr></table></figure><p>第一张表打印的列号是 <code>[]</code>。厘米和米差了一个「厘」字，直接拿来用，距离就会差一百倍。第二张表打印的是 <code>[2, 3]</code>，打开表格就能找到要核对的两列。报错用从 1 开始的列号，函数返回的下标则从 0 开始。</p><p>现在我会把这两种换行留在同一份测试数据里。只检查能不能读到 6.4，哪怕脚本顺手把备注压成一行，测试也能通过。再核对一遍备注，才知道这次改动有没有碰到别的内容。</p>]]></content>
+
+
+    <summary type="html">一张纸飞机试飞表，两个藏在引号里的换行。用 repr 找出列名的差异，再验证备注没有被改动，重名列也不会被误选。</summary>
+
+
+
+    <category term="开发笔记" scheme="https://www.akiha.vip/categories/%E5%BC%80%E5%8F%91%E7%AC%94%E8%AE%B0/"/>
+
+
+    <category term="Python" scheme="https://www.akiha.vip/tags/Python/"/>
+
+    <category term="故障排查" scheme="https://www.akiha.vip/tags/%E6%95%85%E9%9A%9C%E6%8E%92%E6%9F%A5/"/>
+
+    <category term="CSV" scheme="https://www.akiha.vip/tags/CSV/"/>
+
+  </entry>
 
   <entry>
     <title>同一张底片扫了两次，怎样让它沿用原来的编号？</title>
@@ -227,11 +252,11 @@
     <category term="建站记录" scheme="https://www.akiha.vip/categories/%E5%BB%BA%E7%AB%99%E8%AE%B0%E5%BD%95/"/>
 
 
-    <category term="Hexo" scheme="https://www.akiha.vip/tags/Hexo/"/>
-
     <category term="Git" scheme="https://www.akiha.vip/tags/Git/"/>
 
     <category term="GitHub" scheme="https://www.akiha.vip/tags/GitHub/"/>
+
+    <category term="Hexo" scheme="https://www.akiha.vip/tags/Hexo/"/>
 
   </entry>
 
@@ -480,31 +505,6 @@
     <category term="平台与 AI" scheme="https://www.akiha.vip/tags/%E5%B9%B3%E5%8F%B0%E4%B8%8E-AI/"/>
 
     <category term="独立项目" scheme="https://www.akiha.vip/tags/%E7%8B%AC%E7%AB%8B%E9%A1%B9%E7%9B%AE/"/>
-
-  </entry>
-
-  <entry>
-    <title>Codex 工作区迁移</title>
-    <link href="https://www.akiha.vip/posts/a55bdfd02.html"/>
-    <id>https://www.akiha.vip/posts/a55bdfd02.html</id>
-    <published>2026-11-19T02:09:59.000Z</published>
-    <updated>2026-11-19T02:13:35.000Z</updated>
-
-    <content type="html"><![CDATA[<p>将本机工作区指南、技能与规则整理成可核对的迁移包。</p><span id="more"></span><h2 id="功能">功能</h2><ul><li>扫描指定 Windows 用户目录并输出待迁移的工作区文件清单</li><li>打包工作区内容，按选项将聊天历史另存为参考包</li><li>在目标机预检文件及冲突，应用恢复时为冲突文件保留备份</li></ul><h2 id="实现">实现</h2><p>用 Python 生成分离的本地 ZIP 和清单，用 PowerShell 执行恢复预检和写入。</p><h2 id="项目状态">项目状态</h2><p>浏览器会话、认证状态和应用缓存没有包含在恢复范围。历史包不是恢复脚本的输入。</p>]]></content>
-
-
-    <summary type="html">将本机工作区指南、技能与规则整理成可核对的迁移包。</summary>
-
-
-
-    <category term="项目作品集" scheme="https://www.akiha.vip/categories/%E9%A1%B9%E7%9B%AE%E4%BD%9C%E5%93%81%E9%9B%86/"/>
-
-    <category term="运维与工作区" scheme="https://www.akiha.vip/categories/%E9%A1%B9%E7%9B%AE%E4%BD%9C%E5%93%81%E9%9B%86/%E8%BF%90%E7%BB%B4%E4%B8%8E%E5%B7%A5%E4%BD%9C%E5%8C%BA/"/>
-
-
-    <category term="独立项目" scheme="https://www.akiha.vip/tags/%E7%8B%AC%E7%AB%8B%E9%A1%B9%E7%9B%AE/"/>
-
-    <category term="运维与工作区" scheme="https://www.akiha.vip/tags/%E8%BF%90%E7%BB%B4%E4%B8%8E%E5%B7%A5%E4%BD%9C%E5%8C%BA/"/>
 
   </entry>
 
