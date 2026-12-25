@@ -4,6 +4,64 @@
 
 
     <entry>
+      <title>托盘只留两个位置，常用应用没打开时谁来补位？</title>
+      <link href="/posts/ca122502.html"/>
+      <url>/posts/ca122502.html</url>
+
+        <content type="html"><![CDATA[<p>我把桌面托盘改成默认只露出两个应用图标，其余的点箭头展开。塞进一大排模拟图标，能看出托盘有没有把任务栏挤满。可要看出哪两个图标应该留在外面，我发现用四个就够了。</p><span id="more"></span><h2 id="把常用应用放在队尾">把常用应用放在队尾</h2><p>我给这个小实验虚构了四个应用，按启动顺序排成「画板、节拍器、便签、计时器」。我最常用计时器，其次是便签。直接取列表开头两个，恰好把最想点的两个都藏起来了。</p><p>我先在纸上写下三种情况。这里约定两个位置都可以被其他应用借用，箭头另算。</p><table><thead><tr><th>正在运行的应用，按启动顺序排列</th><th>直接可见</th><th>点开箭头后可见</th></tr></thead><tbody><tr><td>画板、节拍器、便签、计时器</td><td>计时器、便签</td><td>画板、节拍器</td></tr><tr><td>画板、节拍器、便签</td><td>便签、画板</td><td>节拍器</td></tr><tr><td>画板、节拍器</td><td>画板、节拍器</td><td>无</td></tr></tbody></table><p>我最在意中间那一行。计时器退出后，便签要留下，还空出一个位置给画板。要是把两个位置分别固定给两个应用，这时就会出现一边空着、另一边还得点开箭头找画板的情况。</p><h2 id="每次都从完整列表重新选">每次都从完整列表重新选</h2><p>下面的 Python 代码只模拟图标的选择和排列。为了让输出好读，我用这四个互不重名的应用名充当编号。如果同一个应用能提供多个图标，就给每个图标单独的编号。</p><figure class="highlight python"><table><tr><td class="gutter"><pre><span class="line">1</span><br><span class="line">2</span><br><span class="line">3</span><br><span class="line">4</span><br><span class="line">5</span><br><span class="line">6</span><br><span class="line">7</span><br><span class="line">8</span><br><span class="line">9</span><br><span class="line">10</span><br><span class="line">11</span><br><span class="line">12</span><br><span class="line">13</span><br><span class="line">14</span><br><span class="line">15</span><br><span class="line">16</span><br><span class="line">17</span><br><span class="line">18</span><br><span class="line">19</span><br><span class="line">20</span><br><span class="line">21</span><br><span class="line">22</span><br><span class="line">23</span><br><span class="line">24</span><br><span class="line">25</span><br></pre></td><td class="code"><pre><span class="line"><span class="keyword">def</span> <span class="title function_">arrange</span>(<span class="params">running, favorites, slots=<span class="number">2</span></span>):</span><br><span class="line">    <span class="keyword">if</span> slots &lt; <span class="number">0</span>:</span><br><span class="line">        <span class="keyword">raise</span> ValueError(<span class="string">&quot;可见位置数不能为负数&quot;</span>)</span><br><span class="line">    active = <span class="built_in">set</span>(running)</span><br><span class="line">    <span class="keyword">if</span> <span class="built_in">len</span>(active) != <span class="built_in">len</span>(running):</span><br><span class="line">        <span class="keyword">raise</span> ValueError(<span class="string">&quot;图标编号重复&quot;</span>)</span><br><span class="line"></span><br><span class="line">    visible = []</span><br><span class="line">    chosen = <span class="built_in">set</span>()</span><br><span class="line">    <span class="keyword">for</span> group <span class="keyword">in</span> (favorites, running):</span><br><span class="line">        <span class="keyword">for</span> icon <span class="keyword">in</span> group:</span><br><span class="line">            <span class="keyword">if</span> <span class="built_in">len</span>(visible) == slots:</span><br><span class="line">                <span class="keyword">break</span></span><br><span class="line">            <span class="keyword">if</span> icon <span class="keyword">in</span> active <span class="keyword">and</span> icon <span class="keyword">not</span> <span class="keyword">in</span> chosen:</span><br><span class="line">                visible.append(icon)</span><br><span class="line">                chosen.add(icon)</span><br><span class="line"></span><br><span class="line">    hidden = [icon <span class="keyword">for</span> icon <span class="keyword">in</span> running <span class="keyword">if</span> icon <span class="keyword">not</span> <span class="keyword">in</span> chosen]</span><br><span class="line">    <span class="keyword">return</span> visible, hidden</span><br><span class="line"></span><br><span class="line"></span><br><span class="line">running = [<span class="string">&quot;画板&quot;</span>, <span class="string">&quot;节拍器&quot;</span>, <span class="string">&quot;便签&quot;</span>, <span class="string">&quot;计时器&quot;</span>]</span><br><span class="line">favorites = [<span class="string">&quot;计时器&quot;</span>, <span class="string">&quot;便签&quot;</span>]</span><br><span class="line"><span class="keyword">for</span> size <span class="keyword">in</span> (<span class="number">4</span>, <span class="number">3</span>, <span class="number">2</span>):</span><br><span class="line">    <span class="built_in">print</span>(arrange(running[:size], favorites))</span><br></pre></td></tr></table></figure><p>三行输出刚好对应上面的表格。</p><figure class="highlight text"><table><tr><td class="gutter"><pre><span class="line">1</span><br><span class="line">2</span><br><span class="line">3</span><br></pre></td><td class="code"><pre><span class="line">([&#x27;计时器&#x27;, &#x27;便签&#x27;], [&#x27;画板&#x27;, &#x27;节拍器&#x27;])</span><br><span class="line">([&#x27;便签&#x27;, &#x27;画板&#x27;], [&#x27;节拍器&#x27;])</span><br><span class="line">([&#x27;画板&#x27;, &#x27;节拍器&#x27;], [])</span><br></pre></td></tr></table></figure><p>第一轮按偏好找正在运行的图标，第二轮按启动顺序补位。最后再从头扫一遍原列表，把没选上的图标收起来。这样就算我调换两个常用应用的优先级，折叠区里的画板仍然排在节拍器前面。</p><h2 id="把图标数量加上去，再一个个关掉">把图标数量加上去，再一个个关掉</h2><p>下面这段接在前面的代码后面。我用整数代替图标编号，先加到 40 个，再逐个减到 0 个。偏好列表里故意多写了一次 7，还放了一个一直没有出现的 99。</p><figure class="highlight python"><table><tr><td class="gutter"><pre><span class="line">1</span><br><span class="line">2</span><br><span class="line">3</span><br><span class="line">4</span><br><span class="line">5</span><br><span class="line">6</span><br><span class="line">7</span><br><span class="line">8</span><br><span class="line">9</span><br><span class="line">10</span><br><span class="line">11</span><br><span class="line">12</span><br></pre></td><td class="code"><pre><span class="line"><span class="keyword">from</span> collections <span class="keyword">import</span> Counter</span><br><span class="line"></span><br><span class="line"><span class="keyword">for</span> size <span class="keyword">in</span> [*<span class="built_in">range</span>(<span class="number">41</span>), *<span class="built_in">range</span>(<span class="number">39</span>, -<span class="number">1</span>, -<span class="number">1</span>)]:</span><br><span class="line">    icons = <span class="built_in">list</span>(<span class="built_in">range</span>(size))</span><br><span class="line">    <span class="keyword">for</span> slots <span class="keyword">in</span> (<span class="number">0</span>, <span class="number">1</span>, <span class="number">2</span>, <span class="number">5</span>):</span><br><span class="line">        shown, folded = arrange(icons, [<span class="number">7</span>, <span class="number">7</span>, <span class="number">99</span>, <span class="number">3</span>], slots)</span><br><span class="line">        <span class="keyword">assert</span> <span class="built_in">len</span>(shown) == <span class="built_in">min</span>(slots, size)</span><br><span class="line">        <span class="keyword">assert</span> Counter(shown + folded) == Counter(icons)</span><br><span class="line">        <span class="keyword">assert</span> folded == [i <span class="keyword">for</span> i <span class="keyword">in</span> icons <span class="keyword">if</span> i <span class="keyword">not</span> <span class="keyword">in</span> shown]</span><br><span class="line"></span><br><span class="line"><span class="keyword">assert</span> arrange(<span class="built_in">list</span>(<span class="built_in">range</span>(<span class="number">8</span>)), [<span class="number">7</span>, <span class="number">7</span>, <span class="number">99</span>, <span class="number">3</span>])[<span class="number">0</span>] == [<span class="number">7</span>, <span class="number">3</span>]</span><br><span class="line"><span class="keyword">assert</span> arrange(<span class="built_in">list</span>(<span class="built_in">range</span>(<span class="number">7</span>)), [<span class="number">7</span>, <span class="number">7</span>, <span class="number">99</span>, <span class="number">3</span>])[<span class="number">0</span>] == [<span class="number">3</span>, <span class="number">0</span>]</span><br></pre></td></tr></table></figure><p>我特意让 7 号在最后两条断言之间消失。它一退出，3 号往前挪，最早启动的 0 号补上。只看可见图标的个数，两次都是 2，根本看不出补位选对了没有。</p><p>另外，如果 3 号出现两次，恰好又漏掉了 0 号，图标总数也能对上。这里用 <code>Counter</code> 把每个编号出现的次数都核对一遍。这组测试能查清每个图标分到了哪里。至于点开折叠区后能不能唤起正确的窗口，还得回到桌面上实际点一下。</p>]]></content>
+
+
+      <categories>
+
+          <category> 开发笔记 </category>
+
+      </categories>
+
+
+        <tags>
+
+            <tag> 测试 </tag>
+
+            <tag> Python </tag>
+
+            <tag> linux </tag>
+
+        </tags>
+
+    </entry>
+
+
+
+    <entry>
+      <title>右键复制了三个文件的路径，怎么读出了六个？</title>
+      <link href="/posts/ca122501.html"/>
+      <url>/posts/ca122501.html</url>
+
+        <content type="html"><![CDATA[<p>我给桌面文件管理器加了一个「复制路径」菜单。选中几个文件，点一次右键，就能把它们的完整路径一起粘贴出来。测试时我把中文、空格和标点都放进了文件名里。后来我又写了几行 Python，试试另一个小工具拿到这段文字后，能不能还原我刚才选中的文件。</p><span id="more"></span><h2 id="先把剪贴板换成一段文字">先把剪贴板换成一段文字</h2><p>下面是假想的手工纸艺目录。三个名字都是我编的，代码只处理字符串，不读磁盘，也不会改动你的剪贴板。几段代码可以放进同一个文件，依次运行。</p><figure class="highlight python"><table><tr><td class="gutter"><pre><span class="line">1</span><br><span class="line">2</span><br><span class="line">3</span><br><span class="line">4</span><br><span class="line">5</span><br><span class="line">6</span><br><span class="line">7</span><br><span class="line">8</span><br></pre></td><td class="code"><pre><span class="line">paths = [</span><br><span class="line">    <span class="string">&quot;/纸艺/夏天 01.png&quot;</span>,</span><br><span class="line">    <span class="string">&quot;/纸艺/红 &amp; 蓝.svg&quot;</span>,</span><br><span class="line">    <span class="string">&quot;/纸艺/折痕（试样）.txt&quot;</span>,</span><br><span class="line">]</span><br><span class="line">text = <span class="string">&quot;\n&quot;</span>.join(paths)</span><br><span class="line"><span class="built_in">print</span>(text)</span><br><span class="line"><span class="built_in">print</span>(<span class="built_in">len</span>(text.split()))</span><br></pre></td></tr></table></figure><p>我在本机看到的输出是三行路径，外加一个出乎意料的数字。</p><figure class="highlight text"><table><tr><td class="gutter"><pre><span class="line">1</span><br><span class="line">2</span><br><span class="line">3</span><br><span class="line">4</span><br></pre></td><td class="code"><pre><span class="line">/纸艺/夏天 01.png</span><br><span class="line">/纸艺/红 &amp; 蓝.svg</span><br><span class="line">/纸艺/折痕（试样）.txt</span><br><span class="line">6</span><br></pre></td></tr></table></figure><p>我在接收端用了没有参数的 <code>split()</code>。第一行从空格处断成两段，第二行的 <code>&amp;</code> 两边各有一个空格，又断成三段。最后一行反倒很完整。加起来正好六段。把第二行的 <code>&amp;</code> 换成「和」，只要空格还在，结果依然是六段。</p><h2 id="发出去几条，就能读回几条吗？">发出去几条，就能读回几条吗？</h2><p>如果两端都是我写的，我会先约定好纯文本的格式。每条路径占一行，行与行之间放一个换行符，末尾不补空行。接收端只按这个分隔符切开。</p><figure class="highlight python"><table><tr><td class="gutter"><pre><span class="line">1</span><br><span class="line">2</span><br><span class="line">3</span><br><span class="line">4</span><br><span class="line">5</span><br><span class="line">6</span><br><span class="line">7</span><br><span class="line">8</span><br><span class="line">9</span><br><span class="line">10</span><br><span class="line">11</span><br><span class="line">12</span><br><span class="line">13</span><br><span class="line">14</span><br></pre></td><td class="code"><pre><span class="line"><span class="keyword">def</span> <span class="title function_">copy_as_lines</span>(<span class="params">items</span>):</span><br><span class="line">    <span class="keyword">for</span> item <span class="keyword">in</span> items:</span><br><span class="line">        <span class="keyword">if</span> <span class="keyword">not</span> item <span class="keyword">or</span> <span class="string">&quot;\n&quot;</span> <span class="keyword">in</span> item <span class="keyword">or</span> <span class="string">&quot;\r&quot;</span> <span class="keyword">in</span> item:</span><br><span class="line">            <span class="keyword">raise</span> ValueError(<span class="string">&quot;无法按每行一条的格式复制&quot;</span>)</span><br><span class="line">    <span class="keyword">return</span> <span class="string">&quot;\n&quot;</span>.join(items)</span><br><span class="line"></span><br><span class="line"></span><br><span class="line"><span class="keyword">def</span> <span class="title function_">read_lines</span>(<span class="params">value</span>):</span><br><span class="line">    <span class="keyword">return</span> value.split(<span class="string">&quot;\n&quot;</span>) <span class="keyword">if</span> value <span class="keyword">else</span> []</span><br><span class="line"></span><br><span class="line"></span><br><span class="line"><span class="keyword">assert</span> read_lines(copy_as_lines(paths)) == paths</span><br><span class="line"><span class="keyword">assert</span> read_lines(copy_as_lines([])) == []</span><br><span class="line"><span class="keyword">assert</span> read_lines(copy_as_lines([<span class="string">&quot;/纸艺/折痕 &quot;</span>])) == [<span class="string">&quot;/纸艺/折痕 &quot;</span>]</span><br></pre></td></tr></table></figure><p>第三条断言里有一个不显眼的空格，藏在「折痕」后面。接收端如果顺手对整段文字做一次 <code>strip()</code>，路径数量仍然正确，最后一个名字却变了。所以我会比较还原后的整个列表，连顺序和空格一起检查。</p><h2 id="路径本身也有换行呢？">路径本身也有换行呢？</h2><p>我又故意造了两组不同的输入。一组有两条路径，另一组只有一条，假设其中一个目录的名字以换行符结尾。</p><figure class="highlight python"><table><tr><td class="gutter"><pre><span class="line">1</span><br><span class="line">2</span><br><span class="line">3</span><br><span class="line">4</span><br><span class="line">5</span><br><span class="line">6</span><br><span class="line">7</span><br><span class="line">8</span><br><span class="line">9</span><br><span class="line">10</span><br><span class="line">11</span><br><span class="line">12</span><br><span class="line">13</span><br><span class="line">14</span><br><span class="line">15</span><br></pre></td><td class="code"><pre><span class="line"><span class="keyword">import</span> json</span><br><span class="line"></span><br><span class="line">two = [<span class="string">&quot;/纸艺/正面&quot;</span>, <span class="string">&quot;/纸艺/背面&quot;</span>]</span><br><span class="line">one = [<span class="string">&quot;/纸艺/正面\n/纸艺/背面&quot;</span>]</span><br><span class="line"><span class="keyword">assert</span> <span class="string">&quot;\n&quot;</span>.join(two) == <span class="string">&quot;\n&quot;</span>.join(one)</span><br><span class="line"></span><br><span class="line"><span class="keyword">try</span>:</span><br><span class="line">    copy_as_lines(one)</span><br><span class="line"><span class="keyword">except</span> ValueError <span class="keyword">as</span> error:</span><br><span class="line">    <span class="built_in">print</span>(error)</span><br><span class="line"></span><br><span class="line"><span class="keyword">for</span> items <span class="keyword">in</span> (one, two):</span><br><span class="line">    packed = json.dumps(items, ensure_ascii=<span class="literal">False</span>)</span><br><span class="line">    <span class="built_in">print</span>(packed)</span><br><span class="line">    <span class="keyword">assert</span> json.loads(packed) == items</span><br></pre></td></tr></table></figure><p>两组输入直接拼成纯文本，字面上完全一样。接收端再聪明也猜不回原来的选择。换成 JSON 数组以后，两份输出的区别就看得见了。</p><figure class="highlight text"><table><tr><td class="gutter"><pre><span class="line">1</span><br><span class="line">2</span><br></pre></td><td class="code"><pre><span class="line">[&quot;/纸艺/正面\n/纸艺/背面&quot;]</span><br><span class="line">[&quot;/纸艺/正面&quot;, &quot;/纸艺/背面&quot;]</span><br></pre></td></tr></table></figure><p>这最后一组是我在内存里做的边界测试。桌面菜单平时复制出来的文本，我主要拿去粘贴到笔记里，一行一条就很方便。如果要让另一个脚本继续处理，而且两端都能改，我会让它们直接交换数组。这样就用不着从排版里猜文件的个数了。</p>]]></content>
+
+
+      <categories>
+
+          <category> 开发笔记 </category>
+
+      </categories>
+
+
+        <tags>
+
+            <tag> Python </tag>
+
+            <tag> JSON </tag>
+
+            <tag> linux </tag>
+
+        </tags>
+
+    </entry>
+
+
+
+    <entry>
       <title>明明有这一列，为什么 Python 读 CSV 时找不到它？</title>
       <link href="/posts/ca122301.html"/>
       <url>/posts/ca122301.html</url>
@@ -20,9 +78,9 @@
 
         <tags>
 
-            <tag> Python </tag>
-
             <tag> 故障排查 </tag>
+
+            <tag> Python </tag>
 
             <tag> CSV </tag>
 
@@ -161,9 +219,9 @@
 
             <tag> 自动化 </tag>
 
-            <tag> Python </tag>
-
             <tag> 故障排查 </tag>
+
+            <tag> Python </tag>
 
         </tags>
 
@@ -217,11 +275,11 @@
 
         <tags>
 
+            <tag> 故障排查 </tag>
+
             <tag> Python </tag>
 
             <tag> JSON </tag>
-
-            <tag> 故障排查 </tag>
 
         </tags>
 
@@ -362,11 +420,11 @@
 
         <tags>
 
-            <tag> 故障排查 </tag>
-
             <tag> HTTPS </tag>
 
             <tag> curl </tag>
+
+            <tag> 故障排查 </tag>
 
         </tags>
 
